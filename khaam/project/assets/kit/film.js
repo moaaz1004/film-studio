@@ -104,13 +104,27 @@
       const fv = ((C.fov || Z.fov) * Math.PI) / 360, fh = Math.atan(Math.tan(fv) * (1080 / 1920)), b = sub.box;
       d = Math.max(d, Math.max(Math.max(b.x, b.z) / 2 / Math.tan(fh), b.y / 2 / Math.tan(fv)) / 0.8);
     }
-    let yaw = ((C.angle || 0) * Math.PI) / 180, side = 0, up = 0;
+    let yaw = ((C.angle || 0) * Math.PI) / 180, side = 0, up = 0, fovK = 1;
     const e = ease(u), mv = C.move || "still";
-    if (mv === "push") d *= 1 - 0.2 * e; else if (mv === "pull") d *= 0.8 + 0.2 * e; else if (mv === "still") d *= 1 - 0.04 * e;
-    else if (mv === "left") side = -0.14 * d * (e - 0.5) * 2; else if (mv === "right") side = 0.14 * d * (e - 0.5) * 2;
-    else if (mv === "up") up = 0.18 * d * (e - 0.5) * 2; else if (mv === "down") up = -0.18 * d * (e - 0.5) * 2;
+    const sp = C.speed != null ? C.speed : 1, e2 = ease(clamp(u * sp, 0, 1));
+    if (mv === "push") d *= 1 - 0.2 * e;
+    else if (mv === "pull") d *= 0.8 + 0.2 * e;
+    else if (mv === "still") d *= 1 - 0.04 * e;
+    else if (mv === "left") side = -0.14 * d * (e - 0.5) * 2;
+    else if (mv === "right") side = 0.14 * d * (e - 0.5) * 2;
+    else if (mv === "up") up = 0.18 * d * (e - 0.5) * 2;
+    else if (mv === "down") up = -0.18 * d * (e - 0.5) * 2;
     else if (mv === "orbit") yaw += ((C.orbit || 16) * Math.PI / 180) * (e - 0.5) * 2;
     else if (mv === "crash") d *= 1 - 0.32 * back(clamp(u / 0.35, 0, 1));
+    else if (mv === "dolly") { d *= 1 - 0.34 * e2; up -= 0.10 * d * (1 - e2); }
+    else if (mv === "dolly-out") { d *= 0.72 + 0.28 * e2; up += 0.08 * d * e2; }
+    else if (mv === "truck") { side = 0.34 * d * (e2 - 0.5) * 2; }
+    else if (mv === "crane") { up = 0.55 * d * (e2 - 0.5) * 2; d *= 1 - 0.06 * e2; }
+    else if (mv === "crane-down") { up = -0.55 * d * (e2 - 0.5) * 2; d *= 1 - 0.06 * e2; }
+    else if (mv === "pushfov") { d *= 1 - 0.30 * e2; fovK = 1 - 0.22 * e2; }
+    else if (mv === "handheld") { d *= 1 - 0.07 * e2; }
+    else if (mv === "whip") { const w = clamp(u / 0.32, 0, 1); yaw += ((C.from != null ? C.from : 42) * Math.PI / 180) * (1 - ease(w)); side += 0.25 * d * (1 - ease(w)); }
+    else if (mv === "ots") { side = 0.42 + 0.10 * e2; up += 0.10 * d * 0.2; }
     const h = C.height || "eye";
     let camY = h === "low" ? Math.max(0.3, P.y * 0.3) : h === "ground" ? 0.12 : h === "high" ? P.y + d * 0.55 : h === "top" ? P.y + d * 1.05 : P.y + (size === "face" ? 0.02 : 0.08 * d / 4);
     camY += up;
@@ -118,8 +132,9 @@
     const dir = new T.Vector3(Math.sin(yaw), 0, Math.cos(yaw)), lat = new T.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
     cam.position.set(P.x + dir.x * horiz + lat.x * side, camY, P.z + dir.z * horiz + lat.z * side);
     const look = P.clone().addScaledVector(lat, side * 0.6);
+    if (C.handheld || mv === "handheld") { const k = (C.handheld || 1) * 0.006 * d; cam.position.x += Math.sin(t * 0.9) * k + Math.sin(t * 2.7) * k * 0.4; cam.position.y += Math.cos(t * 1.1) * k + Math.cos(t * 3.1) * k * 0.3; }
     if (mv === "shake" || C.shake) { const a = clamp(1 - u * 2.2, 0, 1) * 0.022 * d; cam.position.x += Math.sin(t * 71) * a; cam.position.y += Math.sin(t * 53 + 1) * a; }
-    cam.fov = C.fov || Z.fov; cam.near = Math.max(0.02, d * 0.03); cam.far = 900; cam.updateProjectionMatrix();
+    cam.fov = (C.fov || Z.fov) * fovK; cam.near = Math.max(0.02, d * 0.03); cam.far = 900; cam.updateProjectionMatrix();
     cam.lookAt(look);
     if (C.roll) cam.rotateZ((C.roll * Math.PI) / 180);
     return { P, d, size, Z };
