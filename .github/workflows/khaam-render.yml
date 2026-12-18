@@ -14,6 +14,10 @@ on:
         description: "Number of chunks (ceil(film seconds / seconds_per_chunk))"
         required: true
         default: "13"
+      chunks:
+        description: "JSON array of chunk indices (overrides the fixed matrix)"
+        required: false
+        default: ""
 
 jobs:
   render:
