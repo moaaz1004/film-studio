@@ -26,6 +26,7 @@ jobs:
       frames: ${{ steps.plan.outputs.frames }}
       count: ${{ steps.plan.outputs.count }}
       chunks: ${{ steps.plan.outputs.chunks }}
+      slug_out: ${{ steps.plan.outputs.slug }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -99,7 +100,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.chunk }}
-          path: out/${{ inputs.slug }}/chunks/c*.mp4
+          path: out/${{ needs.plan.outputs.slug_out }}/chunks/c*.mp4
           if-no-files-found: error
           retention-days: 3
 
@@ -126,16 +127,16 @@ jobs:
         with:
           pattern: chunk-*
           merge-multiple: true
-          path: out/${{ inputs.slug }}/chunks
+          path: out/${{ needs.plan.outputs.slug_out }}/chunks
 
       - name: Check every chunk is here
         env:
-          SLUG: ${{ inputs.slug }}
+          SLUG_OUT: ${{ needs.plan.outputs.slug_out }}
           EXPECTED: ${{ needs.plan.outputs.count }}
         run: |
           set -e
-          ls -la "out/$SLUG/chunks"
-          HAVE=$(ls "out/$SLUG/chunks"/c*.mp4 | wc -l)
+          ls -la "out/$SLUG_OUT/chunks"
+          HAVE=$(ls "out/$SLUG_OUT/chunks"/c*.mp4 | wc -l)
           echo "chunks: $HAVE / $EXPECTED"
           test "$HAVE" -eq "$EXPECTED"
 
@@ -161,9 +162,9 @@ jobs:
 
       - name: Probe output
         env:
-          SLUG: ${{ inputs.slug }}
+          SLUG_OUT: ${{ needs.plan.outputs.slug_out }}
         run: |
-          for f in out/"$SLUG"/*.mp4; do
+          for f in out/"$SLUG_OUT"/*.mp4; do
             echo "== $f"
             ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height \
               -of default=nw=1 "$f"
@@ -171,7 +172,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: film-${{ inputs.slug }}
-          path: out/${{ inputs.slug }}/*.mp4
+          name: film-${{ needs.plan.outputs.slug_out }}
+          path: out/${{ needs.plan.outputs.slug_out }}/*.mp4
           if-no-files-found: error
           retention-days: 14
