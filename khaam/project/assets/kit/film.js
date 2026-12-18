@@ -146,6 +146,7 @@
     const place = s.place || "street";
     if (place !== lastPlace) { World.place(place); lastPlace = place; }
     const tm = World.setTime(s.time || "noon", s.timeLapse ? ease(u) : (s.timeMix || 0), s.timeTo);
+    if (World.tick) World.tick(t, u, s);
     // per-shot prop changes
     for (const [id, p] of Object.entries(props)) {
       const ov = (s.set || {})[id];
