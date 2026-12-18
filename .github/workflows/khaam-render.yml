@@ -1,0 +1,103 @@
+name: Khaam stickman render (chunked)
+
+# Renders the khaam-stickman hyperframes project in parallel frame chunks on a free
+# 2-core runner, then stitches the chunks and muxes the narration.
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds_per_chunk:
+        description: "Seconds of film per chunk"
+        required: true
+        default: "6"
+      chunk_count:
+        description: "Number of chunks (ceil(film seconds / seconds_per_chunk))"
+        required: true
+        default: "13"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: System deps (Chromium + ffmpeg)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64 \
+            fonts-liberation
+
+      - name: Render browser
+        run: npx --yes hyperframes@0.8.225 browser ensure
+
+      - name: Render chunk ${{ matrix.i }}
+        env:
+          PER: ${{ inputs.seconds_per_chunk }}
+          I: ${{ matrix.i }}
+        run: |
+          S=$(( I * PER ))
+          E=$(( S + PER ))
+          echo "chunk $I: ${S}s -> ${E}s"
+          npx --yes hyperframes@0.8.225 render khaam/project \
+            --start "$S" --end "$E" -o "chunk-$I.mp4" --quiet
+
+      - name: Check chunk
+        run: |
+          ls -la "chunk-${{ matrix.i }}.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "chunk-${{ matrix.i }}.mp4"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.i }}
+          path: chunk-${{ matrix.i }}.mp4
+          if-no-files-found: error
+          retention-days: 3
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System deps (ffmpeg)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+
+      - name: Stitch + mux the narration
+        run: |
+          ls -la
+          for i in $(seq 0 40); do
+            if [ -f "chunk-$i.mp4" ]; then echo "file 'chunk-$i.mp4'" >> list.txt; fi
+          done
+          cat list.txt
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy video.mp4
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json video.mp4
+          ffmpeg -v error -y -i video.mp4 -i khaam/audio/narration.wav \
+            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest film.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of json film.mp4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: khaam-film
+          path: film.mp4
+          retention-days: 7
