@@ -90,7 +90,7 @@
     return tex("sky" + (night ? "n" : "d"), () => {
       const c = cv(64, 512), x = c.getContext("2d");
       const g = x.createLinearGradient(0, 0, 0, 512);
-      if (night) { g.addColorStop(0, "#05070f"); g.addColorStop(0.55, "#0b1226"); g.addColorStop(0.82, "#1a2440"); g.addColorStop(1, "#3a3a44"); }
+      if (night) { g.addColorStop(0, "#0d1730"); g.addColorStop(0.55, "#1b2a4a"); g.addColorStop(0.82, "#2d3d5e"); g.addColorStop(1, "#4a4a58"); }
       else { g.addColorStop(0, "#5f7fa8"); g.addColorStop(0.6, "#9fb4c6"); g.addColorStop(1, "#c9c2b2"); }
       x.fillStyle = g; x.fillRect(0, 0, 64, 512);
       return c;
@@ -194,7 +194,7 @@
     for (const side of [-1, 1]) {
       for (let i = 0; i < 9; i++) {
         const w = 7 + (i % 3) * 1.6, h = 9 + (i % 4) * 1.8;
-        const m = new T.MeshStandardMaterial({ color: 0xffffff, map: facadeTex({ lit: true, cols: 5, rows: 5 }), emissive: 0x2a2620, emissiveIntensity: 1.0, roughness: 0.95 });
+        const m = new T.MeshStandardMaterial({ color: 0xffffff, map: facadeTex({ lit: true, cols: 5, rows: 5 }), emissive: 0x3a342a, emissiveIntensity: 1.8, roughness: 0.95 });
         const f = new T.Mesh(new T.BoxGeometry(0.5, h, w), m);
         f.position.set(side * 11, h / 2, -30 + i * 7.6);
         f.castShadow = f.receiveShadow = true; g.add(f);
@@ -280,7 +280,7 @@
   function facade(o) {
     o = o || {};
     const g = new T.Group();
-    const m = new T.MeshStandardMaterial({ color: 0xffffff, map: facadeTex({ lit: o.lit !== false, cols: o.cols || 4, rows: o.rows || 3, bg: o.bg }), emissive: 0x302a22, emissiveIntensity: 1.0, roughness: 0.95 });
+    const m = new T.MeshStandardMaterial({ color: 0xffffff, map: facadeTex({ lit: o.lit !== false, cols: o.cols || 4, rows: o.rows || 3, bg: o.bg }), emissive: 0x3a342a, emissiveIntensity: 1.8, roughness: 0.95 });
     const panel = new T.Mesh(new T.BoxGeometry(o.w || 6, o.h || 7, 0.25), m);
     panel.position.y = (o.h || 7) / 2; panel.castShadow = panel.receiveShadow = true; g.add(panel);
     // wooden frame behind the canvas
@@ -323,7 +323,11 @@
   const PROPS = { bomber, searchlight, facade, glow, sandbag, wire };
 
   W.prop = function (type, o) {
-    if (PROPS[type]) { const g = PROPS[type](o); if (g) g.userData.type = type; return g; }
+    if (PROPS[type]) {
+      const g = PROPS[type](o);
+      if (g) { g.userData.type = type; if (type !== "facade") myProps.push({ g, type, phase: Math.random() * 6.28 }); }
+      return g;
+    }
     return orig.prop(type, o);
   };
 
@@ -334,25 +338,53 @@
     scene = sc;
     orig.init(sc);
     sc.fog = new T.FogExp2(0x0a0f1a, 0.014);
-    hemi = new T.HemisphereLight(0xa8bce0, 0x4a4032, 1.9);
+    hemi = new T.HemisphereLight(0xc3d4f0, 0x6a5c46, 2.9);
     sc.add(hemi);
     const dome = new T.Mesh(new T.SphereGeometry(120, 24, 16), new T.MeshBasicMaterial({ map: skyTex(true), side: T.BackSide, depthWrite: false }));
     dome.position.y = 20; skyDome = dome; sc.add(dome);
-    const moon = new T.DirectionalLight(0xc8d8ff, 2.1);
+    const moon = new T.DirectionalLight(0xdae6ff, 3.2);
     moon.position.set(-24, 30, -18); moon.castShadow = true;
     moon.shadow.mapSize.set(1024, 1024);
     moon.shadow.camera.left = -18; moon.shadow.camera.right = 18; moon.shadow.camera.top = 18; moon.shadow.camera.bottom = -18;
     moon.shadow.camera.far = 120;
     sc.add(moon); moonLight = moon;
+    sc.add(new T.AmbientLight(0x5a6480, 1.6));
   };
   W.setTime = function (name, mix, next) {
     const tm = orig.setTime(name, mix, next);
+    if (window.Engine && window.Engine.renderer) window.Engine.renderer.toneMappingExposure = 1.45;
     const night = name === "night" || name === "dawn" || name === "sunset";
     if (skyDome) { skyDome.material.map = skyTex(night); skyDome.material.needsUpdate = true; }
     if (scene && scene.fog) scene.fog.color.set(night ? 0x0b1220 : 0x9aa3a8);
-    if (hemi) { hemi.intensity = night ? 1.9 : 0.7; hemi.color.set(night ? 0xa8bce0 : 0xaabbcc); }
-    if (moonLight) moonLight.intensity = night ? 2.1 : 0.3;
+    if (hemi) { hemi.intensity = night ? 2.9 : 0.8; hemi.color.set(night ? 0xc3d4f0 : 0xaabbcc); }
+    if (moonLight) moonLight.intensity = night ? 3.2 : 0.35;
     return tm;
+  };
+  // ---------- motion: everything moves on the film's clock ----------
+  const myProps = [];           // { g, type, base, phase }
+  W.tick = function (t) {
+    for (let i = 0; i < myProps.length; i++) {
+      const p = myProps[i], g = p.g;
+      if (!g.parent || !g.visible) continue;
+      if (!p.base) p.base = { x: g.position.x, y: g.position.y, z: g.position.z };
+      if (p.type === "bomber") {
+        const s = ((t * 0.30 + p.phase) % 1);
+        g.position.x = p.base.x + (s - 0.5) * 12;
+        g.position.z = p.base.z - Math.abs(Math.sin(s * Math.PI)) * 3;
+        g.position.y = p.base.y + Math.sin(t * 0.9 + p.phase * 6) * 0.3;
+        g.rotation.z = Math.sin(t * 0.7 + p.phase * 4) * 0.07;
+        g.rotation.y = 0.30 + Math.sin(t * 0.45 + p.phase * 3) * 0.06;
+        if (g.userData.prop) g.userData.prop.rotation.z = t * 26;
+      } else if (p.type === "glow") {
+        const k = 1 + 0.35 * Math.sin(t * 7.3 + p.phase * 9) + 0.15 * Math.sin(t * 17.1 + p.phase * 3);
+        g.children.forEach((c) => { if (c.material && c.material.emissiveIntensity != null) c.material.emissiveIntensity = 3.2 * k; });
+      } else if (p.type === "searchlight") {
+        const beam = g.children[2];
+        if (beam) { beam.rotation.z = (p.base.tilt || 0.3) + Math.sin(t * 0.8 + p.phase) * 0.22; beam.rotation.x = Math.cos(t * 0.6 + p.phase) * 0.12; }
+      } else if (p.type === "wire") {
+        g.rotation.y = Math.sin(t * 0.4 + p.phase) * 0.02;
+      }
+    }
   };
   W.realPlaces = Object.keys(PLACES);
 })();
