@@ -92,13 +92,58 @@
    "type": "bomber",
    "place": "city",
    "at": [
-    -1.5,
+    -2.0,
     0,
-    -16
+    -22
    ],
-   "y": 11,
+   "y": 13,
    "opts": {
-    "scale": 3.0
+    "scale": 2.0
+   }
+  },
+  {
+   "id": "sm1",
+   "type": "smoke",
+   "place": "city",
+   "at": [
+    -2.0,
+    0,
+    -24
+   ],
+   "y": 13.5,
+   "opts": {
+    "n": 8,
+    "color": 9278366
+   }
+  },
+  {
+   "id": "fl1",
+   "type": "flak",
+   "place": "city",
+   "at": [
+    2,
+    0,
+    -20
+   ],
+   "y": 15,
+   "opts": {
+    "n": 5,
+    "spread": 16
+   }
+  },
+  {
+   "id": "fl2",
+   "type": "flak",
+   "place": "city",
+   "at": [
+    -6,
+    0,
+    -26
+   ],
+   "y": 18,
+   "opts": {
+    "n": 4,
+    "spread": 12
    }
   },
   {
@@ -106,13 +151,13 @@
    "type": "bomber",
    "place": "city",
    "at": [
-    2.5,
+    3.0,
     0,
-    -22
+    -30
    ],
-   "y": 14,
+   "y": 15,
    "opts": {
-    "scale": 2.6
+    "scale": 1.8
    }
   },
   {
@@ -122,11 +167,11 @@
    "at": [
     0,
     0,
-    -30
+    -38
    ],
    "y": 17,
    "opts": {
-    "scale": 2.2
+    "scale": 1.6
    }
   },
   {
@@ -136,11 +181,25 @@
    "at": [
     -6,
     0,
-    -18
+    -22
    ],
    "y": 13,
    "opts": {
-    "scale": 2.8
+    "scale": 2.2
+   }
+  },
+  {
+   "id": "sm1f",
+   "type": "smoke",
+   "place": "field",
+   "at": [
+    -6,
+    0,
+    -16
+   ],
+   "y": 11,
+   "opts": {
+    "n": 6
    }
   },
   {
@@ -150,11 +209,11 @@
    "at": [
     -8,
     0,
-    -20
+    -22
    ],
-   "y": 15,
+   "y": 14,
    "opts": {
-    "scale": 2.8
+    "scale": 2.2
    }
   },
   {
@@ -283,7 +342,11 @@
    "place": "city",
    "time": "night",
    "cam": {
-    "on": "officer",
+    "on": [
+     0,
+     7.5,
+     -9
+    ],
     "size": "wide",
     "angle": 8,
     "move": "push",
@@ -317,15 +380,11 @@
    "place": "city",
    "time": "night",
    "cam": {
-    "on": [
-     0,
-     9,
-     -10
-    ],
+    "on": "b1c",
     "size": "wide",
-    "angle": -10,
+    "angle": -16,
     "move": "push",
-    "dist": 1.0
+    "dist": 1.3
    },
    "people": [
     {
