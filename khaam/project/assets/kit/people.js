@@ -185,6 +185,19 @@
     curve(c, [hx - R * 0.6, hy - R * 0.85], [hx - R * 0.2, hy - R * 0.55], [px - R * 0.1, hy - R * 0.5], 4, fold);
     curve(c, [hx + R * 0.6, hy - R * 0.85], [hx + R * 0.2, hy - R * 0.55], [px + R * 0.1, hy - R * 0.5], 4, fold);
   }
+  function drawHelmet(c, L, hx, hy, R, turn) {
+    const col = L.headColor || "#5a6142", dark = shade(col, 0.70);
+    // shallow dome
+    c.beginPath(); c.moveTo(hx - R * 0.92, hy - R * 0.52);
+    c.bezierCurveTo(hx - R * 1.0, hy - R * 1.42, hx + R * 1.0, hy - R * 1.42, hx + R * 0.92, hy - R * 0.52);
+    c.closePath(); fillStroke(c, col, 8);
+    // wide flat brim
+    ell(c, hx + turn * 6, hy - R * 0.50, R * 1.34, R * 0.21); fillStroke(c, dark, 8);
+    // a rim line and a chinstrap
+    c.beginPath(); c.moveTo(hx - R * 0.92, hy - R * 0.62); c.quadraticCurveTo(hx, hy - R * 0.90, hx + R * 0.92, hy - R * 0.62); fillStroke(c, null, 5, "rgba(20,20,18,0.45)");
+    c.beginPath(); c.moveTo(hx - R * 0.86, hy - R * 0.34); c.quadraticCurveTo(hx, hy + R * 0.34, hx + R * 0.86, hy - R * 0.34); fillStroke(c, null, 6, "rgba(30,26,20,0.75)");
+  }
+
   function drawCap(c, L, hx, hy, R, turn) {
     const col = L.headColor, dark = shade(col, 0.72);
     c.beginPath(); c.moveTo(hx - R * 1.0, hy - R * 0.42); c.bezierCurveTo(hx - R * 1.02, hy - R * 1.36, hx + R * 1.02, hy - R * 1.36, hx + R * 1.0, hy - R * 0.42); c.closePath(); fillStroke(c, col, 8);
@@ -293,7 +306,7 @@
     const head = L.head;
     if (head === "shemagh" || head === "ghutra" || head === "hijab") clothBack(c, L, hx, hy, R, head);
     // ears
-    if (head === "cap" || head === "hair" || head === "none" || head === "kufi" || head === "turban") for (const sx of [-1, 1]) { ell(c, hx + sx * R * 0.98, hy + 18, 26, 34); fillStroke(c, L.skin, 7); }
+    if (head === "cap" || head === "helmet" || head === "hair" || head === "none" || head === "kufi" || head === "turban") for (const sx of [-1, 1]) { ell(c, hx + sx * R * 0.98, hy + 18, 26, 34); fillStroke(c, L.skin, 7); }
     // the head
     ell(c, hx, hy, R, R); fillStroke(c, L.skin);
     c.save(); ell(c, hx, hy, R, R); c.clip();
@@ -330,6 +343,7 @@
     // headwear on top
     if (head === "shemagh" || head === "ghutra") clothTop(c, L, hx, hy, R, head, turn);
     else if (head === "cap") drawCap(c, L, hx, hy, R, turn);
+    else if (head === "helmet") drawHelmet(c, L, hx, hy, R, turn);
     else if (head === "turban") drawTurban(c, L, hx, hy, R);
     else if (head === "kufi") drawKufi(c, L, hx, hy, R);
     else if (head === "hair") drawHair(c, L, hx, hy, R);
