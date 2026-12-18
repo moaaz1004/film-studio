@@ -1,0 +1,66 @@
+﻿<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/kit/three.min.js"></script>
+    <script src="assets/kit/engine.js"></script>
+    <script src="assets/kit/world.js"></script>
+    <script src="assets/kit/people.js"></script>
+    <script src="assets/kit/paper.js"></script>
+    <script src="assets/kit/film.js"></script>
+    <script src="assets/film-data.js"></script>
+    <style>
+      @font-face { font-family: "Baloo Bhaijaan 2"; src: url("assets/fonts/BalooBhaijaan2.ttf") format("truetype"); font-weight: 400 800; }
+      @font-face { font-family: "Kufam"; src: url("assets/fonts/Kufam.ttf") format("truetype"); font-weight: 400 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      /* HyperFrames 0.8.225 sometimes captures this page 18 px low; the strip of page colour it leaves on top is found
+         and cut off by build.mjs (topBand / unband) */
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #101010; }
+      /* pinned to the corner, whatever the page flow puts above it */
+      #root { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; z-index: 1; }
+      #gl, #paper { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #paper { visibility: hidden; }
+      #cap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="75.107" data-width="1080" data-height="1920" data-no-timeline>
+      <canvas id="gl" width="1080" height="1920"></canvas>
+      <canvas id="paper" width="1080" height="1920"></canvas>
+      <canvas id="cap" width="1080" height="1920"></canvas>
+      
+    </div>
+    <script>
+      (function () {
+        const F = window.FILM;
+        const words = (F.words || []).map((w) => w.w).join(" ");
+        const signs = "ورشة أبو سعد كهرباء وتكييف سيارات شارع النخيل حي النسيم بقالة الحي مغسلة صيدلية مطعم حلاق قطع غيار مخبز خياط جوالات مفتوح سوق الزل عطور تمور بشوت قهوة ب ر ق ٠١٢٣٤٥٦٧٨٩ " + (F.signText || "");
+        const ready = (document.fonts && document.fonts.load
+          ? Promise.all([document.fonts.load('800 100px "Baloo Bhaijaan 2"', words + " ؟!"), document.fonts.load('800 100px "Kufam"', signs), document.fonts.load('700 100px "Kufam"', signs)]).then(() => document.fonts.ready)
+          : Promise.resolve()).then(() => { Film.mount(document.getElementById("gl"), document.getElementById("paper"), document.getElementById("cap")); });
+        window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["khaam-stickman"] = ready;
+        // a storyboard or a cover is a short film whose frame n shows the time F.board[n] (a number or {t, label, cover})
+        const entryFor = (t) => (F.board ? F.board[Math.min(F.board.length - 1, Math.floor(t * (F.fps || 30) + 1e-6))] : null);
+        const timeFor = (t) => { const e = entryFor(t); return e == null ? t : typeof e === "number" ? e : e.t; };
+        const draw = (t) => { Film.renderAt(timeFor(t)); const e = entryFor(t); if (e && typeof e === "object") Film.overlay(e); };
+        window.addEventListener("hf-seek", (e) => {
+          const t = e.detail.time;
+          if (e.detail.waitUntil) e.detail.waitUntil(ready.then(() => draw(t)));
+          else ready.then(() => draw(t));
+        });
+        const q = new URLSearchParams(location.search);
+        ready.then(() => {
+          let t = q.has("t") ? parseFloat(q.get("t")) : 0;
+          if (q.has("shot")) { const s = F.shots[parseInt(q.get("shot"), 10)]; t = s.t0 + (s.t1 - s.t0) * (q.has("u") ? parseFloat(q.get("u")) : 0.5); }
+          Film.renderAt(timeFor(t));
+          document.title = "ready";
+          if (q.has("fit")) { document.body.style.zoom = q.get("fit"); }
+        });
+        window.__renderAt = (t) => ready.then(() => Film.renderAt(t));
+      })();
+    </script>
+  </body>
+</html>
+<!-- English footer: the film page of «ستيكمان خام» (three.js world, paper inserts, one-word Arabic captions); HyperFrames seeks it frame by frame. -->
