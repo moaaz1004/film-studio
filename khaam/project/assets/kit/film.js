@@ -254,7 +254,7 @@
     }
   }
 
-  // captions: ONE word, bottom-centre, white with a thick round outline; drawn on a canvas (round joins, no spikes)
+  // captions: a big word in the middle of the frame (on its spoken word) + a small subtitle line above it
   let lastCapKey = "";
   function caption(t) {
     const W = F.words || [];
@@ -262,21 +262,36 @@
     for (let i = 0; i < W.length; i++) { if (t >= W[i].t0 - 0.02) k = i; else break; }
     if (k >= 0) { const w = W[k], next = W[k + 1], end = next ? Math.min(next.t0, w.t1 + 0.6) : w.t1 + 0.5; if (t > end) k = -1; }
     const age = k >= 0 ? t - W[k].t0 : 0, pop = clamp(age / 0.13, 0, 1);
-    const key = k + ":" + (pop < 1 ? Math.round(pop * 30) : "s");
+    let line = "";
+    const S = F.shots || [];
+    for (let j = 0; j < S.length; j++) if (t >= S[j].t0 && t < S[j].t1) {
+      const ws = W.filter((x) => x.t0 >= S[j].t0 - 0.001 && x.t0 < S[j].t1 + 0.001).map((x) => strip(x.w));
+      line = ws.join(" "); break;
+    }
+    const key = k + "|" + line + ":" + (pop < 1 ? Math.round(pop * 30) : "s");
     if (key === lastCapKey) return;
     lastCapKey = key;
     const c = capCtx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 1080, 1920);
     if (k < 0) return;
     const word = strip(W[k].w); if (!word) return;
-    const cy = F.capY || 1268, s = 0.8 + 0.2 * back(pop);
-    let size = F.capSize || 128;
-    c.font = `800 ${size}px "Baloo Bhaijaan 2"`; c.direction = "rtl"; c.textAlign = "center"; c.textBaseline = "middle";
-    while (c.measureText(word).width > 940 && size > 60) { size -= 4; c.font = `800 ${size}px "Baloo Bhaijaan 2"`; }
-    c.translate(540, cy + (1 - pop) * 12); c.scale(s, s);
-    c.lineJoin = "round"; c.miterLimit = 2;
-    c.lineWidth = size * 0.2; c.strokeStyle = "rgba(29,20,16,0.55)"; c.strokeText(word, 0, size * 0.07 + 9);
-    c.lineWidth = size * 0.19; c.strokeStyle = "#1d1410"; c.strokeText(word, 0, size * 0.07);
-    c.fillStyle = "#ffffff"; c.fillText(word, 0, size * 0.07);
+    const cy = F.capY || 900, s = 0.86 + 0.14 * back(pop);
+    c.direction = "ltr"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; c.miterLimit = 2;
+    if (line) {
+      let ss = 46;
+      c.font = `700 ${ss}px "Baloo Bhaijaan 2"`;
+      while (c.measureText(line).width > 900 && ss > 26) { ss -= 2; c.font = `700 ${ss}px "Baloo Bhaijaan 2"`; }
+      c.lineWidth = ss * 0.34; c.strokeStyle = "rgba(8,8,10,0.72)"; c.strokeText(line, 540, cy - 132);
+      c.fillStyle = "rgba(255,255,255,0.92)"; c.fillText(line, 540, cy - 132);
+    }
+    let size = F.capSize || 150;
+    c.font = `800 ${size}px "Baloo Bhaijaan 2"`;
+    while (c.measureText(word.toUpperCase()).width > 980 && size > 64) { size -= 4; c.font = `800 ${size}px "Baloo Bhaijaan 2"`; }
+    c.save(); c.translate(540, cy + (1 - pop) * 14); c.scale(s, s);
+    const txt = word.toUpperCase();
+    c.lineWidth = size * 0.22; c.strokeStyle = "rgba(6,6,8,0.60)"; c.strokeText(txt, 0, size * 0.07 + 10);
+    c.lineWidth = size * 0.20; c.strokeStyle = "#0b0b0d"; c.strokeText(txt, 0, size * 0.07);
+    c.fillStyle = "#ffffff"; c.fillText(txt, 0, size * 0.07);
+    c.restore();
   }
 
   // storyboard labels and the cover title: drawn over a rendered frame in place of the caption
