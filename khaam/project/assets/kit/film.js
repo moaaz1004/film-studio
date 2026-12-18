@@ -275,16 +275,16 @@
     const c = capCtx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 1080, 1920);
     if (k < 0) return;
     const word = strip(W[k].w); if (!word) return;
-    const cy = F.capY || 900, s = 0.86 + 0.14 * back(pop);
+    const cy = F.capY || 960, s = 0.86 + 0.14 * back(pop);
     c.direction = "ltr"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; c.miterLimit = 2;
     if (line) {
-      let ss = 46;
+      let ss = 42;
       c.font = `700 ${ss}px "Baloo Bhaijaan 2"`;
       while (c.measureText(line).width > 900 && ss > 26) { ss -= 2; c.font = `700 ${ss}px "Baloo Bhaijaan 2"`; }
-      c.lineWidth = ss * 0.34; c.strokeStyle = "rgba(8,8,10,0.72)"; c.strokeText(line, 540, cy - 132);
-      c.fillStyle = "rgba(255,255,255,0.92)"; c.fillText(line, 540, cy - 132);
+      c.lineWidth = ss * 0.34; c.strokeStyle = "rgba(8,8,10,0.72)"; c.strokeText(line, 540, cy - 205);
+      c.fillStyle = "rgba(255,255,255,0.92)"; c.fillText(line, 540, cy - 205);
     }
-    let size = F.capSize || 150;
+    let size = F.capSize || 124;
     c.font = `800 ${size}px "Baloo Bhaijaan 2"`;
     while (c.measureText(word.toUpperCase()).width > 980 && size > 64) { size -= 4; c.font = `800 ${size}px "Baloo Bhaijaan 2"`; }
     c.save(); c.translate(540, cy + (1 - pop) * 14); c.scale(s, s);
