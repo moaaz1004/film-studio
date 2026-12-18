@@ -1,7 +1,10 @@
 node_modules/
 studio/remotion/node_modules/
 out/
+__pycache__/
+*.pyc
 *.mp4
 *.wav
 !voices/*.wav
+!films/*/voices/*.wav
 .DS_Store
