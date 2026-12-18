@@ -405,7 +405,7 @@
       if (!p.base) p.base = { x: g.position.x, y: g.position.y, z: g.position.z };
       if (p.type === "bomber") {
         const s = ((t * 0.30 + p.phase) % 1);
-        g.position.x = p.base.x + (s - 0.5) * 12;
+        g.position.x = p.base.x + (s - 0.5) * 5;
         g.position.z = p.base.z - Math.abs(Math.sin(s * Math.PI)) * 3;
         g.position.y = p.base.y + Math.sin(t * 0.9 + p.phase * 6) * 0.3;
         g.rotation.z = Math.sin(t * 0.7 + p.phase * 4) * 0.07;
