@@ -1,0 +1,177 @@
+name: Render film (chunked matrix)
+
+# One matrix job per frame range, then a single job that stitches the chunks and
+# muxes the voice track. Works on a free 2-core runner: 4-8 jobs run side by side.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Film slug (folder under films/)"
+        required: true
+        default: "test-one-line"
+      chunk_size:
+        description: "Frames per chunk (300 = ~10 s of film at 30 fps)"
+        required: true
+        default: "300"
+      preview:
+        description: "Also build the <18MB preview file"
+        type: boolean
+        default: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      frames: ${{ steps.plan.outputs.frames }}
+      count: ${{ steps.plan.outputs.count }}
+      chunks: ${{ steps.plan.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 -m pip install --quiet numpy
+      - id: plan
+        run: |
+          python3 studio/frames.py "films/${{ inputs.slug }}/film.json" \
+            --chunk-size "${{ inputs.chunk_size }}" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.chunks) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: studio/remotion/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: System deps (Chromium + ffmpeg)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64
+
+      - name: Python deps
+        run: python3 -m pip install --quiet numpy
+
+      - name: npm install
+        working-directory: studio/remotion
+        run: npm ci || npm install
+
+      - name: Headless browser
+        working-directory: studio/remotion
+        run: npx remotion browser ensure
+
+      - name: Prepare (stage assets, build voice track)
+        env:
+          SLUG: ${{ inputs.slug }}
+          CHUNK_SIZE: ${{ inputs.chunk_size }}
+        run: |
+          python3 studio/render_chunked.py "films/$SLUG/film.json" \
+            --prepare --frames-per-chunk "$CHUNK_SIZE"
+
+      - name: Render chunk ${{ matrix.chunk }}
+        env:
+          SLUG: ${{ inputs.slug }}
+          CHUNK_SIZE: ${{ inputs.chunk_size }}
+          CHUNK: ${{ matrix.chunk }}
+        run: |
+          python3 studio/render_chunked.py "films/$SLUG/film.json" \
+            --chunk "$CHUNK" --frames-per-chunk "$CHUNK_SIZE"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: out/${{ inputs.slug }}/chunks/c*.mp4
+          if-no-files-found: error
+          retention-days: 3
+
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: System deps (ffmpeg)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Python deps
+        run: python3 -m pip install --quiet numpy
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: out/${{ inputs.slug }}/chunks
+
+      - name: Check every chunk is here
+        env:
+          SLUG: ${{ inputs.slug }}
+          EXPECTED: ${{ needs.plan.outputs.count }}
+        run: |
+          set -e
+          ls -la "out/$SLUG/chunks"
+          HAVE=$(ls "out/$SLUG/chunks"/c*.mp4 | wc -l)
+          echo "chunks: $HAVE / $EXPECTED"
+          test "$HAVE" -eq "$EXPECTED"
+
+      - name: Prepare (voice track for this run)
+        env:
+          SLUG: ${{ inputs.slug }}
+          CHUNK_SIZE: ${{ inputs.chunk_size }}
+        run: |
+          python3 studio/render_chunked.py "films/$SLUG/film.json" \
+            --prepare --frames-per-chunk "$CHUNK_SIZE"
+
+      - name: Stitch + mux
+        env:
+          SLUG: ${{ inputs.slug }}
+          CHUNK_SIZE: ${{ inputs.chunk_size }}
+          PREVIEW: ${{ inputs.preview }}
+        run: |
+          set -e
+          ARGS=""
+          if [ "$PREVIEW" = "true" ]; then ARGS="--preview"; fi
+          python3 studio/render_chunked.py "films/$SLUG/film.json" \
+            --finalize --frames-per-chunk "$CHUNK_SIZE" $ARGS
+
+      - name: Probe output
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          for f in out/"$SLUG"/*.mp4; do
+            echo "== $f"
+            ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height \
+              -of default=nw=1 "$f"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-${{ inputs.slug }}
+          path: out/${{ inputs.slug }}/*.mp4
+          if-no-files-found: error
+          retention-days: 14
