@@ -1,0 +1,120 @@
+{
+  "slug": "abu-simbel-60s",
+  "lead": 1.2,
+  "gap": 0.6,
+  "tail": 2.5,
+  "bed": true,
+  "scenes": [
+    {
+      "plate": "plates/as-facade.png",
+      "voice": "voices/line1.wav",
+      "big": [
+        "منحوت",
+        "في",
+        "الصخر"
+      ],
+      "cap": "في جنوب مصر، على ضفة النيل، فيه معبد منحوت في الصخر عمره أكتر من 3200 سنة.",
+      "bubbles": false,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/as-dam.png",
+      "voice": "voices/line2.wav",
+      "big": [
+        "السد",
+        "العالي"
+      ],
+      "cap": "سنة 1959 مصر كانت بتبني السد العالي، والبحيرة اللي وراه كانت هتغطي وادي النوبة كله.",
+      "bubbles": false,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/as-flood.png",
+      "voice": "voices/line3.wav",
+      "big": [
+        "60",
+        "متر"
+      ],
+      "cap": "أبو سمبل كان جوه المنطقة الغرقانة، والميّة كانت هتوصل 60 متر فوق مستواه.",
+      "bubbles": false,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/as-appeal.png",
+      "voice": "voices/line4.wav",
+      "big": [
+        "50",
+        "دولة"
+      ],
+      "cap": "مصر نادت العالم، وأكتر من 50 دولة ساهمت، واتقدّمت أفكار كتير: سد حول المعبد، أو رفعه على ركائز.",
+      "bubbles": false,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/as-blocks.png",
+      "voice": "voices/line5.wav",
+      "big": [
+        "فكّوا",
+        "المعبد"
+      ],
+      "cap": "اللي كسب في الآخر كان عرض سويدي بسيط ومجنون في نفس الوقت: فكّوا المعبد.",
+      "bubbles": false,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/as-workers.png",
+      "voice": "voices/line6.wav",
+      "big": [
+        "500",
+        "عامل"
+      ],
+      "cap": "بدأوا سنة 1964: 500 عامل، ونحاتين إيطاليين، ورافعتين لكل معبد، واحدة 20 طن والتانية 30.",
+      "bubbles": false,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/as-blocks.png",
+      "voice": "voices/line7.wav",
+      "big": [
+        "1036",
+        "بلوكة"
+      ],
+      "cap": "قطّعوا الجبل 1036 بلوكة، وكل بلوكة اتشالت، واترسمت لها خريطة، واتنقلت.",
+      "bubbles": false,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/as-workers.png",
+      "voice": "voices/line8.wav",
+      "big": [
+        "قبل",
+        "الميعاد"
+      ],
+      "cap": "21 مايو 1965 أول بلوكة طلعت بعد 9 شهور شغل متواصل، و16 أبريل 1966 آخر بلوكة، قبل الميعاد بأسبوعين.",
+      "bubbles": false,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/as-hill.png",
+      "voice": "voices/line9.wav",
+      "big": [
+        "65",
+        "متر"
+      ],
+      "cap": "وبنوا تلّة صناعية 65 متر أعلى، وجوّه الأرض 208 متر، وركّبوا المعبد تاني بنفس الزاوية بالظبط.",
+      "bubbles": false,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/as-sanctuary.png",
+      "voice": "voices/line10.wav",
+      "big": [
+        "وقفت",
+        "مكانها"
+      ],
+      "cap": "والنتيجة؟ الشمس لسه بتدخل قدس الأقداس يومين في السنة. الحجر اتحرك، والحكاية وقفت مكانها.",
+      "bubbles": false,
+      "zoom": 1.05
+    }
+  ]
+}
