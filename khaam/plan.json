@@ -1,1320 +1,765 @@
 {
- "title": "ليش الشاهي يبرد أسرع في الفنجال الصغير",
- "postTitle": "ليش الشاهي يبرد أسرع في الفنجال الصغير؟",
- "caption": "ليش الشاهي يبرد أسرع في الفنجال الصغير؟ ☕️\nفهد راهن سعود على كوب شاهي، وسعود شرب فنجاله بارد",
+ "title": "The Fake Paris",
+ "postTitle": "France Built a Fake Paris in 1918",
+ "caption": "France built a second Paris in 1918 so German bombers would hit the copy. The war ended before it was finished.",
  "fps": 30,
- "tail": 0.9,
+ "tail": 2.6,
  "bed": "light",
  "bedStops": [
-  "ليش"
+  "But"
  ],
  "cover": {
-  "cam": {
-   "on": "fahad",
-   "size": "medium",
-   "height": "eye",
-   "angle": -8,
-   "dist": 1.05,
-   "move": "still"
-  },
-  "people": [
-   {
-    "id": "fahad",
-    "at": [
-     -0.55,
-     -0.35
-    ],
-    "face": "sweat",
-    "pose": "hold",
-    "hold": "cup"
-   }
-  ],
-  "marks": [
-   {
-    "type": "?",
-    "on": "fahad",
-    "at": 0,
-    "size": 0.5
-   }
-  ],
-  "hide": [
-   "saood"
-  ],
-  "time": "afternoon",
+  "shot": 0,
+  "u": 0.6,
   "lines": [
-   "ليش الشاهي",
-   "يبرد بسرعة؟"
+   "THE FAKE",
+   "PARIS"
   ],
   "red": 1,
-  "y": 330
+  "y": 360
  },
  "board": [
   0,
-  3,
-  11,
-  15,
+  2,
+  7,
+  10,
+  14,
+  18,
+  20,
   24,
-  33,
-  36,
-  41,
-  49
+  27
  ],
  "cast": {
-  "fahad": {
-   "name": "فهد",
-   "skin": "#f7e8d3",
-   "wear": "thobe",
-   "color": "#f3efe7",
-   "head": "shemagh",
-   "headColor": "#c8202f",
-   "beard": "short",
-   "beardColor": "#3a2a20",
-   "moustache": true
-  },
-  "saood": {
-   "name": "سعود",
-   "skin": "#f5e2cb",
+  "officer": {
+   "name": "officer",
+   "skin": "#f0d3b6",
    "wear": "shirt",
-   "color": "#3d6fa8",
-   "color2": "#2b4f78",
+   "color": "#3f4d63",
+   "color2": "#2b3646",
    "head": "cap",
-   "headColor": "#d9542b",
-   "beard": "none",
-   "build": "slim",
-   "age": 17
-  },
-  "abusaad": {
-   "name": "أبو سعد",
-   "skin": "#f3dcc0",
-   "wear": "thobe",
-   "color": "#efe6d2",
-   "head": "ghutra",
-   "headColor": "#ffffff",
-   "beard": "full",
-   "beardColor": "#cfcfcf",
+   "headColor": "#2c3644",
+   "beard": "stubble",
+   "beardColor": "#2b2118",
    "moustache": true,
-   "build": "wide",
-   "age": 55
+   "build": "normal",
+   "age": "mid"
+  },
+  "soldier": {
+   "name": "soldier",
+   "skin": "#e9c9a6",
+   "wear": "coverall",
+   "color": "#6d6647",
+   "color2": "#575237",
+   "head": "helmet",
+   "headColor": "#5c6242",
+   "beard": "short",
+   "beardColor": "#33261c",
+   "moustache": true,
+   "build": "normal"
+  },
+  "engineer": {
+   "name": "engineer",
+   "skin": "#efd0ad",
+   "wear": "shirt",
+   "color": "#5a4632",
+   "color2": "#3e3021",
+   "head": "cap",
+   "headColor": "#40342a",
+   "beard": "goatee",
+   "beardColor": "#2a2018",
+   "moustache": true,
+   "glasses": "round",
+   "build": "slim",
+   "age": "mid"
+  },
+  "worker": {
+   "name": "worker",
+   "skin": "#e8c6a2",
+   "wear": "coverall",
+   "color": "#6b5a44",
+   "color2": "#54452f",
+   "head": "cap",
+   "headColor": "#4a3a28",
+   "beard": "short",
+   "beardColor": "#33261c",
+   "moustache": true,
+   "build": "wide"
   }
  },
  "props": [
   {
-   "id": "cupS",
-   "type": "cylinder",
-   "place": "room",
+   "id": "b1",
+   "type": "bomber",
+   "place": "sky",
    "at": [
-    -0.11,
-    -1.3
+    -2,
+    0,
+    -6
    ],
-   "y": 0.455,
+   "y": 11,
    "opts": {
-    "r": 0.052,
-    "h": 0.1,
-    "color": "#f6f1e4"
+    "scale": 1.7
    }
   },
   {
-   "id": "teaS",
-   "type": "cylinder",
-   "place": "room",
+   "id": "b2",
+   "type": "bomber",
+   "place": "sky",
    "at": [
-    -0.11,
-    -1.3
+    5,
+    0,
+    -14
    ],
-   "y": 0.552,
+   "y": 13,
    "opts": {
-    "r": 0.045,
-    "h": 0.006,
-    "color": "#8a4a1e"
+    "scale": 1.4
    }
   },
   {
-   "id": "bandS",
-   "type": "cylinder",
-   "place": "room",
+   "id": "b3",
+   "type": "bomber",
+   "place": "sky",
    "at": [
-    -0.11,
-    -1.3
+    -9,
+    0,
+    -18
    ],
-   "y": 0.512,
+   "y": 10,
    "opts": {
-    "r": 0.054,
-    "h": 0.012,
-    "color": "#c8202f"
+    "scale": 1.2
    }
   },
   {
-   "id": "cupB",
-   "type": "cylinder",
-   "place": "room",
+   "id": "sl1",
+   "type": "searchlight",
+   "place": "sky",
    "at": [
-    0.12,
-    -1.3
+    -8,
+    0,
+    -2
    ],
-   "y": 0.455,
+   "y": 0,
    "opts": {
-    "r": 0.095,
-    "h": 0.17,
-    "color": "#f6f1e4"
+    "tilt": 0.4,
+    "op": 0.13
    }
   },
   {
-   "id": "teaB",
-   "type": "cylinder",
-   "place": "room",
+   "id": "f1",
+   "type": "facade",
+   "place": "field",
    "at": [
-    0.12,
-    -1.3
+    -6,
+    0,
+    -4
    ],
-   "y": 0.621,
    "opts": {
-    "r": 0.086,
-    "h": 0.006,
-    "color": "#8a4a1e"
+    "w": 8,
+    "h": 9,
+    "lit": true
    }
   },
   {
-   "id": "bandB",
-   "type": "cylinder",
-   "place": "room",
+   "id": "f2",
+   "type": "facade",
+   "place": "field",
    "at": [
-    0.12,
-    -1.3
+    2,
+    0,
+    -8
    ],
-   "y": 0.572,
    "opts": {
-    "r": 0.097,
-    "h": 0.014,
-    "color": "#2f7fa8"
+    "w": 7,
+    "h": 7,
+    "lit": false
    }
   },
   {
-   "id": "pot",
-   "type": "cylinder",
-   "place": "room",
+   "id": "f3",
+   "type": "facade",
+   "place": "field",
    "at": [
-    0.0,
-    -1.62
+    9,
+    0,
+    -3
    ],
-   "y": 0.455,
    "opts": {
-    "r": 0.115,
-    "h": 0.15,
-    "color": "#b98a52"
+    "w": 6,
+    "h": 8,
+    "lit": true
    }
   },
   {
-   "id": "breadS",
-   "type": "box",
-   "place": "room",
+   "id": "w1",
+   "type": "wire",
+   "place": "field",
+   "at": [
+    -2,
+    0,
+    3
+   ],
+   "opts": {
+    "n": 5
+   }
+  },
+  {
+   "id": "g1",
+   "type": "glow",
+   "place": "city",
+   "at": [
+    -5.5,
+    0,
+    2
+   ],
+   "y": 3.4,
+   "opts": {
+    "color": "#ffe9b0",
+    "r": 0.16
+   }
+  },
+  {
+   "id": "g2",
+   "type": "glow",
+   "place": "city",
    "at": [
     0.5,
-    -1.52
+    0,
+    2
    ],
-   "y": 0.455,
+   "y": 3.4,
    "opts": {
-    "w": 0.22,
-    "h": 0.06,
-    "d": 0.16,
-    "color": "#d9a95c"
-   },
-   "from": 41
+    "color": "#ffc247",
+    "r": 0.16
+   }
   },
   {
-   "id": "breadB",
-   "type": "box",
-   "place": "room",
+   "id": "g3",
+   "type": "glow",
+   "place": "city",
    "at": [
-    -0.5,
-    -1.52
+    5.5,
+    0,
+    2
    ],
-   "y": 0.455,
+   "y": 3.4,
    "opts": {
-    "w": 0.52,
-    "h": 0.16,
-    "d": 0.4,
-    "color": "#cf9c4f"
-   },
-   "from": 41
-  },
-  {
-   "id": "lid",
-   "type": "cylinder",
-   "place": "room",
-   "at": [
-    0.12,
-    -1.3
-   ],
-   "y": 0.625,
-   "opts": {
-    "r": 0.1,
-    "h": 0.016,
-    "color": "#8a5a2b"
-   },
-   "from": 53
+    "color": "#ff6a4a",
+    "r": 0.16
+   }
   }
  ],
  "shots": [
   {
-   "say": "الضيف وصل،",
+   "say": "Paris, 1918.",
+   "place": "city",
+   "time": "night",
    "cam": {
-    "on": "abusaad",
-    "size": "medium",
-    "angle": 12,
-    "move": "push",
-    "dist": 1.15
-   },
-   "place": "room",
-   "time": "afternoon",
-   "people": [
-    {
-     "id": "abusaad",
-     "at": [
-      3.3,
-      0.35
-     ],
-     "face": "smile",
-     "pose": "stand"
-    }
-   ]
-  },
-  {
-   "say": "والشاهي بارد.",
-   "cam": {
-    "on": "cupS",
-    "size": "detail",
-    "angle": 16,
-    "move": "push",
-    "dist": 1.0
-   }
-  },
-  {
-   "say": "فهد صبّ شاهي جديد،",
-   "cam": {
-    "on": "fahad",
-    "size": "medium",
-    "angle": -18,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "fahad",
-     "at": [
-      -0.55,
-      -0.35
-     ],
-     "face": "think",
-     "pose": "hold",
-     "hold": "cup",
-     "look": "down"
-    }
-   ]
-  },
-  {
-   "say": "بس في فناجين صغيرة.",
-   "cam": {
-    "on": [
-     0.0,
-     0.55,
-     -1.3
-    ],
-    "size": "close",
-    "height": "top",
-    "angle": 0,
-    "move": "push",
-    "dist": 0.45
-   },
-   "marks": [
-    {
-     "type": "ring",
-     "on": "cupS",
-     "word": "صغيرة",
-     "size": 0.12
-    }
-   ]
-  },
-  {
-   "say": "والضيف أبو سعد،",
-   "cam": {
-    "on": "abusaad",
-    "size": "medium",
-    "angle": 14,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "abusaad",
-     "at": [
-      1.85,
-      -0.55
-     ],
-     "face": "smile",
-     "pose": "stand"
-    }
-   ]
-  },
-  {
-   "say": "ما يشرب شاهي بارد.",
-   "cam": {
-    "on": "abusaad",
-    "size": "close",
-    "angle": -10,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "abusaad",
-     "at": [
-      1.85,
-      -0.55
-     ],
-     "face": "smug",
-     "pose": "cross"
-    }
-   ],
-   "marks": [
-    {
-     "type": "x",
-     "on": "abusaad",
-     "word": "بارد"
-    }
-   ]
-  },
-  {
-   "say": "لو برد الشاهي،",
-   "cam": {
-    "on": [
-     "fahad",
-     "abusaad"
-    ],
-    "size": "medium",
+    "on": "officer",
+    "size": "wide",
     "angle": 8,
     "move": "push",
-    "dist": 1.25
-   },
-   "people": [
-    {
-     "id": "fahad",
-     "at": [
-      -0.55,
-      -0.35
-     ],
-     "face": "worry",
-     "look": "abusaad"
-    },
-    {
-     "id": "abusaad",
-     "at": [
-      1.85,
-      -0.55
-     ],
-     "face": "smile",
-     "look": "fahad"
-    }
-   ]
-  },
-  {
-   "say": "ما يعزمه مرة ثانية.",
-   "cam": {
-    "on": "fahad",
-    "size": "close",
-    "angle": -22,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "fahad",
-     "at": [
-      -0.55,
-      -0.35
-     ],
-     "face": "worry",
-     "pose": "think"
-    }
-   ],
-   "marks": [
-    {
-     "type": "sweat",
-     "on": "fahad",
-     "word": "ثانية"
-    }
-   ]
-  },
-  {
-   "say": "وفي المطبخ،",
-   "cam": {
-    "on": "saood",
-    "size": "medium",
-    "angle": 20,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "saood",
-     "at": [
-      0.78,
-      -0.22
-     ],
-     "face": "smug",
-     "pose": "hips"
-    }
-   ]
-  },
-  {
-   "say": "ولده سعود،",
-   "cam": {
-    "on": "saood",
-    "size": "close",
-    "angle": -8,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "saood",
-     "at": [
-      0.78,
-      -0.22
-     ],
-     "face": "smug",
-     "pose": "stand"
-    }
-   ]
-  },
-  {
-   "say": "يضحك عليه:",
-   "cam": {
-    "on": "saood",
-    "size": "face",
-    "angle": 6,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "saood",
-     "at": [
-      0.78,
-      -0.22
-     ],
-     "face": "laugh",
-     "talk": true
-    }
-   ]
-  },
-  {
-   "say": "الفنجان الصغير،",
-   "cam": {
-    "on": "cupS",
-    "size": "detail",
-    "angle": -14,
-    "move": "push",
     "dist": 1.0
+   },
+   "people": [
+    {
+     "id": "officer",
+     "at": [
+      0,
+      2
+     ],
+     "face": "worry",
+     "pose": "stand",
+     "look": "up"
+    }
+   ]
+  },
+  {
+   "say": "The bombers came at night.",
+   "place": "sky",
+   "time": "night",
+   "cam": {
+    "on": "b1",
+    "size": "wide",
+    "angle": 30,
+    "move": "push",
+    "dist": 1.3
    }
   },
   {
-   "say": "يحفظ الحرارة.",
-   "cam": {
-    "on": "saood",
-    "size": "close",
-    "angle": 12,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "saood",
-     "at": [
-      0.78,
-      -0.22
-     ],
-     "face": "smug",
-     "pose": "point",
-     "talk": true,
-     "look": "cam"
-    }
-   ],
-   "marks": [
-    {
-     "type": "check",
-     "on": "saood",
-     "word": "الحرارة"
-    }
-   ]
-  },
-  {
-   "say": "قال فهد:",
-   "cam": {
-    "on": "fahad",
-    "size": "medium",
-    "angle": -14,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "fahad",
-     "at": [
-      -0.55,
-      -0.35
-     ],
-     "face": "confused",
-     "talk": true
-    }
-   ]
-  },
-  {
-   "say": "نجرّب الحين.",
-   "cam": {
-    "on": "fahad",
-    "size": "close",
-    "angle": 10,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "fahad",
-     "at": [
-      -0.55,
-      -0.35
-     ],
-     "face": "proud",
-     "pose": "point",
-     "talk": true
-    }
-   ]
-  },
-  {
-   "say": "فنجال صغير،",
+   "say": "Thirty German planes.",
+   "place": "sky",
+   "time": "night",
    "cam": {
     "on": [
-     0.0,
-     0.55,
-     -1.3
-    ],
-    "size": "close",
-    "height": "top",
-    "angle": 0,
-    "move": "push",
-    "dist": 0.45
-   },
-   "marks": [
-    {
-     "type": "arrow",
-     "on": "cupS",
-     "word": "صغير",
-     "size": 0.13
-    }
-   ]
-  },
-  {
-   "say": "وكوب كبير،",
-   "cam": {
-    "on": [
-     0.0,
-     0.55,
-     -1.3
-    ],
-    "size": "close",
-    "height": "top",
-    "angle": 0,
-    "move": "push",
-    "dist": 0.45
-   },
-   "marks": [
-    {
-     "type": "arrow",
-     "on": "cupB",
-     "word": "كبير",
-     "size": 0.13
-    }
-   ]
-  },
-  {
-   "say": "ونشوف مين يبرد أول.",
-   "cam": {
-    "on": [
-     "fahad",
-     "saood"
-    ],
-    "size": "medium",
-    "angle": 4,
-    "move": "push",
-    "dist": 1.22
-   },
-   "people": [
-    {
-     "id": "fahad",
-     "at": [
-      -0.55,
-      -0.35
-     ],
-     "face": "happy",
-     "look": "saood"
-    },
-    {
-     "id": "saood",
-     "at": [
-      0.78,
-      -0.22
-     ],
-     "face": "smug",
-     "look": "fahad"
-    }
-   ]
-  },
-  {
-   "say": "سعود وافق،",
-   "cam": {
-    "on": "saood",
-    "size": "medium",
-    "angle": -16,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "saood",
-     "at": [
-      0.78,
-      -0.22
-     ],
-     "face": "happy",
-     "pose": "wave"
-    }
-   ]
-  },
-  {
-   "say": "وحطّ ساعة.",
-   "cam": {
-    "on": "saood",
-    "size": "close",
-    "angle": 18,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "saood",
-     "at": [
-      0.78,
-      -0.22
-     ],
-     "face": "smug",
-     "pose": "point",
-     "look": "down"
-    }
-   ],
-   "marks": [
-    {
-     "type": "ring",
-     "on": "saood",
-     "word": "ساعة",
-     "size": 0.5
-    }
-   ],
-   "sfx": [
-    {
-     "type": "tick",
-     "at": 0.35
-    }
-   ]
-  },
-  {
-   "say": "مرّت دقيقة،",
-   "cam": {
-    "on": [
-     0.0,
-     0.95,
-     -0.85
+     -2,
+     12,
+     -10
     ],
     "size": "wide",
     "angle": 8,
-    "move": "still",
-    "dist": 0.9
-   },
-   "timeTo": "sunset",
-   "timeLapse": true
-  },
-  {
-   "say": "والكوب الكبير،",
-   "cam": {
-    "on": "cupB",
-    "size": "detail",
-    "angle": 14,
     "move": "push",
-    "dist": 1.0
+    "dist": 1.2
    }
   },
   {
-   "say": "بخار فوقه.",
+   "say": "Twenty-six people dead.",
+   "place": "city",
+   "time": "night",
    "cam": {
-    "on": "cupB",
-    "size": "detail",
-    "angle": -12,
-    "move": "push",
-    "dist": 0.9
-   }
-  },
-  {
-   "say": "والفنجال الصغير،",
-   "cam": {
-    "on": "cupS",
-    "size": "detail",
-    "angle": 18,
-    "move": "push",
-    "dist": 1.0
-   }
-  },
-  {
-   "say": "ما فيه بخار.",
-   "cam": {
-    "on": "cupS",
-    "size": "detail",
-    "angle": -16,
-    "move": "push",
-    "dist": 0.9
-   }
-  },
-  {
-   "say": "فهد عرّق،",
-   "cam": {
-    "on": "fahad",
-    "size": "face",
-    "angle": -6,
-    "move": "shake"
-   },
-   "people": [
-    {
-     "id": "fahad",
-     "at": [
-      -0.55,
-      -0.35
-     ],
-     "face": "sweat",
-     "sweat": 1
-    }
-   ],
-   "marks": [
-    {
-     "type": "sweat",
-     "on": "fahad",
-     "word": "عرّق"
-    }
-   ]
-  },
-  {
-   "say": "وسعود يبتسم.",
-   "cam": {
-    "on": "saood",
+    "on": "officer",
     "size": "close",
-    "angle": 14,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "saood",
-     "at": [
-      0.78,
-      -0.22
-     ],
-     "face": "smug",
-     "pose": "cross"
-    }
-   ]
-  },
-  {
-   "say": "قال: شفت؟",
-   "cam": {
-    "on": "saood",
-    "size": "medium",
-    "angle": -12,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "saood",
-     "at": [
-      0.78,
-      -0.22
-     ],
-     "face": "smug",
-     "pose": "point",
-     "talk": true,
-     "look": "fahad"
-    }
-   ]
-  },
-  {
-   "say": "الصغير دايم أبرد،",
-   "cam": {
-    "on": "saood",
-    "size": "close",
-    "angle": 8,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "saood",
-     "at": [
-      0.78,
-      -0.22
-     ],
-     "face": "proud",
-     "talk": true
-    }
-   ]
-  },
-  {
-   "say": "فهد سكت،",
-   "cam": {
-    "on": "fahad",
-    "size": "medium",
-    "angle": 16,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "fahad",
-     "at": [
-      -0.55,
-      -0.35
-     ],
-     "face": "think",
-     "pose": "think"
-    }
-   ]
-  },
-  {
-   "say": "ورفع الفنجال،",
-   "cam": {
-    "on": "fahad",
-    "size": "medium",
     "angle": -10,
-    "move": "push",
-    "dist": 1.15
+    "move": "push"
    },
    "people": [
     {
-     "id": "fahad",
+     "id": "officer",
      "at": [
-      -0.55,
-      -0.35
+      0,
+      2
      ],
-     "face": "think",
-     "pose": "hold",
-     "hold": "cup",
+     "face": "sad",
+     "pose": "stand",
      "look": "down"
     }
    ]
   },
   {
-   "say": "وحسّه دافي.",
+   "say": "Two hundred more hurt.",
+   "place": "city",
+   "time": "night",
    "cam": {
-    "on": "fahad",
-    "size": "close",
+    "on": "officer",
+    "size": "face",
     "angle": 6,
     "move": "push"
    },
    "people": [
     {
-     "id": "fahad",
+     "id": "officer",
      "at": [
-      -0.55,
-      -0.35
+      0,
+      2
      ],
-     "face": "confused",
-     "pose": "hold",
-     "hold": "cup",
-     "look": "down"
-    }
-   ],
-   "marks": [
-    {
-     "type": "?",
-     "on": "fahad",
-     "word": "دافي"
+     "face": "worry",
+     "pose": "stand"
     }
    ]
   },
   {
-   "say": "ليش؟",
+   "say": "So France built a second Paris.",
+   "place": "field",
+   "time": "night",
    "cam": {
-    "on": "fahad",
-    "size": "face",
-    "angle": -4,
-    "move": "crash"
-   },
-   "people": [
-    {
-     "id": "fahad",
-     "at": [
-      -0.55,
-      -0.35
-     ],
-     "face": "confused"
-    }
-   ],
-   "marks": [
-    {
-     "type": "?",
-     "on": "fahad",
-     "word": "ليش",
-     "size": 0.6
-    }
-   ]
-  },
-  {
-   "say": "الحرارة تهرب من السطح،",
-   "insert": {
-    "kind": "cards",
-    "title": "ليش؟",
-    "cards": [
-     {
-      "icon": "sun",
-      "word": "حرارة تهرب"
-     },
-     {
-      "icon": "drop",
-      "word": "من السطح"
-     }
-    ]
-   }
-  },
-  {
-   "say": "مو من داخل الشاهي.",
-   "insert": {
-    "kind": "cards",
-    "cards": [
-     {
-      "icon": "drop",
-      "word": "من السطح"
-     }
-    ]
-   }
-  },
-  {
-   "say": "الفنجال الصغير،",
-   "cam": {
-    "on": "cupS",
-    "size": "detail",
-    "angle": 12,
-    "move": "push",
-    "dist": 1.0
-   }
-  },
-  {
-   "say": "سطحه كبير،",
-   "cam": {
-    "on": "cupS",
-    "size": "detail",
-    "angle": -22,
-    "move": "push",
-    "dist": 0.85
-   }
-  },
-  {
-   "say": "بالنسبة لمايته.",
-   "insert": {
-    "kind": "cards",
-    "cards": [
-     {
-      "icon": "drop",
-      "word": "سطح كبير"
-     },
-     {
-      "icon": "drop",
-      "word": "وماي قليل"
-     }
-    ]
-   }
-  },
-  {
-   "say": "كل قطرة فيه،",
-   "cam": {
-    "on": "cupS",
-    "size": "detail",
-    "angle": -10,
-    "move": "push",
-    "dist": 0.8
-   }
-  },
-  {
-   "say": "عندها سطح واسع،",
-   "insert": {
-    "kind": "cards",
-    "cards": [
-     {
-      "icon": "drop",
-      "word": "سطح واسع"
-     }
-    ]
-   }
-  },
-  {
-   "say": "تطلع منه الحرارة.",
-   "insert": {
-    "kind": "cards",
-    "cards": [
-     {
-      "icon": "sun",
-      "word": "حرارة تطلع"
-     }
-    ]
-   }
-  },
-  {
-   "say": "مثل قطعة خبز صغيرة،",
-   "cam": {
-    "on": [
-     0.0,
-     0.6,
-     -1.52
-    ],
-    "size": "close",
-    "height": "top",
-    "angle": 0,
-    "move": "push",
-    "dist": 0.5
-   },
-   "marks": [
-    {
-     "type": "arrow",
-     "on": "breadS",
-     "word": "صغيرة",
-     "size": 0.1
-    }
-   ]
-  },
-  {
-   "say": "تبرد أسرع من خبزة كبيرة.",
-   "cam": {
-    "on": [
-     0.0,
-     0.6,
-     -1.52
-    ],
-    "size": "close",
-    "height": "top",
-    "angle": 0,
-    "move": "pull",
-    "dist": 0.5
-   }
-  },
-  {
-   "say": "والكوب الكبير،",
-   "cam": {
-    "on": "cupB",
-    "size": "detail",
-    "angle": -12,
-    "move": "push",
-    "dist": 1.0
-   }
-  },
-  {
-   "say": "سطحه صغير،",
-   "cam": {
-    "on": "cupB",
-    "size": "detail",
-    "angle": 22,
-    "move": "push",
-    "dist": 0.85
-   }
-  },
-  {
-   "say": "فيحفظ الحرارة أطول.",
-   "cam": {
-    "on": "cupB",
-    "size": "detail",
+    "on": "worker",
+    "size": "wide",
     "angle": 10,
     "move": "push",
-    "dist": 0.9
+    "dist": 1.0
+   },
+   "people": [
+    {
+     "id": "worker",
+     "at": [
+      0,
+      1
+     ],
+     "face": "think",
+     "pose": "point",
+     "look": "f1"
+    }
+   ]
+  },
+  {
+   "say": "Fifteen miles north, on the Seine.",
+   "place": "field",
+   "time": "night",
+   "cam": {
+    "on": [
+     0,
+     2.4,
+     2
+    ],
+    "size": "wide",
+    "angle": 0,
+    "move": "pull",
+    "dist": 1.0
    }
   },
   {
-   "say": "وسعود،",
+   "say": "Wood, canvas, and paint.",
+   "place": "field",
+   "time": "night",
    "cam": {
-    "on": "saood",
+    "on": "f1",
     "size": "medium",
-    "angle": -18,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "saood",
-     "at": [
-      0.78,
-      -0.22
-     ],
-     "face": "happy",
-     "pose": "hold",
-     "hold": "cup"
-    }
-   ]
+    "angle": -14,
+    "move": "push",
+    "dist": 1.05
+   }
   },
   {
-   "say": "شرب فنجاله،",
+   "say": "Artists painted dirty glass.",
+   "place": "field",
+   "time": "night",
    "cam": {
-    "on": "saood",
+    "on": "f1",
     "size": "close",
+    "angle": 12,
+    "move": "push",
+    "dist": 0.95
+   }
+  },
+  {
+   "say": "They built the Gare du Nord.",
+   "place": "city",
+   "time": "night",
+   "cam": {
+    "on": [
+     0,
+     3.4,
+     -6
+    ],
+    "size": "wide",
+    "angle": -8,
+    "move": "push",
+    "dist": 0.95
+   }
+  },
+  {
+   "say": "They built the Gare de l'Est.",
+   "place": "city",
+   "time": "night",
+   "cam": {
+    "on": [
+     0,
+     3.4,
+     8
+    ],
+    "size": "wide",
     "angle": 8,
+    "move": "push",
+    "dist": 0.95
+   }
+  },
+  {
+   "say": "Lamps that looked like trains.",
+   "place": "city",
+   "time": "night",
+   "cam": {
+    "on": "g2",
+    "size": "close",
+    "angle": -6,
+    "move": "push",
+    "dist": 1.0
+   }
+  },
+  {
+   "say": "One engineer, Fernand Jacopozzi,",
+   "place": "city",
+   "time": "night",
+   "cam": {
+    "on": "engineer",
+    "size": "medium",
+    "angle": -14,
     "move": "push"
    },
    "people": [
     {
-     "id": "saood",
+     "id": "engineer",
      "at": [
-      0.78,
-      -0.22
+      -0.8,
+      3
      ],
-     "face": "happy",
-     "pose": "hold",
-     "hold": "cup",
-     "look": "cam"
+     "face": "think",
+     "pose": "point",
+     "look": "g2"
     }
    ]
   },
   {
-   "say": "وقال: بارد!",
+   "say": "wired the whole city.",
+   "place": "city",
+   "time": "night",
    "cam": {
-    "on": "saood",
-    "size": "close",
-    "angle": -12,
-    "move": "crash"
+    "on": "engineer",
+    "size": "wide",
+    "angle": 16,
+    "move": "push",
+    "dist": 1.1
    },
    "people": [
     {
-     "id": "saood",
+     "id": "engineer",
      "at": [
-      0.78,
-      -0.22
+      -0.8,
+      3
      ],
-     "face": "shock",
-     "pose": "shock",
-     "talk": true
-    }
-   ],
-   "marks": [
-    {
-     "type": "!",
-     "on": "saood",
-     "word": "بارد"
+     "face": "proud",
+     "pose": "stand"
     }
    ]
   },
   {
-   "say": "والضيف شرب،",
+   "say": "White, yellow, red.",
+   "place": "city",
+   "time": "night",
    "cam": {
-    "on": "abusaad",
+    "on": [
+     0,
+     3.2,
+     2
+    ],
+    "size": "medium",
+    "angle": 0,
+    "move": "push",
+    "dist": 0.75
+   }
+  },
+  {
+   "say": "From the sky, it looked alive.",
+   "place": "sky",
+   "time": "night",
+   "cam": {
+    "on": "b3",
+    "size": "wide",
+    "angle": -24,
+    "move": "push",
+    "dist": 1.25
+   }
+  },
+  {
+   "say": "A city begging to be bombed.",
+   "place": "sky",
+   "time": "night",
+   "cam": {
+    "on": "b2",
+    "size": "medium",
+    "angle": -12,
+    "move": "push",
+    "dist": 1.0
+   }
+  },
+  {
+   "say": "The plan was simple.",
+   "place": "field",
+   "time": "night",
+   "cam": {
+    "on": "officer",
+    "size": "medium",
+    "angle": 12,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "officer",
+     "at": [
+      1.2,
+      2
+     ],
+     "face": "proud",
+     "pose": "point",
+     "look": "f1"
+    }
+   ]
+  },
+  {
+   "say": "Let them hit the copy.",
+   "place": "field",
+   "time": "night",
+   "cam": {
+    "on": [
+     2,
+     2.6,
+     1
+    ],
+    "size": "wide",
+    "angle": -10,
+    "move": "push",
+    "dist": 1.0
+   }
+  },
+  {
+   "say": "But the war ended first.",
+   "place": "trench",
+   "time": "dawn",
+   "cam": {
+    "on": "soldier",
+    "size": "medium",
+    "angle": -10,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "soldier",
+     "at": [
+      0,
+      1
+     ],
+     "face": "think",
+     "pose": "stand"
+    }
+   ]
+  },
+  {
+   "say": "November 11, 1918.",
+   "place": "trench",
+   "time": "dawn",
+   "cam": {
+    "on": [
+     0,
+     1.6,
+     3
+    ],
+    "size": "wide",
+    "angle": 4,
+    "move": "pull",
+    "dist": 0.95
+   }
+  },
+  {
+   "say": "It was never finished.",
+   "place": "field",
+   "time": "dawn",
+   "cam": {
+    "on": "f2",
+    "size": "wide",
+    "angle": 14,
+    "move": "push",
+    "dist": 1.05
+   }
+  },
+  {
+   "say": "Never bombed.",
+   "place": "sky",
+   "time": "dawn",
+   "cam": {
+    "on": [
+     0,
+     11,
+     -6
+    ],
+    "size": "wide",
+    "angle": 0,
+    "move": "pull",
+    "dist": 1.0
+   }
+  },
+  {
+   "say": "Then the French tore it down.",
+   "place": "field",
+   "time": "dawn",
+   "cam": {
+    "on": "worker",
+    "size": "medium",
+    "angle": -12,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "worker",
+     "at": [
+      -0.6,
+      2
+     ],
+     "face": "sad",
+     "pose": "hold",
+     "hold": "wrench"
+    }
+   ]
+  },
+  {
+   "say": "The secret held two years.",
+   "place": "city",
+   "time": "night",
+   "cam": {
+    "on": "officer",
     "size": "medium",
     "angle": 14,
     "move": "push"
    },
    "people": [
     {
-     "id": "abusaad",
+     "id": "officer",
      "at": [
-      1.85,
-      -0.55
+      0.4,
+      3
      ],
-     "face": "happy",
-     "pose": "hold",
-     "hold": "cup"
+     "face": "think",
+     "pose": "stand"
     }
    ]
   },
   {
-   "say": "وقال: شاهيك تمام.",
+   "say": "Then the pictures came out.",
+   "place": "city",
+   "time": "night",
    "cam": {
-    "on": "abusaad",
+    "on": "officer",
     "size": "close",
     "angle": -8,
     "move": "push"
    },
    "people": [
     {
-     "id": "abusaad",
+     "id": "officer",
      "at": [
-      1.85,
-      -0.55
+      0.4,
+      3
      ],
-     "face": "happy",
-     "talk": true,
+     "face": "shock",
      "pose": "hold",
-     "hold": "cup"
-    }
-   ],
-   "marks": [
-    {
-     "type": "check",
-     "on": "abusaad",
-     "word": "تمام"
+     "hold": "paper"
     }
    ]
   },
   {
-   "say": "والدرس؟",
+   "say": "A whole city,",
+   "place": "city",
+   "time": "night",
    "cam": {
-    "on": "fahad",
-    "size": "face",
-    "angle": 6,
-    "move": "push"
-   },
-   "people": [
-    {
-     "id": "fahad",
-     "at": [
-      -0.55,
-      -0.35
-     ],
-     "face": "happy"
-    }
-   ],
-   "marks": [
-    {
-     "type": "idea",
-     "on": "fahad",
-     "word": "الدرس"
-    }
-   ]
+    "on": [
+     0,
+     2.6,
+     -4
+    ],
+    "size": "wide",
+    "angle": 0,
+    "move": "pull",
+    "dist": 0.9
+   }
   },
   {
-   "say": "تبي شاهي حار،",
+   "say": "built to be destroyed,",
+   "place": "field",
+   "time": "night",
    "cam": {
-    "on": "cupB",
-    "size": "detail",
-    "angle": -16,
-    "move": "push",
+    "on": [
+     0,
+     2.8,
+     0
+    ],
+    "size": "wide",
+    "angle": -6,
+    "move": "pull",
     "dist": 1.0
    }
   },
   {
-   "say": "صبّ في كوب كبير، وغطّه.",
+   "say": "that nobody ever saw.",
+   "place": "sky",
+   "time": "night",
    "cam": {
     "on": [
-     "fahad",
-     "saood"
+     0,
+     12,
+     -4
     ],
-    "size": "medium",
-    "angle": 6,
+    "size": "wide",
+    "angle": 0,
     "move": "pull",
-    "dist": 1.25
-   },
-   "people": [
-    {
-     "id": "fahad",
-     "at": [
-      -0.55,
-      -0.35
-     ],
-     "face": "happy",
-     "pose": "point",
-     "look": "cam"
-    },
-    {
-     "id": "saood",
-     "at": [
-      0.78,
-      -0.22
-     ],
-     "face": "smile",
-     "pose": "stand"
-    }
-   ]
+    "dist": 1.0
+   }
   }
  ]
 }
