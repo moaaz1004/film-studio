@@ -1,0 +1,1320 @@
+{
+ "title": "ليش الشاهي يبرد أسرع في الفنجال الصغير",
+ "postTitle": "ليش الشاهي يبرد أسرع في الفنجال الصغير؟",
+ "caption": "ليش الشاهي يبرد أسرع في الفنجال الصغير؟ ☕️\nفهد راهن سعود على كوب شاهي، وسعود شرب فنجاله بارد",
+ "fps": 30,
+ "tail": 0.9,
+ "bed": "light",
+ "bedStops": [
+  "ليش"
+ ],
+ "cover": {
+  "cam": {
+   "on": "fahad",
+   "size": "medium",
+   "height": "eye",
+   "angle": -8,
+   "dist": 1.05,
+   "move": "still"
+  },
+  "people": [
+   {
+    "id": "fahad",
+    "at": [
+     -0.55,
+     -0.35
+    ],
+    "face": "sweat",
+    "pose": "hold",
+    "hold": "cup"
+   }
+  ],
+  "marks": [
+   {
+    "type": "?",
+    "on": "fahad",
+    "at": 0,
+    "size": 0.5
+   }
+  ],
+  "hide": [
+   "saood"
+  ],
+  "time": "afternoon",
+  "lines": [
+   "ليش الشاهي",
+   "يبرد بسرعة؟"
+  ],
+  "red": 1,
+  "y": 330
+ },
+ "board": [
+  0,
+  3,
+  11,
+  15,
+  24,
+  33,
+  36,
+  41,
+  49
+ ],
+ "cast": {
+  "fahad": {
+   "name": "فهد",
+   "skin": "#f7e8d3",
+   "wear": "thobe",
+   "color": "#f3efe7",
+   "head": "shemagh",
+   "headColor": "#c8202f",
+   "beard": "short",
+   "beardColor": "#3a2a20",
+   "moustache": true
+  },
+  "saood": {
+   "name": "سعود",
+   "skin": "#f5e2cb",
+   "wear": "shirt",
+   "color": "#3d6fa8",
+   "color2": "#2b4f78",
+   "head": "cap",
+   "headColor": "#d9542b",
+   "beard": "none",
+   "build": "slim",
+   "age": 17
+  },
+  "abusaad": {
+   "name": "أبو سعد",
+   "skin": "#f3dcc0",
+   "wear": "thobe",
+   "color": "#efe6d2",
+   "head": "ghutra",
+   "headColor": "#ffffff",
+   "beard": "full",
+   "beardColor": "#cfcfcf",
+   "moustache": true,
+   "build": "wide",
+   "age": 55
+  }
+ },
+ "props": [
+  {
+   "id": "cupS",
+   "type": "cylinder",
+   "place": "room",
+   "at": [
+    -0.11,
+    -1.3
+   ],
+   "y": 0.455,
+   "opts": {
+    "r": 0.052,
+    "h": 0.1,
+    "color": "#f6f1e4"
+   }
+  },
+  {
+   "id": "teaS",
+   "type": "cylinder",
+   "place": "room",
+   "at": [
+    -0.11,
+    -1.3
+   ],
+   "y": 0.552,
+   "opts": {
+    "r": 0.045,
+    "h": 0.006,
+    "color": "#8a4a1e"
+   }
+  },
+  {
+   "id": "bandS",
+   "type": "cylinder",
+   "place": "room",
+   "at": [
+    -0.11,
+    -1.3
+   ],
+   "y": 0.512,
+   "opts": {
+    "r": 0.054,
+    "h": 0.012,
+    "color": "#c8202f"
+   }
+  },
+  {
+   "id": "cupB",
+   "type": "cylinder",
+   "place": "room",
+   "at": [
+    0.12,
+    -1.3
+   ],
+   "y": 0.455,
+   "opts": {
+    "r": 0.095,
+    "h": 0.17,
+    "color": "#f6f1e4"
+   }
+  },
+  {
+   "id": "teaB",
+   "type": "cylinder",
+   "place": "room",
+   "at": [
+    0.12,
+    -1.3
+   ],
+   "y": 0.621,
+   "opts": {
+    "r": 0.086,
+    "h": 0.006,
+    "color": "#8a4a1e"
+   }
+  },
+  {
+   "id": "bandB",
+   "type": "cylinder",
+   "place": "room",
+   "at": [
+    0.12,
+    -1.3
+   ],
+   "y": 0.572,
+   "opts": {
+    "r": 0.097,
+    "h": 0.014,
+    "color": "#2f7fa8"
+   }
+  },
+  {
+   "id": "pot",
+   "type": "cylinder",
+   "place": "room",
+   "at": [
+    0.0,
+    -1.62
+   ],
+   "y": 0.455,
+   "opts": {
+    "r": 0.115,
+    "h": 0.15,
+    "color": "#b98a52"
+   }
+  },
+  {
+   "id": "breadS",
+   "type": "box",
+   "place": "room",
+   "at": [
+    0.5,
+    -1.52
+   ],
+   "y": 0.455,
+   "opts": {
+    "w": 0.22,
+    "h": 0.06,
+    "d": 0.16,
+    "color": "#d9a95c"
+   },
+   "from": 41
+  },
+  {
+   "id": "breadB",
+   "type": "box",
+   "place": "room",
+   "at": [
+    -0.5,
+    -1.52
+   ],
+   "y": 0.455,
+   "opts": {
+    "w": 0.52,
+    "h": 0.16,
+    "d": 0.4,
+    "color": "#cf9c4f"
+   },
+   "from": 41
+  },
+  {
+   "id": "lid",
+   "type": "cylinder",
+   "place": "room",
+   "at": [
+    0.12,
+    -1.3
+   ],
+   "y": 0.625,
+   "opts": {
+    "r": 0.1,
+    "h": 0.016,
+    "color": "#8a5a2b"
+   },
+   "from": 53
+  }
+ ],
+ "shots": [
+  {
+   "say": "الضيف وصل،",
+   "cam": {
+    "on": "abusaad",
+    "size": "medium",
+    "angle": 12,
+    "move": "push",
+    "dist": 1.15
+   },
+   "place": "room",
+   "time": "afternoon",
+   "people": [
+    {
+     "id": "abusaad",
+     "at": [
+      3.3,
+      0.35
+     ],
+     "face": "smile",
+     "pose": "stand"
+    }
+   ]
+  },
+  {
+   "say": "والشاهي بارد.",
+   "cam": {
+    "on": "cupS",
+    "size": "detail",
+    "angle": 16,
+    "move": "push",
+    "dist": 1.0
+   }
+  },
+  {
+   "say": "فهد صبّ شاهي جديد،",
+   "cam": {
+    "on": "fahad",
+    "size": "medium",
+    "angle": -18,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "fahad",
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "face": "think",
+     "pose": "hold",
+     "hold": "cup",
+     "look": "down"
+    }
+   ]
+  },
+  {
+   "say": "بس في فناجين صغيرة.",
+   "cam": {
+    "on": [
+     0.0,
+     0.55,
+     -1.3
+    ],
+    "size": "close",
+    "height": "top",
+    "angle": 0,
+    "move": "push",
+    "dist": 0.45
+   },
+   "marks": [
+    {
+     "type": "ring",
+     "on": "cupS",
+     "word": "صغيرة",
+     "size": 0.12
+    }
+   ]
+  },
+  {
+   "say": "والضيف أبو سعد،",
+   "cam": {
+    "on": "abusaad",
+    "size": "medium",
+    "angle": 14,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "abusaad",
+     "at": [
+      1.85,
+      -0.55
+     ],
+     "face": "smile",
+     "pose": "stand"
+    }
+   ]
+  },
+  {
+   "say": "ما يشرب شاهي بارد.",
+   "cam": {
+    "on": "abusaad",
+    "size": "close",
+    "angle": -10,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "abusaad",
+     "at": [
+      1.85,
+      -0.55
+     ],
+     "face": "smug",
+     "pose": "cross"
+    }
+   ],
+   "marks": [
+    {
+     "type": "x",
+     "on": "abusaad",
+     "word": "بارد"
+    }
+   ]
+  },
+  {
+   "say": "لو برد الشاهي،",
+   "cam": {
+    "on": [
+     "fahad",
+     "abusaad"
+    ],
+    "size": "medium",
+    "angle": 8,
+    "move": "push",
+    "dist": 1.25
+   },
+   "people": [
+    {
+     "id": "fahad",
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "face": "worry",
+     "look": "abusaad"
+    },
+    {
+     "id": "abusaad",
+     "at": [
+      1.85,
+      -0.55
+     ],
+     "face": "smile",
+     "look": "fahad"
+    }
+   ]
+  },
+  {
+   "say": "ما يعزمه مرة ثانية.",
+   "cam": {
+    "on": "fahad",
+    "size": "close",
+    "angle": -22,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "fahad",
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "face": "worry",
+     "pose": "think"
+    }
+   ],
+   "marks": [
+    {
+     "type": "sweat",
+     "on": "fahad",
+     "word": "ثانية"
+    }
+   ]
+  },
+  {
+   "say": "وفي المطبخ،",
+   "cam": {
+    "on": "saood",
+    "size": "medium",
+    "angle": 20,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "smug",
+     "pose": "hips"
+    }
+   ]
+  },
+  {
+   "say": "ولده سعود،",
+   "cam": {
+    "on": "saood",
+    "size": "close",
+    "angle": -8,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "smug",
+     "pose": "stand"
+    }
+   ]
+  },
+  {
+   "say": "يضحك عليه:",
+   "cam": {
+    "on": "saood",
+    "size": "face",
+    "angle": 6,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "laugh",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "say": "الفنجان الصغير،",
+   "cam": {
+    "on": "cupS",
+    "size": "detail",
+    "angle": -14,
+    "move": "push",
+    "dist": 1.0
+   }
+  },
+  {
+   "say": "يحفظ الحرارة.",
+   "cam": {
+    "on": "saood",
+    "size": "close",
+    "angle": 12,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "smug",
+     "pose": "point",
+     "talk": true,
+     "look": "cam"
+    }
+   ],
+   "marks": [
+    {
+     "type": "check",
+     "on": "saood",
+     "word": "الحرارة"
+    }
+   ]
+  },
+  {
+   "say": "قال فهد:",
+   "cam": {
+    "on": "fahad",
+    "size": "medium",
+    "angle": -14,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "fahad",
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "face": "confused",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "say": "نجرّب الحين.",
+   "cam": {
+    "on": "fahad",
+    "size": "close",
+    "angle": 10,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "fahad",
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "face": "proud",
+     "pose": "point",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "say": "فنجال صغير،",
+   "cam": {
+    "on": [
+     0.0,
+     0.55,
+     -1.3
+    ],
+    "size": "close",
+    "height": "top",
+    "angle": 0,
+    "move": "push",
+    "dist": 0.45
+   },
+   "marks": [
+    {
+     "type": "arrow",
+     "on": "cupS",
+     "word": "صغير",
+     "size": 0.13
+    }
+   ]
+  },
+  {
+   "say": "وكوب كبير،",
+   "cam": {
+    "on": [
+     0.0,
+     0.55,
+     -1.3
+    ],
+    "size": "close",
+    "height": "top",
+    "angle": 0,
+    "move": "push",
+    "dist": 0.45
+   },
+   "marks": [
+    {
+     "type": "arrow",
+     "on": "cupB",
+     "word": "كبير",
+     "size": 0.13
+    }
+   ]
+  },
+  {
+   "say": "ونشوف مين يبرد أول.",
+   "cam": {
+    "on": [
+     "fahad",
+     "saood"
+    ],
+    "size": "medium",
+    "angle": 4,
+    "move": "push",
+    "dist": 1.22
+   },
+   "people": [
+    {
+     "id": "fahad",
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "face": "happy",
+     "look": "saood"
+    },
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "smug",
+     "look": "fahad"
+    }
+   ]
+  },
+  {
+   "say": "سعود وافق،",
+   "cam": {
+    "on": "saood",
+    "size": "medium",
+    "angle": -16,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "happy",
+     "pose": "wave"
+    }
+   ]
+  },
+  {
+   "say": "وحطّ ساعة.",
+   "cam": {
+    "on": "saood",
+    "size": "close",
+    "angle": 18,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "smug",
+     "pose": "point",
+     "look": "down"
+    }
+   ],
+   "marks": [
+    {
+     "type": "ring",
+     "on": "saood",
+     "word": "ساعة",
+     "size": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "tick",
+     "at": 0.35
+    }
+   ]
+  },
+  {
+   "say": "مرّت دقيقة،",
+   "cam": {
+    "on": [
+     0.0,
+     0.95,
+     -0.85
+    ],
+    "size": "wide",
+    "angle": 8,
+    "move": "still",
+    "dist": 0.9
+   },
+   "timeTo": "sunset",
+   "timeLapse": true
+  },
+  {
+   "say": "والكوب الكبير،",
+   "cam": {
+    "on": "cupB",
+    "size": "detail",
+    "angle": 14,
+    "move": "push",
+    "dist": 1.0
+   }
+  },
+  {
+   "say": "بخار فوقه.",
+   "cam": {
+    "on": "cupB",
+    "size": "detail",
+    "angle": -12,
+    "move": "push",
+    "dist": 0.9
+   }
+  },
+  {
+   "say": "والفنجال الصغير،",
+   "cam": {
+    "on": "cupS",
+    "size": "detail",
+    "angle": 18,
+    "move": "push",
+    "dist": 1.0
+   }
+  },
+  {
+   "say": "ما فيه بخار.",
+   "cam": {
+    "on": "cupS",
+    "size": "detail",
+    "angle": -16,
+    "move": "push",
+    "dist": 0.9
+   }
+  },
+  {
+   "say": "فهد عرّق،",
+   "cam": {
+    "on": "fahad",
+    "size": "face",
+    "angle": -6,
+    "move": "shake"
+   },
+   "people": [
+    {
+     "id": "fahad",
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "face": "sweat",
+     "sweat": 1
+    }
+   ],
+   "marks": [
+    {
+     "type": "sweat",
+     "on": "fahad",
+     "word": "عرّق"
+    }
+   ]
+  },
+  {
+   "say": "وسعود يبتسم.",
+   "cam": {
+    "on": "saood",
+    "size": "close",
+    "angle": 14,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "smug",
+     "pose": "cross"
+    }
+   ]
+  },
+  {
+   "say": "قال: شفت؟",
+   "cam": {
+    "on": "saood",
+    "size": "medium",
+    "angle": -12,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "smug",
+     "pose": "point",
+     "talk": true,
+     "look": "fahad"
+    }
+   ]
+  },
+  {
+   "say": "الصغير دايم أبرد،",
+   "cam": {
+    "on": "saood",
+    "size": "close",
+    "angle": 8,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "proud",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "say": "فهد سكت،",
+   "cam": {
+    "on": "fahad",
+    "size": "medium",
+    "angle": 16,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "fahad",
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "face": "think",
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "say": "ورفع الفنجال،",
+   "cam": {
+    "on": "fahad",
+    "size": "medium",
+    "angle": -10,
+    "move": "push",
+    "dist": 1.15
+   },
+   "people": [
+    {
+     "id": "fahad",
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "face": "think",
+     "pose": "hold",
+     "hold": "cup",
+     "look": "down"
+    }
+   ]
+  },
+  {
+   "say": "وحسّه دافي.",
+   "cam": {
+    "on": "fahad",
+    "size": "close",
+    "angle": 6,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "fahad",
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "face": "confused",
+     "pose": "hold",
+     "hold": "cup",
+     "look": "down"
+    }
+   ],
+   "marks": [
+    {
+     "type": "?",
+     "on": "fahad",
+     "word": "دافي"
+    }
+   ]
+  },
+  {
+   "say": "ليش؟",
+   "cam": {
+    "on": "fahad",
+    "size": "face",
+    "angle": -4,
+    "move": "crash"
+   },
+   "people": [
+    {
+     "id": "fahad",
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "face": "confused"
+    }
+   ],
+   "marks": [
+    {
+     "type": "?",
+     "on": "fahad",
+     "word": "ليش",
+     "size": 0.6
+    }
+   ]
+  },
+  {
+   "say": "الحرارة تهرب من السطح،",
+   "insert": {
+    "kind": "cards",
+    "title": "ليش؟",
+    "cards": [
+     {
+      "icon": "sun",
+      "word": "حرارة تهرب"
+     },
+     {
+      "icon": "drop",
+      "word": "من السطح"
+     }
+    ]
+   }
+  },
+  {
+   "say": "مو من داخل الشاهي.",
+   "insert": {
+    "kind": "cards",
+    "cards": [
+     {
+      "icon": "drop",
+      "word": "من السطح"
+     }
+    ]
+   }
+  },
+  {
+   "say": "الفنجال الصغير،",
+   "cam": {
+    "on": "cupS",
+    "size": "detail",
+    "angle": 12,
+    "move": "push",
+    "dist": 1.0
+   }
+  },
+  {
+   "say": "سطحه كبير،",
+   "cam": {
+    "on": "cupS",
+    "size": "detail",
+    "angle": -22,
+    "move": "push",
+    "dist": 0.85
+   }
+  },
+  {
+   "say": "بالنسبة لمايته.",
+   "insert": {
+    "kind": "cards",
+    "cards": [
+     {
+      "icon": "drop",
+      "word": "سطح كبير"
+     },
+     {
+      "icon": "drop",
+      "word": "وماي قليل"
+     }
+    ]
+   }
+  },
+  {
+   "say": "كل قطرة فيه،",
+   "cam": {
+    "on": "cupS",
+    "size": "detail",
+    "angle": -10,
+    "move": "push",
+    "dist": 0.8
+   }
+  },
+  {
+   "say": "عندها سطح واسع،",
+   "insert": {
+    "kind": "cards",
+    "cards": [
+     {
+      "icon": "drop",
+      "word": "سطح واسع"
+     }
+    ]
+   }
+  },
+  {
+   "say": "تطلع منه الحرارة.",
+   "insert": {
+    "kind": "cards",
+    "cards": [
+     {
+      "icon": "sun",
+      "word": "حرارة تطلع"
+     }
+    ]
+   }
+  },
+  {
+   "say": "مثل قطعة خبز صغيرة،",
+   "cam": {
+    "on": [
+     0.0,
+     0.6,
+     -1.52
+    ],
+    "size": "close",
+    "height": "top",
+    "angle": 0,
+    "move": "push",
+    "dist": 0.5
+   },
+   "marks": [
+    {
+     "type": "arrow",
+     "on": "breadS",
+     "word": "صغيرة",
+     "size": 0.1
+    }
+   ]
+  },
+  {
+   "say": "تبرد أسرع من خبزة كبيرة.",
+   "cam": {
+    "on": [
+     0.0,
+     0.6,
+     -1.52
+    ],
+    "size": "close",
+    "height": "top",
+    "angle": 0,
+    "move": "pull",
+    "dist": 0.5
+   }
+  },
+  {
+   "say": "والكوب الكبير،",
+   "cam": {
+    "on": "cupB",
+    "size": "detail",
+    "angle": -12,
+    "move": "push",
+    "dist": 1.0
+   }
+  },
+  {
+   "say": "سطحه صغير،",
+   "cam": {
+    "on": "cupB",
+    "size": "detail",
+    "angle": 22,
+    "move": "push",
+    "dist": 0.85
+   }
+  },
+  {
+   "say": "فيحفظ الحرارة أطول.",
+   "cam": {
+    "on": "cupB",
+    "size": "detail",
+    "angle": 10,
+    "move": "push",
+    "dist": 0.9
+   }
+  },
+  {
+   "say": "وسعود،",
+   "cam": {
+    "on": "saood",
+    "size": "medium",
+    "angle": -18,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "happy",
+     "pose": "hold",
+     "hold": "cup"
+    }
+   ]
+  },
+  {
+   "say": "شرب فنجاله،",
+   "cam": {
+    "on": "saood",
+    "size": "close",
+    "angle": 8,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "happy",
+     "pose": "hold",
+     "hold": "cup",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "say": "وقال: بارد!",
+   "cam": {
+    "on": "saood",
+    "size": "close",
+    "angle": -12,
+    "move": "crash"
+   },
+   "people": [
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "shock",
+     "pose": "shock",
+     "talk": true
+    }
+   ],
+   "marks": [
+    {
+     "type": "!",
+     "on": "saood",
+     "word": "بارد"
+    }
+   ]
+  },
+  {
+   "say": "والضيف شرب،",
+   "cam": {
+    "on": "abusaad",
+    "size": "medium",
+    "angle": 14,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "abusaad",
+     "at": [
+      1.85,
+      -0.55
+     ],
+     "face": "happy",
+     "pose": "hold",
+     "hold": "cup"
+    }
+   ]
+  },
+  {
+   "say": "وقال: شاهيك تمام.",
+   "cam": {
+    "on": "abusaad",
+    "size": "close",
+    "angle": -8,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "abusaad",
+     "at": [
+      1.85,
+      -0.55
+     ],
+     "face": "happy",
+     "talk": true,
+     "pose": "hold",
+     "hold": "cup"
+    }
+   ],
+   "marks": [
+    {
+     "type": "check",
+     "on": "abusaad",
+     "word": "تمام"
+    }
+   ]
+  },
+  {
+   "say": "والدرس؟",
+   "cam": {
+    "on": "fahad",
+    "size": "face",
+    "angle": 6,
+    "move": "push"
+   },
+   "people": [
+    {
+     "id": "fahad",
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "face": "happy"
+    }
+   ],
+   "marks": [
+    {
+     "type": "idea",
+     "on": "fahad",
+     "word": "الدرس"
+    }
+   ]
+  },
+  {
+   "say": "تبي شاهي حار،",
+   "cam": {
+    "on": "cupB",
+    "size": "detail",
+    "angle": -16,
+    "move": "push",
+    "dist": 1.0
+   }
+  },
+  {
+   "say": "صبّ في كوب كبير، وغطّه.",
+   "cam": {
+    "on": [
+     "fahad",
+     "saood"
+    ],
+    "size": "medium",
+    "angle": 6,
+    "move": "pull",
+    "dist": 1.25
+   },
+   "people": [
+    {
+     "id": "fahad",
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "face": "happy",
+     "pose": "point",
+     "look": "cam"
+    },
+    {
+     "id": "saood",
+     "at": [
+      0.78,
+      -0.22
+     ],
+     "face": "smile",
+     "pose": "stand"
+    }
+   ]
+  }
+ ]
+}
