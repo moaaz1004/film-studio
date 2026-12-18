@@ -205,6 +205,20 @@ def stage_assets(film, scenes, base, public_dir):
     }
 
 
+def versioned_out(slug: str, out_arg: str = None, force: bool = False) -> str:
+    """Never overwrite a finished film: a re-render goes to <slug>-v2, -v3, ..."""
+    out_dir = out_arg or os.path.join(STUDIO, "out", slug)
+    final = os.path.join(out_dir, slug + ".mp4")
+    if force or not os.path.exists(final):
+        return out_dir
+    v = 2
+    while True:
+        cand = os.path.join(STUDIO, "out", "%s-v%d" % (slug, v))
+        if not os.path.exists(os.path.join(cand, slug + ".mp4")):
+            return cand
+        v += 1
+
+
 def run(cmd, cwd=None):
     print("+ " + " ".join(cmd), flush=True)
     p = subprocess.run(cmd, cwd=cwd)
@@ -219,11 +233,12 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--concurrency", default="1")
+    ap.add_argument("--force", action="store_true", help="allow writing over an existing final")
     args = ap.parse_args()
 
     film, scenes, base, lead, gap, tail, total = load_film(args.film_json)
     slug = film.get("slug") or os.path.splitext(os.path.basename(args.film_json))[0]
-    out_dir = args.out or os.path.join(STUDIO, "out", slug)
+    out_dir = versioned_out(slug, args.out, args.force)
     os.makedirs(out_dir, exist_ok=True)
     public_dir = os.path.join(out_dir, "public")
 

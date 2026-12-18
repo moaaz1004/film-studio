@@ -27,7 +27,7 @@ FPS = 30
 
 
 def paths(args, film, slug):
-    out_dir = args.out or os.path.join(B.STUDIO, "out", slug)
+    out_dir = B.versioned_out(slug, args.out, args.force)
     return out_dir, os.path.join(out_dir, "public"), os.path.join(out_dir, "chunks")
 
 
@@ -48,6 +48,7 @@ def main():
     ap.add_argument("--finalize", action="store_true")
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--concurrency", default="1")
+    ap.add_argument("--force", action="store_true", help="allow writing over an existing final")
     args = ap.parse_args()
 
     film, scenes, base, lead, gap, tail, total = B.load_film(args.film_json)
