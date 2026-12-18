@@ -97,7 +97,18 @@
     }, 1, 1);
   }
 
-  const mat = (color, map, rough) => new T.MeshStandardMaterial({ color: color || 0xffffff, map: map || null, roughness: rough == null ? 0.92 : rough, metalness: 0.02 });
+  let vseed = 1;
+  function jitter(hex, k) {
+    const c = new T.Color(hex);
+    const f = 1 + (((Math.sin(vseed++ * 12.9898) * 43758.5453) % 1) - 0.5) * (k || 0.12);
+    c.r = Math.min(1, c.r * f); c.g = Math.min(1, c.g * f); c.b = Math.min(1, c.b * f);
+    return c;
+  }
+  const mat = (color, map, rough, metal) => new T.MeshStandardMaterial({
+    color: jitter(color || 0xffffff, 0.10), map: map || null,
+    bumpMap: map || null, bumpScale: map ? 0.035 : 0,
+    roughness: rough == null ? 0.92 : rough, metalness: metal == null ? 0.03 : metal,
+  });
   const box = (w, h, d, m, p) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); if (p) o.position.set(p[0], p[1], p[2]); o.castShadow = true; o.receiveShadow = true; return o; };
   const cyl = (r1, r2, h, m, p, seg) => { const o = new T.Mesh(new T.CylinderGeometry(r1, r2, h, seg || 14), m); if (p) o.position.set(p[0], p[1], p[2]); o.castShadow = true; o.receiveShadow = true; return o; };
 
@@ -131,8 +142,8 @@
     const g = new T.Group(), m = mat(0xb7a583, burlapTex(), 0.95);
     for (let i = 0; i < n; i++) {
       const row = i % 2, k = Math.floor(i / 2);
-      const s = new T.Mesh(new T.SphereGeometry(0.19, 10, 7), m);
-      s.scale.set(1.5, 0.75, 1);
+      const s = new T.Mesh(new T.SphereGeometry(0.15 + (i % 3) * 0.03, 10, 7), m);
+      s.scale.set(1.35 + (i % 4) * 0.12, 0.7 + (i % 2) * 0.1, 1);
       s.position.set(along === "z" ? x + (row ? 0.12 : -0.12) : x + k * 0.52 - (n / 4) * 0.52,
         0.14 + row * 0.2,
         along === "z" ? z + k * 0.52 - (n / 4) * 0.52 : z + (row ? 0.12 : -0.12));
@@ -188,7 +199,7 @@
   }
 
   function cityPlace(g) {
-    const street = new T.Mesh(new T.PlaneGeometry(26, 90, 1, 1), mat(0xffffff, stoneTex(), 0.95));
+    const street = new T.Mesh(new T.PlaneGeometry(26, 90, 1, 1), mat(0x8d8579, stoneTex(), 0.82, 0.08));
     street.rotation.x = -Math.PI / 2; street.receiveShadow = true; g.add(street);
     // two rows of painted canvas facades, set well back from the street
     for (const side of [-1, 1]) {
@@ -202,6 +213,15 @@
       }
       // pavement
       g.add(box(3.2, 0.18, 90, mat(0x8f8a80, stoneTex(), 0.95), [side * 9.2, 0.09, 0]));
+      // window frames and a roof rail: the details that make the block read as built, not painted
+      for (let i = 0; i < 9; i++) {
+        const zc = -30 + i * 7.6;
+        for (let f = 0; f < 4; f++) {
+          const y = 1.6 + f * 2.1;
+          g.add(box(0.10, 0.10, 2.6, mat(0x6a6358, stoneTex(), 0.9), [side * 10.7, y, zc]));
+        }
+        g.add(box(0.08, 0.9, 7.0, mat(0x2b2b30, null, 0.7, 0.6), [side * 10.7, 10.6, zc]));
+      }
       // lamps
       for (let z = -26; z <= 26; z += 9) {
         g.add(cyl(0.07, 0.09, 4.6, mat(0x24242a, null, 0.6), [side * 8.2, 2.3, z], 8));
@@ -209,7 +229,20 @@
         bulb.position.set(side * 8.2, 4.75, z); g.add(bulb);
       }
     }
-    return { center: { x: 0, z: 0, y: 0 }, street: { x: 0, z: 4, y: 0 }, roof: { x: -11, z: -6, y: 11 }, boulevard: { x: 0, z: -14, y: 0 }, far: { x: 0, z: -26, y: 0 } };
+    // foreground layer: things between the camera and the action, so a truck move shows parallax
+    const fg = new T.Group();
+    fg.add(cyl(0.09, 0.11, 5.2, mat(0x24242a, null, 0.55, 0.5), [-3.4, 2.6, 6.2], 10));
+    const lampHead = new T.Mesh(new T.SphereGeometry(0.26, 10, 8), new T.MeshStandardMaterial({ color: 0xffe2a8, emissive: 0xffcf6a, emissiveIntensity: 5, roughness: 0.35 }));
+    lampHead.position.set(-3.4, 5.3, 6.2); fg.add(lampHead);
+    for (let i = 0; i < 7; i++) fg.add(box(0.16 + Math.random() * 0.24, 0.08 + Math.random() * 0.14, 0.16 + Math.random() * 0.2, mat(0x6b6157, stoneTex(), 0.95), [(i % 2 ? -1 : 1) * (2.2 + Math.random() * 2.0), 0.06, 5.2 + Math.random() * 1.4]));
+    for (let i = 0; i < 3; i++) { const w = cyl(0.012, 0.012, 6.5, mat(0x8a8a86, null, 0.45, 0.7), [-2.8, 1.6 + i * 0.3, 5.0], 6); w.rotation.z = Math.PI / 2; fg.add(w); }
+    g.add(fg);
+    // a flag on a pole at the far end of the street
+    const pole = cyl(0.05, 0.05, 7.5, mat(0x2a2a30, null, 0.6, 0.5), [-8.4, 3.75, -14], 8); g.add(pole);
+    const flag = new T.Mesh(new T.PlaneGeometry(2.4, 1.5, 12, 6), new T.MeshStandardMaterial({ color: 0x9c2b2b, roughness: 0.95, side: T.DoubleSide }));
+    flag.position.set(-7.2, 6.6, -14); flag.name = "flag"; g.add(flag);
+    myProps.push({ g: flag, type: "flag", phase: 0 });
+    return { center: { x: 0, z: 0, y: 0 }, street: { x: 0, z: 4, y: 0 }, roof: { x: -11, z: -6, y: 11 }, boulevard: { x: 0, z: -14, y: 0 }, far: { x: 0, z: -26, y: 0 }, front: { x: 0, z: 5.5, y: 0 } };
   }
 
   function skyPlace(g) {
@@ -378,13 +411,23 @@
     sc.add(hemi);
     const dome = new T.Mesh(new T.SphereGeometry(120, 24, 16), new T.MeshBasicMaterial({ map: skyTex(true), side: T.BackSide, depthWrite: false }));
     dome.position.y = 20; skyDome = dome; sc.add(dome);
+    if (sc.userData && sc.userData.renderer) {}
     const moon = new T.DirectionalLight(0xdae6ff, 3.2);
     moon.position.set(-24, 30, -18); moon.castShadow = true;
     moon.shadow.mapSize.set(1024, 1024);
     moon.shadow.camera.left = -18; moon.shadow.camera.right = 18; moon.shadow.camera.top = 18; moon.shadow.camera.bottom = -18;
     moon.shadow.camera.far = 120;
     sc.add(moon); moonLight = moon;
-    sc.add(new T.AmbientLight(0x5a6480, 1.6));
+    sc.add(new T.AmbientLight(0x5a6480, 1.35));
+    // three-point: a warm key from camera-left, a cool fill from camera-right, a rim from behind
+    const key = new T.DirectionalLight(0xffd7a3, 1.5); key.position.set(9, 11, 7); sc.add(key);
+    const fill = new T.DirectionalLight(0x9fc4ff, 0.85); fill.position.set(-10, 6, 5); sc.add(fill);
+    const rim = new T.DirectionalLight(0xffe9c4, 2.0); rim.position.set(-4, 8, -14); sc.add(rim);
+    if (window.Engine && window.Engine.renderer) {
+      const r = window.Engine.renderer;
+      r.shadowMap.enabled = true;
+      if (T.PCFSoftShadowMap != null) r.shadowMap.type = T.PCFSoftShadowMap;
+    }
   };
   W.setTime = function (name, mix, next) {
     const tm = orig.setTime(name, mix, next);
@@ -431,6 +474,13 @@
           sp.scale.setScalar(0.5 + pop * 2.6);
           sp.material.opacity = pop * 0.85;
         });
+      } else if (p.type === "flag") {
+        const pos = g.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          pos.setZ(i, Math.sin(x * 2.2 + t * 4.2) * 0.18 * (x + 1.2) * 0.25);
+        }
+        pos.needsUpdate = true; g.geometry.computeVertexNormals();
       } else if (p.type === "wire") {
         g.rotation.y = Math.sin(t * 0.4 + p.phase) * 0.02;
       }
