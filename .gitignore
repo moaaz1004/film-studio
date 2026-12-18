@@ -1,0 +1,7 @@
+node_modules/
+studio/remotion/node_modules/
+out/
+*.mp4
+*.wav
+!voices/*.wav
+.DS_Store

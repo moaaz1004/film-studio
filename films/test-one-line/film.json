@@ -1,0 +1,17 @@
+{
+  "slug": "test-one-line",
+  "lead": 0.8,
+  "gap": 1.0,
+  "tail": 1.6,
+  "scenes": [
+    {
+      "plate": "plates/pond.png",
+      "voice": "voices/line1.wav",
+      "words": ["يمكن", "تغيّر", "طريقة،", "لو", "غيّرت", "مكانك."],
+      "hero": {"src": "assets/hero.png", "x": 150, "y": 520, "s": 0.86},
+      "school": [{"x": 760, "y": 380, "s": 0.26, "op": 0.6}],
+      "zoom": 1.04,
+      "subtitleTop": 1090
+    }
+  ]
+}

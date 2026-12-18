@@ -1,0 +1,97 @@
+{
+  "slug": "hl-ship-60s",
+  "lead": 2.4,
+  "gap": 1.55,
+  "tail": 3.17,
+  "bed": true,
+  "scenes": [
+    {
+      "plate": "plates/hl-sink.png",
+      "voice": "voices/line1.wav",
+      "big": [
+        "تحت",
+        "الميّة"
+      ],
+      "cap": "السفينة دي مش بتحمّل فوق ضهرها، بتحمّل نفسها تحت الميّة.",
+      "bubbles": false,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/hl-ballast.png",
+      "voice": "voices/line2.wav",
+      "big": [
+        "خزانات",
+        "الاتزان"
+      ],
+      "cap": "بتفتح صمامات خزانات الاتزان، ميّة البحر تدخل، والسفينة تغوص لوحدها.",
+      "bubbles": true,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/hl-depth.png",
+      "voice": "voices/line3.wav",
+      "big": [
+        "16",
+        "متر"
+      ],
+      "cap": "سطح التحميل بينزل حوالي 16 متر تحت سطح البحر، والأبراج بس هي اللي تفضل فوق.",
+      "bubbles": true,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/hl-load.png",
+      "voice": "voices/line4.wav",
+      "big": [
+        "الغوّاصين"
+      ],
+      "cap": "قواعد على قد قاع المعطلة بتتحط على السطح الغاطس، والغوّاصين يتأكدوا إنها قعدت صح.",
+      "bubbles": false,
+      "zoom": 1.06
+    },
+    {
+      "plate": "plates/hl-slide.png",
+      "voice": "voices/line5.wav",
+      "big": [
+        "المضخات"
+      ],
+      "cap": "القاطرات تسحب المعطلة فوق السطح، وبعدين المضخات تفضي الخزانات.",
+      "bubbles": false,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/hl-rise.png",
+      "voice": "voices/line6.wav",
+      "big": [
+        "تتلحم"
+      ],
+      "cap": "الحاملة تطلع، وترفع معاها التانية، وتتلحم دعامات تثبتها.",
+      "bubbles": false,
+      "zoom": 1.05
+    },
+    {
+      "plate": "plates/hl-route.png",
+      "voice": "voices/line7.wav",
+      "big": [
+        "60",
+        "ألف",
+        "طن"
+      ],
+      "cap": "ناقلة نقلت منصة نفط 60 ألف طن من كوريا لأمريكا حوالين أفريقيا في شهرين.",
+      "bubbles": false,
+      "zoom": 1.06,
+      "bigTop": 1330,
+      "capTop": 1590
+    },
+    {
+      "plate": "plates/hl-aden.png",
+      "voice": "voices/line8.wav",
+      "big": [
+        "عدن",
+        "2000"
+      ],
+      "cap": "أصل الحكاية: مدمرة 154 متر اتضررت في عدن سنة 2000، واتنقلت كده لأمريكا.",
+      "bubbles": false,
+      "zoom": 1.05
+    }
+  ]
+}
