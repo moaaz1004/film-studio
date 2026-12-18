@@ -320,7 +320,43 @@
     }
     return g;
   }
-  const PROPS = { bomber, searchlight, facade, glow, sandbag, wire };
+  function puffTex() {
+    return tex("puff", () => {
+      const c = cv(128, 128), x = c.getContext("2d");
+      const g = x.createRadialGradient(64, 64, 4, 64, 64, 62);
+      g.addColorStop(0, "rgba(255,255,255,0.95)");
+      g.addColorStop(0.45, "rgba(210,210,215,0.55)");
+      g.addColorStop(1, "rgba(180,180,190,0)");
+      x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+      return c;
+    }, 1, 1);
+  }
+  function smoke(o) {
+    o = o || {};
+    const g = new T.Group(), n = o.n || 7, t0 = puffTex();
+    for (let i = 0; i < n; i++) {
+      const m = new T.SpriteMaterial({ map: t0, transparent: true, opacity: 0.34, depthWrite: false, color: o.color || 0x9aa0aa });
+      const sp = new T.Sprite(m);
+      const k = i / n;
+      sp.position.set((Math.random() - 0.5) * 2.2, k * 2.4 + Math.random() * 0.5, (Math.random() - 0.5) * 2.2);
+      sp.scale.setScalar(1.6 + k * 2.2);
+      g.add(sp);
+    }
+    return g;
+  }
+  function flak(o) {
+    o = o || {};
+    const g = new T.Group(), t0 = puffTex();
+    for (let i = 0; i < (o.n || 4); i++) {
+      const m = new T.SpriteMaterial({ map: t0, transparent: true, opacity: 0.9, depthWrite: false, color: 0xfff3d0 });
+      const sp = new T.Sprite(m);
+      sp.position.set((Math.random() - 0.5) * (o.spread || 14), (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 8);
+      sp.scale.setScalar(0.6);
+      g.add(sp);
+    }
+    return g;
+  }
+  const PROPS = { bomber, searchlight, facade, glow, sandbag, wire, smoke, flak };
 
   W.prop = function (type, o) {
     if (PROPS[type]) {
@@ -381,6 +417,20 @@
       } else if (p.type === "searchlight") {
         const beam = g.children[2];
         if (beam) { beam.rotation.z = (p.base.tilt || 0.3) + Math.sin(t * 0.8 + p.phase) * 0.22; beam.rotation.x = Math.cos(t * 0.6 + p.phase) * 0.12; }
+      } else if (p.type === "smoke") {
+        g.children.forEach((sp, i) => {
+          const k = ((t * 0.18 + i / g.children.length) % 1);
+          sp.position.y = k * 5.0;
+          sp.scale.setScalar(1.4 + k * 3.4);
+          sp.material.opacity = 0.42 * (1 - k) * (0.6 + 0.4 * Math.sin(t * 2 + i));
+        });
+      } else if (p.type === "flak") {
+        g.children.forEach((sp, i) => {
+          const k = ((t * 0.55 + i * 0.37) % 1);
+          const pop = Math.max(0, 1 - Math.abs(k - 0.15) * 6);
+          sp.scale.setScalar(0.5 + pop * 2.6);
+          sp.material.opacity = pop * 0.85;
+        });
       } else if (p.type === "wire") {
         g.rotation.y = Math.sin(t * 0.4 + p.phase) * 0.02;
       }
