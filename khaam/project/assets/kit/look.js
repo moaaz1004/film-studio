@@ -705,15 +705,33 @@
     return g;
   }
 
+  function bladeTex() {
+    return tex("blade", () => {
+      const c = cv(128, 128), x = c.getContext("2d");
+      x.clearRect(0, 0, 128, 128);
+      for (let i = 0; i < 26; i++) {
+        const bx = 8 + Math.random() * 112, h = 50 + Math.random() * 74, w = 2 + Math.random() * 3;
+        const g = 90 + Math.random() * 80;
+        x.strokeStyle = "rgba(" + (40 + Math.random() * 40) + "," + g + "," + (30 + Math.random() * 40) + ",0.95)";
+        x.lineWidth = w; x.lineCap = "round";
+        x.beginPath(); x.moveTo(bx, 128);
+        x.quadraticCurveTo(bx + (Math.random() - 0.5) * 24, 128 - h * 0.6, bx + (Math.random() - 0.5) * 40, 128 - h);
+        x.stroke();
+      }
+      return c;
+    }, 1, 1);
+  }
   function grassTuft(o) {
     o = o || {};
-    const g = new T.Group(), m = mat(0x4e6b2c, grassTex(), 0.95);
-    const n = o.n || 14;
+    const g = new T.Group();
+    const t0 = bladeTex();
+    const m = new T.MeshStandardMaterial({ map: t0, transparent: true, alphaTest: 0.35, roughness: 0.95, side: T.DoubleSide, depthWrite: true });
+    const n = o.n || 5;
     for (let i = 0; i < n; i++) {
-      const h = 0.35 + Math.random() * 0.7;
-      const b = new T.Mesh(new T.PlaneGeometry(0.09, h), m);
-      b.position.set((Math.random() - 0.5) * 0.7, h / 2, (Math.random() - 0.5) * 0.7);
-      b.rotation.y = Math.random() * 3; b.material.side = T.DoubleSide; g.add(b);
+      const h = 0.45 + Math.random() * 0.55, w = h * 0.9;
+      const b = new T.Mesh(new T.PlaneGeometry(w, h), m);
+      b.position.set((Math.random() - 0.5) * 0.8, h / 2, (Math.random() - 0.5) * 0.8);
+      b.rotation.y = Math.random() * 3.14; g.add(b);
     }
     return g;
   }
