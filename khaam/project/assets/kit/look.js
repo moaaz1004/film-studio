@@ -433,7 +433,7 @@
     g.add(cyl(0.06, 0.05, 0.11, mat(0xf2efe6, null, 0.6), [1.2, 0.42, -1.4], 10));
     g.add(cyl(0.055, 0.055, 0.01, mat(0x3a2418, null, 0.4), [1.2, 0.475, -1.4], 10));
     g.add(box(3.2, 0.03, 2.4, mat(0x8a5a4a, clothTex("#8a5a4a"), 1), [0.6, 0.02, 0.6]));
-    const lamp = new T.Mesh(new T.SphereGeometry(0.22, 12, 10), new T.MeshStandardMaterial({ color: 0xfff2d8, emissive: 0xffe6b8, emissiveIntensity: 3.4, roughness: 0.5 }));
+    const lamp = new T.Mesh(new T.SphereGeometry(0.22, 12, 10), new T.MeshStandardMaterial({ color: 0xfff2d8, emissive: 0xffe6b8, emissiveIntensity: 1.7, roughness: 0.5 }));
     lamp.position.set(0.4, 2.7, 0); g.add(lamp);
     g.add(cyl(0.02, 0.02, 0.5, mat(0x3a3a3a, null, 0.6), [0.4, 3.0, 0], 6));
     return { center: { x: 0, z: 0, y: 1.0 }, bed: { x: -2.6, z: -3.2, y: 0.5 }, sofa: { x: 1.9, z: -3.4, y: 0.5 }, table: { x: 1.4, z: -1.4, y: 0.4 }, window: { x: 0.6, z: -5.0, y: 2.0 }, floor: { x: 0, z: 1.5, y: 0.05 } };
@@ -1019,7 +1019,7 @@
     o = o || {};
     const g = new T.Group();
     const geo = new T.CylinderGeometry(o.r0 || 0.25, o.r1 || 1.4, o.h || 3.4, 20, 1, true);
-    const m = new T.Mesh(geo, new T.MeshBasicMaterial({ color: o.color == null ? 0xfff0cc : o.color, transparent: true, opacity: o.op == null ? 0.13 : o.op, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending }));
+    const m = new T.Mesh(geo, new T.MeshBasicMaterial({ color: o.color == null ? 0xfff0cc : o.color, transparent: true, opacity: o.op == null ? 0.09 : o.op, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending }));
     m.position.y = (o.h || 3.4) / 2; g.add(m);
     return g;
   }
@@ -1204,7 +1204,7 @@
           b.position.x = Math.sin(k * 6.28) * 0.12;
         });
       } else if (p.type === "shaft") {
-        g.children.forEach((c) => { if (c.material) c.material.opacity = (p.base.op == null ? 0.13 : p.base.op) * (0.8 + 0.2 * Math.sin(t * 0.9 + p.phase)); });
+        g.children.forEach((c) => { if (c.material) c.material.opacity = (p.base.op == null ? 0.09 : p.base.op) * (0.8 + 0.2 * Math.sin(t * 0.9 + p.phase)); });
       } else if (p.type === "person") {
         const tor = g.userData.torso;
         if (tor) { const k = 1 + 0.022 * Math.sin(t * 1.1 + p.phase * 3); tor.scale.y = k; tor.scale.x = 1 + (k - 1) * 0.5; }
