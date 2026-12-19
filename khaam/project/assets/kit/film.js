@@ -24,6 +24,7 @@
     scene = new T.Scene();
     cam = new T.PerspectiveCamera(36, 1080 / 1920, 0.05, 900);
     World.init(scene);
+    if (F.exposure) World.EXPOSURE = F.exposure;
     Paper.init(paper);
     const used = new Set((F.shots || []).filter((s) => !s.insert).map((s) => s.place || "street"));
     for (const p of F.props || []) used.add(p.place || "street");
@@ -291,7 +292,7 @@
     if (k < 0) return;
     const word = strip(W[k].w); if (!word) return;
     const cy = F.capY || 960, s = 0.86 + 0.14 * back(pop);
-    c.direction = "ltr"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; c.miterLimit = 2;
+    c.direction = F.capDir || "ltr"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; c.miterLimit = 2;
     if (line) {
       let ss = 42;
       c.font = `700 ${ss}px "Baloo Bhaijaan 2"`;
@@ -299,11 +300,13 @@
       c.lineWidth = ss * 0.34; c.strokeStyle = "rgba(8,8,10,0.72)"; c.strokeText(line, 540, cy - 205);
       c.fillStyle = "rgba(255,255,255,0.92)"; c.fillText(line, 540, cy - 205);
     }
+    const up = F.capUpper !== false;
     let size = F.capSize || 124;
     c.font = `800 ${size}px "Baloo Bhaijaan 2"`;
-    while (c.measureText(word.toUpperCase()).width > 980 && size > 64) { size -= 4; c.font = `800 ${size}px "Baloo Bhaijaan 2"`; }
+    const shown = up ? word.toUpperCase() : word;
+    while (c.measureText(shown).width > 980 && size > 64) { size -= 4; c.font = `800 ${size}px "Baloo Bhaijaan 2"`; }
     c.save(); c.translate(540, cy + (1 - pop) * 14); c.scale(s, s);
-    const txt = word.toUpperCase();
+    const txt = shown;
     c.lineWidth = size * 0.22; c.strokeStyle = "rgba(6,6,8,0.60)"; c.strokeText(txt, 0, size * 0.07 + 10);
     c.lineWidth = size * 0.20; c.strokeStyle = "#0b0b0d"; c.strokeText(txt, 0, size * 0.07);
     c.fillStyle = "#ffffff"; c.fillText(txt, 0, size * 0.07);

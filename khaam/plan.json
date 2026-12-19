@@ -1,207 +1,1968 @@
 {
- "title": "Camera & 3D demo",
- "postTitle": "demo",
- "caption": "demo",
+ "title": "ماذا لو نام البشر ١٠٠٠ سنة",
  "fps": 30,
- "tail": 0.6,
- "bed": "none",
- "board": [
-  0,
-  1,
-  2
- ],
- "cast": {
-  "officer": {
-   "name": "officer",
-   "skin": "#f0d3b6",
-   "wear": "shirt",
-   "color": "#46566e",
-   "color2": "#2f3b4c",
-   "head": "cap",
-   "headColor": "#2c3644",
-   "beard": "stubble",
-   "beardColor": "#2b2118",
-   "moustache": true,
-   "build": "normal",
-   "age": "mid"
-  },
-  "soldier": {
-   "name": "soldier",
-   "skin": "#e9c9a6",
-   "wear": "coverall",
-   "color": "#7a7350",
-   "color2": "#5f5a3c",
-   "head": "helmet",
-   "headColor": "#69704c",
-   "beard": "short",
-   "beardColor": "#33261c",
-   "moustache": true,
-   "build": "normal"
-  }
- },
+ "quality": "final",
+ "exposure": 1.22,
+ "capSize": 118,
+ "capY": 940,
+ "capDir": "rtl",
+ "capUpper": false,
+ "cast": {},
  "props": [
   {
-   "id": "b1c",
-   "type": "bomber",
+   "id": "c_car",
+   "type": "car",
    "place": "city",
    "at": [
-    -1.5,
-    0,
-    -18
+    2.6,
+    -3
    ],
-   "y": 11,
+   "y": 0,
+   "rot": 12,
    "opts": {
-    "scale": 2.2
+    "color": 9058866
    }
   },
   {
-   "id": "sm1",
-   "type": "smoke",
+   "id": "c_p1",
+   "type": "person",
    "place": "city",
    "at": [
-    -1.5,
-    0,
-    -20
+    -2.2,
+    1.5
    ],
-   "y": 11.5,
+   "y": 0.02,
+   "rot": 20,
+   "opts": {
+    "pose": "lie",
+    "shirt": 4872811,
+    "pants": 3093824
+   }
+  },
+  {
+   "id": "c_p2",
+   "type": "person",
+   "place": "city",
+   "at": [
+    2.0,
+    5.0
+   ],
+   "y": 0.02,
+   "rot": -35,
+   "opts": {
+    "pose": "lie",
+    "shirt": 7031370,
+    "pants": 3356220
+   }
+  },
+  {
+   "id": "c_p3",
+   "type": "person",
+   "place": "city",
+   "at": [
+    -1.0,
+    -6.0
+   ],
+   "y": 0.02,
+   "rot": 110,
+   "opts": {
+    "pose": "lie",
+    "shirt": 4151882,
+    "pants": 2830392
+   }
+  },
+  {
+   "id": "c_papers",
+   "type": "papers",
+   "place": "city",
+   "at": [
+    0.5,
+    -2
+   ],
+   "opts": {
+    "n": 9
+   }
+  },
+  {
+   "id": "c_water",
+   "type": "water",
+   "place": "city",
+   "at": [
+    0,
+    0
+   ],
+   "y": 0.07,
+   "opts": {
+    "size": 26,
+    "color": 3364459,
+    "op": 1.0
+   },
+   "from": 11
+  },
+  {
+   "id": "c_spray",
+   "type": "spray",
+   "place": "city",
+   "at": [
+    3.2,
+    -6
+   ],
+   "y": 0.2,
+   "opts": {
+    "n": 16
+   },
+   "from": 11
+  },
+  {
+   "id": "c_dust",
+   "type": "dust",
+   "place": "city",
+   "at": [
+    0,
+    0
+   ],
+   "y": 1.2,
+   "opts": {
+    "n": 24
+   }
+  },
+  {
+   "id": "c_g1",
+   "type": "glow",
+   "place": "city",
+   "at": [
+    -8.2,
+    -8
+   ],
+   "y": 4.75,
+   "opts": {
+    "color": 16771504,
+    "r": 0.17
+   }
+  },
+  {
+   "id": "c_g2",
+   "type": "glow",
+   "place": "city",
+   "at": [
+    8.2,
+    4
+   ],
+   "y": 4.75,
+   "opts": {
+    "color": 16761415,
+    "r": 0.17
+   }
+  },
+  {
+   "id": "c_g3",
+   "type": "glow",
+   "place": "city",
+   "at": [
+    -8.2,
+    16
+   ],
+   "y": 4.75,
+   "opts": {
+    "color": 16747098,
+    "r": 0.15
+   }
+  },
+  {
+   "id": "c_birds",
+   "type": "birds",
+   "place": "city",
+   "at": [
+    0,
+    -18
+   ],
+   "y": 8.5,
+   "opts": {
+    "n": 7
+   },
+   "from": 20
+  },
+  {
+   "id": "c_gt1",
+   "type": "grassTuft",
+   "place": "city",
+   "at": [
+    -4,
+    3
+   ],
+   "opts": {
+    "n": 12
+   },
+   "from": 17
+  },
+  {
+   "id": "c_gt2",
+   "type": "grassTuft",
+   "place": "city",
+   "at": [
+    4,
+    -2
+   ],
+   "opts": {
+    "n": 14
+   },
+   "from": 17
+  },
+  {
+   "id": "c_tr1",
+   "type": "tree",
+   "place": "city",
+   "at": [
+    -5.5,
+    -7
+   ],
+   "opts": {
+    "h": 4.6
+   },
+   "from": 19
+  },
+  {
+   "id": "c_tr2",
+   "type": "tree",
+   "place": "city",
+   "at": [
+    6.0,
+    -13
+   ],
+   "opts": {
+    "h": 3.8
+   },
+   "from": 19
+  },
+  {
+   "id": "c_dr1",
+   "type": "deer",
+   "place": "city",
+   "at": [
+    0,
+    4
+   ],
+   "from": 23
+  },
+  {
+   "id": "c_s1",
+   "type": "person",
+   "place": "city",
+   "at": [
+    -2.0,
+    0.5
+   ],
+   "y": 0.02,
+   "rot": 25,
+   "opts": {
+    "pose": "stand",
+    "shirt": 4876923,
+    "pants": 3093824
+   },
+   "from": 38
+  },
+  {
+   "id": "c_s2",
+   "type": "person",
+   "place": "city",
+   "at": [
+    1.6,
+    -1.2
+   ],
+   "y": 0.02,
+   "rot": -150,
+   "opts": {
+    "pose": "stand",
+    "shirt": 8084042,
+    "pants": 3356220
+   },
+   "from": 38
+  },
+  {
+   "id": "r_bed",
+   "type": "person",
+   "place": "room",
+   "at": [
+    -2.6,
+    -3.2
+   ],
+   "y": 0.56,
+   "rot": 0,
+   "opts": {
+    "pose": "lie",
+    "shirt": 4872811,
+    "pants": 3093824
+   }
+  },
+  {
+   "id": "r_sofa",
+   "type": "person",
+   "place": "room",
+   "at": [
+    1.9,
+    -3.4
+   ],
+   "y": 0.45,
+   "rot": 0,
+   "opts": {
+    "pose": "lie",
+    "shirt": 7031370,
+    "pants": 3356220
+   }
+  },
+  {
+   "id": "r_floor",
+   "type": "person",
+   "place": "room",
+   "at": [
+    0.6,
+    0.8
+   ],
+   "y": 0.04,
+   "rot": 55,
+   "opts": {
+    "pose": "lie",
+    "shirt": 4151882,
+    "pants": 2830392
+   }
+  },
+  {
+   "id": "r_phone",
+   "type": "phone",
+   "place": "room",
+   "at": [
+    1.6,
+    -1.2
+   ],
+   "y": 0.38
+  },
+  {
+   "id": "r_food1",
+   "type": "food",
+   "place": "room",
+   "at": [
+    1.78,
+    -1.52
+   ],
+   "y": 0.38,
+   "opts": {
+    "color": 9075274
+   }
+  },
+  {
+   "id": "r_food2",
+   "type": "food",
+   "place": "room",
+   "at": [
+    1.95,
+    -1.24
+   ],
+   "y": 0.38,
+   "opts": {
+    "color": 8018490
+   }
+  },
+  {
+   "id": "r_flies",
+   "type": "flies",
+   "place": "room",
+   "at": [
+    1.85,
+    -1.4
+   ],
+   "y": 0.0,
+   "opts": {
+    "n": 8
+   },
+   "from": 14
+  },
+  {
+   "id": "r_ants",
+   "type": "ants",
+   "place": "room",
+   "at": [
+    -3.0,
+    1.0
+   ],
+   "y": 0.01,
+   "opts": {
+    "n": 14
+   },
+   "from": 15
+  },
+  {
+   "id": "r_tap",
+   "type": "tap",
+   "place": "room",
+   "at": [
+    -4.0,
+    -1.2
+   ],
+   "y": 0.0
+  },
+  {
+   "id": "r_gt1",
+   "type": "grassTuft",
+   "place": "room",
+   "at": [
+    -1.2,
+    1.4
+   ],
+   "opts": {
+    "n": 14
+   },
+   "from": 17
+  },
+  {
+   "id": "r_gt2",
+   "type": "grassTuft",
+   "place": "room",
+   "at": [
+    0.2,
+    -0.6
+   ],
+   "opts": {
+    "n": 12
+   },
+   "from": 17
+  },
+  {
+   "id": "r_drips",
+   "type": "drips",
+   "place": "room",
+   "at": [
+    0.2,
+    0.6
+   ],
+   "y": 3.0,
+   "opts": {
+    "n": 7
+   },
+   "from": 16
+  },
+  {
+   "id": "r_water",
+   "type": "water",
+   "place": "room",
+   "at": [
+    0.2,
+    0.6
+   ],
+   "y": 0.03,
+   "opts": {
+    "size": 2.6,
+    "color": 3820114,
+    "op": 0.85
+   },
+   "from": 16
+  },
+  {
+   "id": "r_shaft",
+   "type": "shaft",
+   "place": "room",
+   "at": [
+    0.2,
+    -1.2
+   ],
+   "y": 0.0,
+   "opts": {
+    "r0": 0.3,
+    "r1": 1.6,
+    "h": 3.2,
+    "op": 0.15
+   },
+   "from": 31
+  },
+  {
+   "id": "r_dust",
+   "type": "dust",
+   "place": "room",
+   "at": [
+    0,
+    -1
+   ],
+   "y": 1.0,
+   "opts": {
+    "n": 20
+   }
+  },
+  {
+   "id": "r_sit1",
+   "type": "person",
+   "place": "room",
+   "at": [
+    -2.2,
+    -1.7
+   ],
+   "y": 0.0,
+   "rot": -90,
+   "opts": {
+    "pose": "sit",
+    "shirt": 4872811,
+    "pants": 3093824
+   },
+   "from": 30
+  },
+  {
+   "id": "r_sit2",
+   "type": "person",
+   "place": "room",
+   "at": [
+    1.4,
+    -2.2
+   ],
+   "y": 0.0,
+   "rot": -100,
+   "opts": {
+    "pose": "sit",
+    "shirt": 7031370,
+    "pants": 3356220
+   },
+   "from": 33
+  },
+  {
+   "id": "r_stand1",
+   "type": "person",
+   "place": "room",
+   "at": [
+    0.8,
+    1.6
+   ],
+   "y": 0.0,
+   "rot": -20,
+   "opts": {
+    "pose": "stand",
+    "shirt": 4151882,
+    "pants": 2830392
+   },
+   "from": 33
+  },
+  {
+   "id": "r_tr1",
+   "type": "tree",
+   "place": "room",
+   "at": [
+    2.4,
+    0.6
+   ],
+   "opts": {
+    "h": 3.2
+   },
+   "from": 35
+  },
+  {
+   "id": "o_s1",
+   "type": "person",
+   "place": "office",
+   "at": [
+    -5,
+    -4.1
+   ],
+   "y": 0.0,
+   "rot": 180,
+   "opts": {
+    "pose": "sit",
+    "shirt": 4872811,
+    "pants": 3093824
+   }
+  },
+  {
+   "id": "o_s2",
+   "type": "person",
+   "place": "office",
+   "at": [
+    0,
+    0.9
+   ],
+   "y": 0.0,
+   "rot": 180,
+   "opts": {
+    "pose": "sit",
+    "shirt": 7031370,
+    "pants": 3356220
+   }
+  },
+  {
+   "id": "o_s3",
+   "type": "person",
+   "place": "office",
+   "at": [
+    5,
+    5.9
+   ],
+   "y": 0.0,
+   "rot": 180,
+   "opts": {
+    "pose": "sit",
+    "shirt": 4151882,
+    "pants": 2830392
+   }
+  },
+  {
+   "id": "o_l1",
+   "type": "person",
+   "place": "office",
+   "at": [
+    -2.5,
+    2.0
+   ],
+   "y": 0.02,
+   "rot": 70,
+   "opts": {
+    "pose": "lie",
+    "shirt": 5917291,
+    "pants": 2830392
+   }
+  },
+  {
+   "id": "o_dust",
+   "type": "dust",
+   "place": "office",
+   "at": [
+    0,
+    -1
+   ],
+   "y": 1.6,
+   "opts": {
+    "n": 22
+   }
+  },
+  {
+   "id": "o_papers",
+   "type": "papers",
+   "place": "office",
+   "at": [
+    0,
+    -1
+   ],
    "opts": {
     "n": 8
    }
   },
   {
-   "id": "fl1",
-   "type": "flak",
-   "place": "city",
+   "id": "a_s1",
+   "type": "person",
+   "place": "airport",
    "at": [
-    2,
-    0,
-    -20
+    -5.9,
+    1.0
    ],
-   "y": 15,
+   "y": 0.0,
+   "rot": 180,
    "opts": {
-    "n": 5,
-    "spread": 16
+    "pose": "sit",
+    "shirt": 4872811,
+    "pants": 3093824
+   }
+  },
+  {
+   "id": "a_s2",
+   "type": "person",
+   "place": "airport",
+   "at": [
+    -3.8,
+    3.4
+   ],
+   "y": 0.0,
+   "rot": 180,
+   "opts": {
+    "pose": "sit",
+    "shirt": 7031370,
+    "pants": 3356220
+   }
+  },
+  {
+   "id": "a_s3",
+   "type": "person",
+   "place": "airport",
+   "at": [
+    -4.9,
+    5.8
+   ],
+   "y": 0.0,
+   "rot": 180,
+   "opts": {
+    "pose": "sit",
+    "shirt": 4151882,
+    "pants": 2830392
+   }
+  },
+  {
+   "id": "a_l1",
+   "type": "person",
+   "place": "airport",
+   "at": [
+    -1.0,
+    6.0
+   ],
+   "y": 0.02,
+   "rot": 40,
+   "opts": {
+    "pose": "lie",
+    "shirt": 5917291,
+    "pants": 2830392
+   }
+  },
+  {
+   "id": "a_dust",
+   "type": "dust",
+   "place": "airport",
+   "at": [
+    0,
+    2
+   ],
+   "y": 2.0,
+   "opts": {
+    "n": 26
+   }
+  },
+  {
+   "id": "a_papers",
+   "type": "papers",
+   "place": "airport",
+   "at": [
+    0,
+    4
+   ],
+   "opts": {
+    "n": 10
+   }
+  },
+  {
+   "id": "h_p1",
+   "type": "person",
+   "place": "hospital",
+   "at": [
+    -1.5,
+    -6.0
+   ],
+   "y": 0.88,
+   "rot": 0,
+   "opts": {
+    "pose": "lie",
+    "shirt": 10135732,
+    "pants": 10135732
+   }
+  },
+  {
+   "id": "h_p2",
+   "type": "person",
+   "place": "hospital",
+   "at": [
+    -1.5,
+    -2.0
+   ],
+   "y": 0.88,
+   "rot": 0,
+   "opts": {
+    "pose": "lie",
+    "shirt": 10135732,
+    "pants": 10135732
+   }
+  },
+  {
+   "id": "h_p3",
+   "type": "person",
+   "place": "hospital",
+   "at": [
+    -1.5,
+    2.0
+   ],
+   "y": 0.88,
+   "rot": 0,
+   "opts": {
+    "pose": "lie",
+    "shirt": 10135732,
+    "pants": 10135732
+   }
+  },
+  {
+   "id": "h_dust",
+   "type": "dust",
+   "place": "hospital",
+   "at": [
+    0,
+    -1
+   ],
+   "y": 1.2,
+   "opts": {
+    "n": 18
+   }
+  },
+  {
+   "id": "t_l1",
+   "type": "person",
+   "place": "tunnel",
+   "at": [
+    2.6,
+    2.0
+   ],
+   "y": 1.0,
+   "rot": 0,
+   "opts": {
+    "pose": "lie",
+    "shirt": 4872811,
+    "pants": 3093824
+   }
+  },
+  {
+   "id": "t_drips",
+   "type": "drips",
+   "place": "tunnel",
+   "at": [
+    0,
+    0
+   ],
+   "y": 2.4,
+   "opts": {
+    "n": 10
+   }
+  },
+  {
+   "id": "t_bag",
+   "type": "bag",
+   "place": "tunnel",
+   "at": [
+    0.9,
+    2.0
+   ],
+   "y": 0.35,
+   "from": 6
+  },
+  {
+   "id": "t_dust",
+   "type": "dust",
+   "place": "tunnel",
+   "at": [
+    0,
+    0
+   ],
+   "y": 1.4,
+   "opts": {
+    "n": 18
+   }
+  },
+  {
+   "id": "ru_l1",
+   "type": "person",
+   "place": "ruins",
+   "at": [
+    -1.0,
+    2.0
+   ],
+   "y": 0.03,
+   "rot": 25,
+   "opts": {
+    "pose": "lie",
+    "shirt": 4872811,
+    "pants": 3093824
+   }
+  },
+  {
+   "id": "ru_l2",
+   "type": "person",
+   "place": "ruins",
+   "at": [
+    2.5,
+    -4.0
+   ],
+   "y": 0.03,
+   "rot": -60,
+   "opts": {
+    "pose": "lie",
+    "shirt": 7031370,
+    "pants": 3356220
+   }
+  },
+  {
+   "id": "ru_gt1",
+   "type": "grassTuft",
+   "place": "ruins",
+   "at": [
+    -4,
+    4
+   ],
+   "opts": {
+    "n": 16
+   },
+   "from": 12
+  },
+  {
+   "id": "ru_gt2",
+   "type": "grassTuft",
+   "place": "ruins",
+   "at": [
+    3,
+    -2
+   ],
+   "opts": {
+    "n": 14
+   },
+   "from": 12
+  },
+  {
+   "id": "ru_gt3",
+   "type": "grassTuft",
+   "place": "ruins",
+   "at": [
+    0,
+    9
+   ],
+   "opts": {
+    "n": 16
+   },
+   "from": 12
+  },
+  {
+   "id": "ru_gt4",
+   "type": "grassTuft",
+   "place": "ruins",
+   "at": [
+    -6,
+    -8
+   ],
+   "opts": {
+    "n": 14
+   },
+   "from": 12
+  },
+  {
+   "id": "ru_tr1",
+   "type": "tree",
+   "place": "ruins",
+   "at": [
+    -6,
+    -2
+   ],
+   "opts": {
+    "h": 4.8
+   },
+   "from": 13
+  },
+  {
+   "id": "ru_tr2",
+   "type": "tree",
+   "place": "ruins",
+   "at": [
+    5.5,
+    -11
+   ],
+   "opts": {
+    "h": 4.0
+   },
+   "from": 13
+  },
+  {
+   "id": "ru_tr3",
+   "type": "tree",
+   "place": "ruins",
+   "at": [
+    7,
+    7
+   ],
+   "opts": {
+    "h": 3.4
+   },
+   "from": 18
+  },
+  {
+   "id": "ru_birds",
+   "type": "birds",
+   "place": "ruins",
+   "at": [
+    0,
+    -14
+   ],
+   "y": 7.5,
+   "opts": {
+    "n": 8
+   },
+   "from": 13
+  },
+  {
+   "id": "ru_papers",
+   "type": "papers",
+   "place": "ruins",
+   "at": [
+    0,
+    2
+   ],
+   "opts": {
+    "n": 8
+   },
+   "from": 14
+  },
+  {
+   "id": "ru_deer",
+   "type": "deer",
+   "place": "ruins",
+   "at": [
+    0,
+    4
+   ],
+   "from": 19
+  },
+  {
+   "id": "ru_rebar",
+   "type": "rebar",
+   "place": "ruins",
+   "at": [
+    -3,
+    5
+   ],
+   "opts": {
+    "n": 8
+   },
+   "from": 19
+  },
+  {
+   "id": "ru_bag",
+   "type": "bag",
+   "place": "ruins",
+   "at": [
+    2.6,
+    3
+   ],
+   "y": 0.4,
+   "from": 19
+  },
+  {
+   "id": "ru_dust",
+   "type": "dust",
+   "place": "ruins",
+   "at": [
+    0,
+    0
+   ],
+   "y": 1.4,
+   "opts": {
+    "n": 24
+   }
+  },
+  {
+   "id": "ru_s1",
+   "type": "person",
+   "place": "ruins",
+   "at": [
+    -1.5,
+    1.0
+   ],
+   "y": 0.03,
+   "rot": 15,
+   "opts": {
+    "pose": "stand",
+    "shirt": 4876923,
+    "pants": 3093824
+   },
+   "from": 34
+  },
+  {
+   "id": "ru_s2",
+   "type": "person",
+   "place": "ruins",
+   "at": [
+    1.2,
+    -0.4
+   ],
+   "y": 0.03,
+   "rot": -160,
+   "opts": {
+    "pose": "stand",
+    "shirt": 8084042,
+    "pants": 3356220
+   },
+   "from": 37
+  },
+  {
+   "id": "co_l1",
+   "type": "person",
+   "place": "coast",
+   "at": [
+    0.0,
+    -3.0
+   ],
+   "y": 0.03,
+   "rot": 15,
+   "opts": {
+    "pose": "lie",
+    "shirt": 4872811,
+    "pants": 3093824
+   }
+  },
+  {
+   "id": "co_birds",
+   "type": "birds",
+   "place": "coast",
+   "at": [
+    0,
+    2
+   ],
+   "y": 6.5,
+   "opts": {
+    "n": 9
+   },
+   "from": 15
+  },
+  {
+   "id": "co_dust",
+   "type": "dust",
+   "place": "coast",
+   "at": [
+    0,
+    -8
+   ],
+   "y": 0.8,
+   "opts": {
+    "n": 20
+   }
+  },
+  {
+   "id": "co_boat",
+   "type": "boat",
+   "place": "coast",
+   "at": [
+    -5,
+    12
+   ],
+   "y": 0.1,
+   "from": 20
+  },
+  {
+   "id": "co_deer",
+   "type": "deer",
+   "place": "coast",
+   "at": [
+    1,
+    -4
+   ],
+   "from": 22
+  },
+  {
+   "id": "co_s1",
+   "type": "person",
+   "place": "coast",
+   "at": [
+    0.4,
+    -1.0
+   ],
+   "y": 0.03,
+   "rot": 10,
+   "opts": {
+    "pose": "stand",
+    "shirt": 4876923,
+    "pants": 3093824
+   },
+   "from": 36
+  },
+  {
+   "id": "st_dust",
+   "type": "dust",
+   "place": "strata",
+   "at": [
+    0,
+    10
+   ],
+   "y": 4.6,
+   "opts": {
+    "n": 26,
+    "color": 15130056
+   }
+  },
+  {
+   "id": "st_dust2",
+   "type": "dust",
+   "place": "strata",
+   "at": [
+    0,
+    11
+   ],
+   "y": 3.0,
+   "opts": {
+    "n": 18,
+    "color": 10132122
+   }
+  },
+  {
+   "id": "st_drips",
+   "type": "drips",
+   "place": "strata",
+   "at": [
+    0,
+    10
+   ],
+   "y": 6.5,
+   "opts": {
+    "n": 12
+   }
+  },
+  {
+   "id": "st_water",
+   "type": "water",
+   "place": "strata",
+   "at": [
+    0,
+    10
+   ],
+   "y": -1.1,
+   "opts": {
+    "size": 18,
+    "op": 0.85
    }
   }
  ],
  "shots": [
   {
-   "say": "Dolly in.",
-   "place": "city",
-   "time": "night",
-   "cam": {
-    "on": "officer",
-    "size": "medium",
-    "angle": 10,
-    "move": "dolly",
-    "speed": 0.85,
-    "handheld": 1
-   },
-   "people": [
-    {
-     "id": "officer",
-     "at": [
-      0,
-      2
-     ],
-     "face": "worry",
-     "pose": "stand",
-     "look": "up"
-    },
-    {
-     "id": "soldier",
-     "at": [
-      1.1,
-      2.3
-     ],
-     "face": "think",
-     "pose": "stand",
-     "look": "up"
-    }
-   ]
-  },
-  {
-   "say": "Truck across.",
-   "place": "city",
-   "time": "night",
-   "cam": {
-    "on": [
-     "officer",
-     "soldier"
-    ],
-    "size": "medium",
-    "angle": -6,
-    "move": "truck",
-    "speed": 0.9,
-    "dist": 1.75
-   },
-   "people": [
-    {
-     "id": "officer",
-     "at": [
-      -0.2,
-      2
-     ],
-     "to": [
-      0.4,
-      2
-     ],
-     "w0": 0,
-     "w1": 1,
-     "face": "worry",
-     "pose": "walk",
-     "look": "up"
-    },
-    {
-     "id": "soldier",
-     "at": [
-      1.2,
-      2.3
-     ],
-     "face": "think",
-     "pose": "stand",
-     "look": "up"
-    }
-   ]
-  },
-  {
-   "say": "Crane up.",
+   "say": "لو كلنا نمنا في نفس اللحظة.",
    "place": "city",
    "time": "night",
    "cam": {
     "on": [
      0,
-     7,
+     1.4,
+     0
+    ],
+    "size": "vwide",
+    "angle": 8,
+    "move": "crane"
+   },
+   "people": []
+  },
+  {
+   "say": "في ثانية واحدة.",
+   "place": "city",
+   "time": "night",
+   "cam": {
+    "on": "c_p1",
+    "size": "medium",
+    "angle": 26,
+    "move": "push"
+   },
+   "people": []
+  },
+  {
+   "say": "الشوارع سكتت.",
+   "place": "city",
+   "time": "dusk",
+   "cam": {
+    "on": [
+     0,
+     2.0,
+     -4
+    ],
+    "size": "vwide",
+    "angle": 0,
+    "move": "crane-down"
+   },
+   "people": []
+  },
+  {
+   "say": "عربية وقفت في نص الطريق.",
+   "place": "city",
+   "time": "night",
+   "cam": {
+    "on": "c_car",
+    "size": "wide",
+    "angle": 24,
+    "move": "truck"
+   },
+   "people": []
+  },
+  {
+   "say": "القهوة لسه سخنة على الترابيزة.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": [
+     1.2,
+     0.45,
+     -1.4
+    ],
+    "size": "close",
+    "angle": 8,
+    "move": "push"
+   },
+   "people": []
+  },
+  {
+   "say": "التليفونات بترن، ومفيش رد.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": "r_phone",
+    "size": "close",
+    "angle": 18,
+    "move": "pushfov"
+   },
+   "people": []
+  },
+  {
+   "say": "المكتب نوره شغال، والكراسي فاضية.",
+   "place": "office",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     1.5,
+     0
+    ],
+    "size": "vwide",
+    "angle": 0,
+    "move": "truck"
+   },
+   "people": []
+  },
+  {
+   "say": "المطار وقف، والطيارة على الأرض.",
+   "place": "airport",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     2.2,
+     2
+    ],
+    "size": "vwide",
+    "angle": 6,
+    "move": "crane"
+   },
+   "people": []
+  },
+  {
+   "say": "أول يوم، الكهربا قطعت.",
+   "place": "city",
+   "time": "dusk",
+   "cam": {
+    "on": [
+     0,
+     1.4,
+     -2
+    ],
+    "size": "wide",
+    "angle": 10,
+    "move": "pushfov"
+   },
+   "people": []
+  },
+  {
+   "say": "المستشفيات بقت ضلمة.",
+   "place": "hospital",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     1.2,
+     -2
+    ],
+    "size": "wide",
+    "angle": 0,
+    "move": "dolly"
+   },
+   "people": []
+  },
+  {
+   "say": "أول أسبوع، الماية وقفت.",
+   "place": "tunnel",
+   "time": "night",
+   "cam": {
+    "on": [
+     0,
+     1.5,
      -4
     ],
     "size": "wide",
-    "angle": 6,
-    "move": "crane",
-    "speed": 0.8,
-    "dist": 1.0
+    "angle": 4,
+    "move": "push"
    },
-   "people": [
-    {
-     "id": "officer",
-     "at": [
-      0,
-      2
-     ],
-     "face": "shock",
-     "pose": "point",
-     "look": "up"
-    },
-    {
-     "id": "soldier",
-     "at": [
-      1.1,
-      2.3
-     ],
-     "face": "scared",
-     "pose": "stand",
-     "look": "up"
+   "people": []
+  },
+  {
+   "say": "الحنفيات نشفت.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": "r_tap",
+    "size": "close",
+    "angle": 14,
+    "move": "push"
+   },
+   "people": []
+  },
+  {
+   "say": "أول شهر، المواسير بتنفجر.",
+   "place": "city",
+   "time": "sunset",
+   "cam": {
+    "on": [
+     0,
+     0.8,
+     0
+    ],
+    "size": "wide",
+    "angle": 6,
+    "move": "dolly",
+    "height": "low"
+   },
+   "people": []
+  },
+  {
+   "say": "الماية نزلت الشوارع.",
+   "place": "city",
+   "time": "sunset",
+   "cam": {
+    "on": [
+     0,
+     0.6,
+     2
+    ],
+    "size": "medium",
+    "angle": 0,
+    "move": "truck",
+    "height": "low"
+   },
+   "people": []
+  },
+  {
+   "say": "الأكل في التلاجات باظ.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": [
+     1.85,
+     0.42,
+     -1.4
+    ],
+    "size": "close",
+    "angle": 12,
+    "move": "push"
+   },
+   "people": []
+  },
+  {
+   "say": "النمل دخل المطابخ.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": "r_ants",
+    "size": "detail",
+    "angle": 6,
+    "move": "push",
+    "height": "ground"
+   },
+   "people": []
+  },
+  {
+   "say": "سنة، الأسطح بقت تسرب.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": [
+     0.2,
+     1.0,
+     0.6
+    ],
+    "size": "wide",
+    "angle": 8,
+    "move": "crane-down"
+   },
+   "people": []
+  },
+  {
+   "say": "النجيلة طلعت في الشقق.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": [
+     0,
+     0.5,
+     1.0
+    ],
+    "size": "medium",
+    "angle": 6,
+    "move": "truck",
+    "height": "ground"
+   },
+   "people": []
+  },
+  {
+   "say": "الشجر شق الأسفلت.",
+   "place": "ruins",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     1.6,
+     0
+    ],
+    "size": "wide",
+    "angle": 12,
+    "move": "dolly"
+   },
+   "people": []
+  },
+  {
+   "say": "عشر سنين، الحديد بيصدي.",
+   "place": "ruins",
+   "time": "noon",
+   "cam": {
+    "on": "ru_rebar",
+    "size": "close",
+    "angle": 10,
+    "move": "orbit"
+   },
+   "people": []
+  },
+  {
+   "say": "الكباري بقت تعبانة.",
+   "place": "ruins",
+   "time": "afternoon",
+   "cam": {
+    "on": [
+     0,
+     5.0,
+     0
+    ],
+    "size": "vwide",
+    "angle": 0,
+    "move": "crane"
+   },
+   "people": []
+  },
+  {
+   "say": "مية سنة، المدن أطلال.",
+   "place": "ruins",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     3.0,
+     -6
+    ],
+    "size": "vwide",
+    "angle": 0,
+    "move": "crane-down"
+   },
+   "people": []
+  },
+  {
+   "say": "الغابات رجعت مكانها.",
+   "place": "ruins",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     2.0,
+     -10
+    ],
+    "size": "wide",
+    "angle": 0,
+    "move": "truck"
+   },
+   "people": []
+  },
+  {
+   "say": "غزلان بتمشي في الميادين.",
+   "place": "ruins",
+   "time": "noon",
+   "cam": {
+    "on": "ru_deer",
+    "size": "wide",
+    "angle": 15,
+    "move": "dolly"
+   },
+   "people": []
+  },
+  {
+   "say": "ألف سنة، مفيش حجر.",
+   "place": "strata",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     4.0,
+     12
+    ],
+    "size": "wide",
+    "angle": 0,
+    "move": "truck"
+   },
+   "people": []
+  },
+  {
+   "say": "التراب غطى كل حاجة.",
+   "place": "coast",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     1.4,
+     0
+    ],
+    "size": "wide",
+    "angle": 175,
+    "move": "crane"
+   },
+   "people": []
+  },
+  {
+   "say": "وأجسامهم؟ نايمة.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": "r_bed",
+    "size": "close",
+    "angle": 24,
+    "move": "push"
+   },
+   "people": []
+  },
+  {
+   "say": "الشعر طال، والضوافر طالت.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": [
+     -2.0,
+     0.8,
+     -3.2
+    ],
+    "size": "close",
+    "angle": 8,
+    "move": "pushfov"
+   },
+   "people": []
+  },
+  {
+   "say": "الوش بقى هادي.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": [
+     -2.0,
+     0.8,
+     -3.2
+    ],
+    "size": "close",
+    "angle": -14,
+    "move": "pushfov"
+   },
+   "people": []
+  },
+  {
+   "say": "مفيش حد عرف حاجة.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": [
+     0,
+     1.2,
+     -1
+    ],
+    "size": "wide",
+    "angle": 0,
+    "move": "pull"
+   },
+   "people": []
+  },
+  {
+   "say": "وفجأة، حد فتح عينه.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": "r_sit1",
+    "size": "medium",
+    "angle": 20,
+    "move": "push"
+   },
+   "people": [],
+   "set": {
+    "r_bed": {
+     "hide": true
     }
-   ]
+   }
+  },
+  {
+   "say": "الشمس دخلت من شق في السقف.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": [
+     0.2,
+     2.4,
+     -1.2
+    ],
+    "size": "wide",
+    "angle": 0,
+    "move": "crane-down"
+   },
+   "people": []
+  },
+  {
+   "say": "حد قعد ومسح عينه.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": "r_sit1",
+    "size": "medium",
+    "angle": -20,
+    "move": "dolly"
+   },
+   "people": []
+  },
+  {
+   "say": "مفيش حد فاهم.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": [
+     0,
+     1.3,
+     -1
+    ],
+    "size": "wide",
+    "angle": 0,
+    "move": "orbit"
+   },
+   "people": []
+  },
+  {
+   "say": "المدينة مش موجودة.",
+   "place": "ruins",
+   "time": "noon",
+   "cam": {
+    "on": "ru_s1",
+    "size": "wide",
+    "angle": 10,
+    "move": "dolly-out"
+   },
+   "people": [],
+   "set": {
+    "ru_l1": {
+     "hide": true
+    }
+   }
+  },
+  {
+   "say": "واحد لقى شجرة في أوضته.",
+   "place": "room",
+   "time": "afternoon",
+   "cam": {
+    "on": "r_tr1",
+    "size": "wide",
+    "angle": 15,
+    "move": "crane"
+   },
+   "people": []
+  },
+  {
+   "say": "وواحد لقى بحر مكان الشارع.",
+   "place": "coast",
+   "time": "sunset",
+   "cam": {
+    "on": "co_s1",
+    "size": "wide",
+    "angle": 175,
+    "move": "push"
+   },
+   "people": [],
+   "set": {
+    "co_l1": {
+     "hide": true
+    }
+   }
+  },
+  {
+   "say": "أول حاجة عملوها، بصوا لبعض.",
+   "place": "ruins",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     1.5,
+     0
+    ],
+    "size": "medium",
+    "angle": 0,
+    "move": "push"
+   },
+   "people": []
+  },
+  {
+   "say": "وبعدين سألوا، نمنا قد إيه؟",
+   "place": "city",
+   "time": "dusk",
+   "cam": {
+    "on": [
+     0,
+     1.4,
+     0
+    ],
+    "size": "wide",
+    "angle": 8,
+    "move": "truck"
+   },
+   "people": [],
+   "set": {
+    "c_p1": {
+     "hide": true
+    },
+    "c_p2": {
+     "hide": true
+    },
+    "c_p3": {
+     "hide": true
+    }
+   }
+  },
+  {
+   "say": "مفيش حد عنده إجابة.",
+   "place": "strata",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     4.0,
+     12
+    ],
+    "size": "medium",
+    "angle": 0,
+    "move": "push"
+   },
+   "people": []
+  },
+  {
+   "say": "صحوا في عالم جديد.",
+   "place": "city",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     3.0,
+     -6
+    ],
+    "size": "vwide",
+    "angle": 0,
+    "move": "crane"
+   },
+   "people": [],
+   "set": {
+    "c_p1": {
+     "hide": true
+    },
+    "c_p2": {
+     "hide": true
+    },
+    "c_p3": {
+     "hide": true
+    }
+   }
+  },
+  {
+   "say": "عالم مش بتاعهم.",
+   "place": "city",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     2.0,
+     -10
+    ],
+    "size": "vwide",
+    "angle": 0,
+    "move": "dolly-out"
+   },
+   "people": [],
+   "set": {
+    "c_p1": {
+     "hide": true
+    },
+    "c_p2": {
+     "hide": true
+    },
+    "c_p3": {
+     "hide": true
+    }
+   }
+  },
+  {
+   "say": "بس المرة دي، عندهم وقت.",
+   "place": "ruins",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     2.0,
+     0
+    ],
+    "size": "wide",
+    "angle": 0,
+    "move": "orbit"
+   },
+   "people": [],
+   "set": {
+    "ru_l1": {
+     "hide": true
+    },
+    "ru_l2": {
+     "hide": true
+    }
+   }
+  },
+  {
+   "say": "يبنوه من الأول.",
+   "place": "ruins",
+   "time": "noon",
+   "cam": {
+    "on": [
+     0,
+     3.0,
+     -8
+    ],
+    "size": "vwide",
+    "angle": 0,
+    "move": "crane"
+   },
+   "people": [],
+   "set": {
+    "ru_l1": {
+     "hide": true
+    },
+    "ru_l2": {
+     "hide": true
+    }
+   }
   }
- ]
+ ],
+ "board": [
+  0,
+  3,
+  5,
+  6,
+  7,
+  9,
+  12,
+  15,
+  18
+ ],
+ "cover": {
+  "lines": [
+   "ماذا لو نام",
+   "البشر كلهم",
+   "١٠٠٠ سنة؟"
+  ],
+  "red": 2,
+  "place": "city",
+  "time": "dusk",
+  "cam": {
+   "on": [
+    0,
+    1.6,
+    0
+   ],
+   "size": "wide",
+   "angle": 10,
+   "move": "push"
+  },
+  "size": 132,
+  "y": 340
+ }
 }
