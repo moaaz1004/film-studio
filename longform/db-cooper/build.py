@@ -133,6 +133,10 @@ def ass_name(out):
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv)>1 else "plan"
+    if cmd == "ids":
+        S0 = json.load(open(f"{ROOT}/script.json"))
+        print(json.dumps([c["id"] for c in S0["chapters"]]))
+        raise SystemExit(0)
     S = load()
     if cmd == "ids":
         print(json.dumps([c["id"] for c in S["chapters"]]))
