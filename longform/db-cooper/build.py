@@ -29,7 +29,7 @@ def load():
             b["_wav"] = f"{ROOT}/build/line{idx:03d}.wav"
             b["_img"] = f"{ROOT}/images/{b['img']}.jpg"
             if not os.path.exists(b["_img"]):
-                b["_img"] = f"{ROOT}/images/{b.get('fallback','case_file')}.png"
+                b["_img"] = f"{ROOT}/images/{b.get('fallback','case_file')}.jpg"
             b["_dur"] = dur(b["_mp3"]) + GAP
             b["_start"] = t
             t += b["_dur"]
