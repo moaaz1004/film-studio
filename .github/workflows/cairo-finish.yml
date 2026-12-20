@@ -38,8 +38,13 @@ jobs:
           cp -v extra-chunks/*.mp4 chunks/ | tail -3
           cp plan.sha chunks/plan.sha
           ls chunks/*.mp4 | wc -l
-          ffmpeg -v error -y -i voice.mp3 -ac 1 -ar 48000 voice.wav
           export MAVEN_TOON_HOME="$GITHUB_WORKSPACE/cairo/engine"
+          for i in 1 2 3; do
+            python run_project.py render --workers 2 --budget 1500 2>&1 | tee /tmp/r.log
+            grep -q DONE /tmp/r.log && break
+          done
+          ls chunks/*.mp4 | wc -l
+          ffmpeg -v error -y -i voice.mp3 -ac 1 -ar 48000 voice.wav
           python run_project.py join
           ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of csv=p=0 final.mp4
           ls -la final.mp4
