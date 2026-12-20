@@ -13,20 +13,12 @@ jobs:
           name: anbar-full
           path: dl
       - name: Upload and print links
-        env:
-          HOST_BASE: https://api.gofile.io
         run: |
           ls -la dl
-          SRV=$(curl -s "$HOST_BASE/servers" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['data']['servers'][0]['name'])")
+          SRV=$(curl -s https://api.gofile.io/servers | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['data']['servers'][0]['name'])")
           echo "server=$SRV"
           for f in dl/*.mp4; do
             echo "uploading $f ($(du -h "$f" | cut -f1))"
-            curl -s --retry 3 --max-time 3000 -F "file=@$f" "https://${SRV}.gofile.io/contents/uploadfile" -o "res.json"
-            python3 - "$f" <<'PY'
-import json, sys, os
-name = sys.argv[1]
-d = json.load(open("res.json"))
-data = d.get("data", {})
-print("FILE", os.path.basename(name), "->", data.get("downloadPage"), "| direct:", data.get("directLink"))
-PY
+            curl -s --retry 3 --max-time 3000 -F "file=@$f" "https://${SRV}.gofile.io/contents/uploadfile" -o res.json
+            F="$f" python3 -c "import json,os; d=json.load(open('res.json')); x=d.get('data',{}); print('FILE', os.environ['F'], '->', x.get('downloadPage'), '| direct:', x.get('directLink'))"
           done
