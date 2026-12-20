@@ -1,0 +1,443 @@
+{
+ "slug": "db-cooper",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "-6%",
+ "chapters": [
+  {
+   "id": "ch01",
+   "title": "THE MAN IN THE LAST ROW",
+   "beats": [
+    {
+     "t": "November twenty-fourth, nineteen seventy-one. The night before Thanksgiving.",
+     "img": "airport_night",
+     "kb": "in"
+    },
+    {
+     "t": "At Portland International Airport, a man in his mid-forties walked up to the Northwest Orient ticket counter and paid cash for a one-way seat to Seattle. He gave the name Dan Cooper.",
+     "img": "ticket_counter",
+     "kb": "right"
+    },
+    {
+     "t": "He wore a dark suit, a white shirt, a thin black tie and brown shoes. He carried a black briefcase and a brown paper bag. Nothing about him stood out.",
+     "img": "man_walking",
+     "kb": "in"
+    },
+    {
+     "t": "He took a seat in the last row of the cabin, ordered a bourbon and soda, and waited.",
+     "img": "cabin_lastrow",
+     "kb": "left"
+    },
+    {
+     "t": "The aircraft was a Boeing 727. Three engines, a T-tail, and one feature no other airliner in the world had: a staircase built into the belly of the plane that could be lowered in flight.",
+     "img": "aircraft_tarmac",
+     "kb": "out"
+    },
+    {
+     "t": "Minutes after takeoff, the man handed a flight attendant a note. She thought it was a phone number from a lonely businessman and dropped it in her purse. He leaned across the aisle. Miss, he said, you had better look at that note. I have a bomb.",
+     "img": "note_hand",
+     "kb": "in"
+    }
+   ]
+  },
+  {
+   "id": "ch02",
+   "title": "THE NOTE",
+   "beats": [
+    {
+     "t": "Her name was Florence Schaffner. She opened the note. In neat capital letters, printed with a felt-tip pen, it said: I have a bomb in my briefcase and want you to sit by me.",
+     "img": "note_close",
+     "kb": "in"
+    },
+    {
+     "t": "She sat down. She asked to see it. He opened the case: a battery, wires, and two rows of red cylinders that looked like dynamite.",
+     "img": "briefcase_open",
+     "kb": "in"
+    },
+    {
+     "t": "Then came the demands, written out by the flight attendant and carried to the cockpit. Two hundred thousand dollars, in twenty-dollar bills. Four parachutes, two back packs and two chest packs. And a fuel truck waiting on the runway in Seattle.",
+     "img": "cockpit_note",
+     "kb": "right"
+    },
+    {
+     "t": "He asked for the money in what he called negotiable American currency.",
+     "img": "money_bag",
+     "kb": "in"
+    },
+    {
+     "t": "Four parachutes was deliberate. Four meant two people. Investigators believed he wanted them to think he would take a hostage with him, because nobody sabotages a parachute they might have to jump from themselves.",
+     "img": "parachutes",
+     "kb": "out"
+    },
+    {
+     "t": "In the cockpit, Captain William Scott radioed Northwest operations. The president of the airline, Donald Nyrop, gave the order: pay him, and do everything he says.",
+     "img": "cockpit_crew",
+     "kb": "in"
+    },
+    {
+     "t": "For two hours, the plane circled over Puget Sound while the FBI and Seattle police assembled a ransom in the middle of the night.",
+     "img": "circling_dusk",
+     "kb": "out"
+    }
+   ]
+  },
+  {
+   "id": "ch03",
+   "title": "TWO HOURS OVER SEATTLE",
+   "beats": [
+    {
+     "t": "In the cabin, a young flight attendant named Tina Mucklow sat beside him. She was the only person he allowed near.",
+     "img": "attendant_seat",
+     "kb": "in"
+    },
+    {
+     "t": "He was calm. She later said he was not nervous, not cruel, not nasty. He seemed rather nice.",
+     "img": "cabin_window",
+     "kb": "out"
+    },
+    {
+     "t": "She asked why he had chosen Northwest. He laughed. It is not because I have a grudge against your airline, he said. It is just because I have a grudge.",
+     "img": "seats_aisle",
+     "kb": "in"
+    },
+    {
+     "t": "He looked out at the suburbs below and said, looks like Tacoma down there. When she told him the parachutes were coming from McChord Air Force Base, he pointed out that McChord was only a twenty-minute drive from the airport.",
+     "img": "window_suburbs",
+     "kb": "in"
+    },
+    {
+     "t": "She asked where he was from. He became upset, and refused to answer.",
+     "img": "silhouette_window",
+     "kb": "in"
+    },
+    {
+     "t": "On the ground, the money came from Seattle First National Bank. Ten thousand unmarked twenty-dollar bills, most serial numbers beginning with the letter L, the mark of the San Francisco Federal Reserve. Nineteen pounds of cash. The FBI photographed every number on microfilm.",
+     "img": "bank_night",
+     "kb": "right"
+    },
+    {
+     "t": "The parachutes came from a skydiving school and a local pilot. One of the two reserves was a training chute, its canopy sewn shut so students could practise pulling a ripcord. It could not open. Cooper never noticed.",
+     "img": "chute_rigger",
+     "kb": "in"
+    }
+   ]
+  },
+  {
+   "id": "ch04",
+   "title": "SEATTLE",
+   "beats": [
+    {
+     "t": "At five forty-six in the evening, Flight 305 landed at Sea-Tac and parked on a dim runway away from the terminal.",
+     "img": "seattle_landing",
+     "kb": "out"
+    },
+    {
+     "t": "One man came out to the plane: Northwest operations manager Al Lee, in civilian clothes, so he would not look like a cop.",
+     "img": "courier_stairs",
+     "kb": "in"
+    },
+    {
+     "t": "Mucklow carried the money down the front stairs and back up the aisle to the last row. Then Cooper let the passengers go. Thirty-six people walked off that plane and never saw his face again.",
+     "img": "passengers_off",
+     "kb": "left"
+    },
+    {
+     "t": "One flight attendant came back for her purse. He told her it was fine. I will not bite, he said.",
+     "img": "cabin_door",
+     "kb": "in"
+    },
+    {
+     "t": "The refuelling went wrong. One truck, then a second, then a third. The delay made him impatient. This should not take so long, he said. Let us get this show on the road.",
+     "img": "fuel_truck",
+     "kb": "right"
+    },
+    {
+     "t": "He had asked for a knapsack. They gave him a cloth bag. So he took out a pocket knife, cut the canopy out of one of the reserve parachutes, and used the empty container to carry the money.",
+     "img": "pocket_knife",
+     "kb": "in"
+    },
+    {
+     "t": "Then he gave the pilots his flight plan: south-east, toward Mexico City. Ten thousand feet, no higher. The slowest speed the plane could fly without stalling. Landing gear down. Flaps at fifteen degrees. Cabin unpressurised. A refuelling stop in Reno.",
+     "img": "cockpit_night",
+     "kb": "in"
+    }
+   ]
+  },
+  {
+   "id": "ch05",
+   "title": "BACK IN THE AIR",
+   "beats": [
+    {
+     "t": "At seven forty that evening, Flight 305 took off again. There were five people on board: Cooper, Mucklow, two pilots, and a flight engineer.",
+     "img": "takeoff_night",
+     "kb": "out"
+    },
+    {
+     "t": "The configuration he demanded was strange, and it was clever. Slow, low, gear down. The plane could not be followed closely, and a jump from it would be survivable.",
+     "img": "gear_flaps",
+     "kb": "in"
+    },
+    {
+     "t": "Two F-106 fighters from McChord and a T-33 trainer followed the airliner through the dark, flying S-turns to stay behind it and out of his sight.",
+     "img": "jets_night",
+     "kb": "out"
+    },
+    {
+     "t": "After takeoff, Cooper told Mucklow to lower the rear stairs. She was terrified of being pulled out of the open door. She begged to bring a rope from the cockpit. He refused, then changed his mind and told her to go forward, close the curtain, and not come back.",
+     "img": "airstair_open",
+     "kb": "in"
+    },
+    {
+     "t": "Before she left, she asked him to take the bomb with him. He said he would either disarm it or take it with him.",
+     "img": "cabin_curtain",
+     "kb": "in"
+    },
+    {
+     "t": "As she turned to close the curtain, she saw him tying the money bag around his waist.",
+     "img": "money_waist",
+     "kb": "in"
+    },
+    {
+     "t": "At eight o clock, a warning light in the cockpit came on. The rear stairs had been lowered.",
+     "img": "warning_light",
+     "kb": "in"
+    },
+    {
+     "t": "At thirteen minutes past eight, the tail of the aircraft pitched upward. The pilots had to trim the plane back to level flight. Somewhere below them, a man had just stepped into the night.",
+     "img": "tail_night_sky",
+     "kb": "out"
+    },
+    {
+     "t": "They called him on the intercom. Nothing.",
+     "img": "empty_cabin",
+     "kb": "in"
+    },
+    {
+     "t": "At eleven o two that night, Flight 305 landed at Reno with the stairs still down. The FBI surrounded the plane, afraid the bomb was still aboard. Then the captain walked the aisle. The cabin was empty. He was gone.",
+     "img": "reno_ramp",
+     "kb": "out"
+    }
+   ]
+  },
+  {
+   "id": "ch06",
+   "title": "THE HUNT",
+   "beats": [
+    {
+     "t": "The FBI called the case NORJAK: Northwest hijacking. It became one of the longest and most exhaustive investigations in the bureau's history.",
+     "img": "files_office",
+     "kb": "in"
+    },
+    {
+     "t": "Inside the plane they found sixty-six latent fingerprints, a black clip-on tie, a tie clip with a mother-of-pearl setting, a single hair on the headrest, and eight filter-tipped cigarette butts in the ashtray. None of it ever matched a name.",
+     "img": "evidence_table",
+     "kb": "in"
+    },
+    {
+     "t": "The harder question was where he came down. Ten thousand feet, in the dark, over some of the roughest country in the Pacific Northwest. The first estimate put him near Lake Merwin, in southwest Washington.",
+     "img": "forest_aerial",
+     "kb": "out"
+    },
+    {
+     "t": "The Air Force flew an SR-71 Blackbird over the flight path five times to photograph the ground. Cloud and poor visibility ruined every pass.",
+     "img": "sr71",
+     "kb": "in"
+    },
+    {
+     "t": "In March and April of 1972, FBI agents and two hundred soldiers from Fort Lewis walked the woods of Clark and Cowlitz counties, eighteen days in March and eighteen in April. A salvage firm lowered a submarine into Lake Merwin. They found nothing.",
+     "img": "search_party",
+     "kb": "right"
+    },
+    {
+     "t": "Years later, better data moved the drop zone south, to the Washougal River watershed. The agent who ran the case, Ralph Himmelsbach, wrote: if I were going to look for Cooper, I would head for the Washougal.",
+     "img": "river_valley",
+     "kb": "in"
+    },
+    {
+     "t": "In 1978, a deer hunter found a Boeing 727 instruction placard for lowering the rear stairs, lying on a logging road thirteen miles east of Castle Rock. It was never explained.",
+     "img": "placard_ground",
+     "kb": "in"
+    },
+    {
+     "t": "And in 1980, Mount St. Helens blew. If anything was still out there, the FBI believed, it was buried under ash.",
+     "img": "volcano",
+     "kb": "out"
+    }
+   ]
+  },
+  {
+   "id": "ch07",
+   "title": "THE MONEY",
+   "beats": [
+    {
+     "t": "On the tenth of February, 1980, an eight-year-old boy named Brian Ingram was raking the sand on a bank of the Columbia River, near Vancouver, Washington, to build a campfire.",
+     "img": "riverbank_boy",
+     "kb": "in"
+    },
+    {
+     "t": "Under the sand he found three packets of twenty-dollar bills. Two hundred and ninety bills. Five thousand eight hundred dollars, still bound with rubber bands.",
+     "img": "bills_sand",
+     "kb": "in"
+    },
+    {
+     "t": "The serial numbers matched the ransom. It was the first physical trace of the hijacking ever found outside the aircraft.",
+     "img": "bills_close",
+     "kb": "in"
+    },
+    {
+     "t": "The question was what it proved. A hydrologist said the bills had been deposited by river action, not buried. That pointed to a landing upstream, on the Washougal.",
+     "img": "river_sandbar",
+     "kb": "out"
+    },
+    {
+     "t": "But the geology said something else. A dredging operation had reshaped that bank in 1974, and the bills lay above the dredged layer. They arrived after 1974. Not in 1971.",
+     "img": "dredge_river",
+     "kb": "right"
+    },
+    {
+     "t": "And one packet was ten bills short. Three packets had stayed together while the rest of the money vanished.",
+     "img": "rubber_bands",
+     "kb": "in"
+    },
+    {
+     "t": "In 2020, a study of microscopic algae on the bills found only spring species. The money had entered the water in spring, months after the hijacking, not in November.",
+     "img": "microscope",
+     "kb": "in"
+    },
+    {
+     "t": "Brian Ingram split the money with the airline's insurer in 1986. In 2008 he sold fifteen of the bills at auction for about thirty-seven thousand dollars. The FBI kept fourteen.",
+     "img": "evidence_drawer",
+     "kb": "in"
+    }
+   ]
+  },
+  {
+   "id": "ch08",
+   "title": "THE SUSPECTS",
+   "beats": [
+    {
+     "t": "By the fifth anniversary, the FBI had considered more than eight hundred suspects and eliminated all but two dozen.",
+     "img": "suspect_wall",
+     "kb": "out"
+    },
+    {
+     "t": "The best known was Richard McCoy: a former Green Beret who hijacked a United Airlines 727 four months later, took half a million dollars, and jumped over Utah. He was caught in two days, convicted, and sentenced to forty-five years.",
+     "img": "mccoy_plane",
+     "kb": "in"
+    },
+    {
+     "t": "In 1974 he escaped from federal prison by driving a garbage truck through the gate. Three months later he was killed in a shootout with the FBI.",
+     "img": "prison_gate",
+     "kb": "in"
+    },
+    {
+     "t": "McCoy looked like a confession. The FBI ruled him out: he did not match the description the two flight attendants gave, independently, on the same night.",
+     "img": "two_attendants",
+     "kb": "in"
+    },
+    {
+     "t": "Others were named by their own families. Kenneth Christiansen, a Northwest purser who had been a paratrooper, was named by his brother. Duane Weber told his wife on his deathbed that he was Cooper. Robert Rackstraw, a pilot who once faked his own death, was investigated for years and eliminated in 1979.",
+     "img": "photo_album",
+     "kb": "in"
+    },
+    {
+     "t": "Then there is the tie. The FBI pulled a partial DNA profile from it in 2001. In 2009 a team of scientists put that tie under an electron microscope and found particles of rare metals: unalloyed titanium, cerium, strontium sulphide.",
+     "img": "tie_lab",
+     "kb": "in"
+    },
+    {
+     "t": "In the nineteen seventies those materials were used in aircraft factories and chemical plants. Boeing built the 727 in Seattle. It is a clue. It is not a name.",
+     "img": "boeing_factory",
+     "kb": "out"
+    }
+   ]
+  },
+  {
+   "id": "ch09",
+   "title": "WHAT HE CHANGED",
+   "beats": [
+    {
+     "t": "Cooper did not just disappear. He changed how the world flies.",
+     "img": "airport_screen",
+     "kb": "in"
+    },
+    {
+     "t": "In 1972 there were thirty-one hijackings in American airspace. Nineteen were extortion, and fifteen of those demanded parachutes. Five men actually jumped. All five survived, and all five were caught.",
+     "img": "runway_day",
+     "kb": "out"
+    },
+    {
+     "t": "The FAA ordered every Boeing 727 fitted with a spring-loaded plate that locks the rear stairs shut in flight. Pilots still call it the Cooper vane.",
+     "img": "vane_metal",
+     "kb": "in"
+    },
+    {
+     "t": "Cockpit doors got peepholes. And in 1973, the FAA required airlines to search every passenger and every bag. The metal detector line at the airport starts here.",
+     "img": "metal_detector",
+     "kb": "in"
+    },
+    {
+     "t": "The aircraft itself, tail number N four six seven U S, kept flying. Piedmont bought it in 1978, a charter company in 1984, and in 1996 it was cut up for parts in a Memphis boneyard.",
+     "img": "boneyard",
+     "kb": "out"
+    }
+   ]
+  },
+  {
+   "id": "ch10",
+   "title": "THE NAME",
+   "beats": [
+    {
+     "t": "The name D. B. Cooper is a mistake.",
+     "img": "newspaper_stack",
+     "kb": "in"
+    },
+    {
+     "t": "The hijacker called himself Dan Cooper. On the evening news, Walter Cronkite reported the name as D. A. Cooper. A reporter at the Oregon Journal, rushing to meet a deadline, wrote D. B. Cooper. The wire services copied it, and the country never let it go.",
+     "img": "newsroom",
+     "kb": "in"
+    },
+    {
+     "t": "Portland police even tracked down a local man whose real initials were D. B. Cooper. He had a minor record. He was not the hijacker.",
+     "img": "typewriter",
+     "kb": "in"
+    },
+    {
+     "t": "The name stuck because it sounded right. A man with two initials and a briefcase, who stepped out of an aeroplane and into nothing.",
+     "img": "sketch_wall",
+     "kb": "in"
+    }
+   ]
+  },
+  {
+   "id": "ch11",
+   "title": "THE FILE",
+   "beats": [
+    {
+     "t": "On the eighth of July, 2016, the FBI announced it was suspending the investigation. Forty-five years. Sixty-six volumes. The file is preserved, and all of it is open to the public.",
+     "img": "archive_boxes",
+     "kb": "in"
+    },
+    {
+     "t": "No suspect has ever been charged. No parachute, no body, no second packet of money has ever been found. It remains the only unsolved case of air piracy in the history of commercial aviation.",
+     "img": "empty_forest",
+     "kb": "out"
+    },
+    {
+     "t": "If he survived the jump, he would be in his nineties now. If he did not, he is somewhere in the woods of southwest Washington, under ground that has been searched for half a century.",
+     "img": "forest_mist",
+     "kb": "in"
+    },
+    {
+     "t": "Either way, one thing is true. Somewhere over Washington, on a cold night in 1971, a man walked down a staircase into the dark with two hundred thousand dollars, and the world has been looking for him ever since.",
+     "img": "airstair_night",
+     "kb": "out"
+    },
+    {
+     "t": "That is the file. It has never been closed.",
+     "img": "case_file",
+     "kb": "in"
+    }
+   ]
+  }
+ ]
+}
