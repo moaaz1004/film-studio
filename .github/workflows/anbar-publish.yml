@@ -12,6 +12,8 @@ jobs:
         with:
           name: anbar-full
           path: dl
+          run-id: 50579668211
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload and print links
         run: |
           ls -la dl
