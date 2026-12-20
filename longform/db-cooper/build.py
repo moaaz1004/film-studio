@@ -62,14 +62,17 @@ def ass_time(t):
     h=int(t//3600); m=int((t%3600)//60); s=t%60
     return "%d:%02d:%05.2f" % (h,m,s)
 
-def chunks(words, size=7):
-    out=[]; cur=[]
-    for w in words:
-        cur.append(w)
-        if len(cur)>=size or (cur and cur[-1].get("brk")):
-            out.append(cur); cur=[]
-    if cur: out.append(cur)
-    return out
+def split_cues(text, n_max=8):
+    toks=text.split()
+    cues=[]; cur=[]
+    for t in toks:
+        cur.append(t)
+        end = t.endswith((".","!","?",":",";"))
+        comma = t.endswith(",")
+        if end or (comma and len(cur)>=4) or len(cur)>=n_max:
+            cues.append(cur); cur=[]
+    if cur: cues.append(cur)
+    return cues
 
 def build_subs(S, ch):
     lines=["[Script Info]","ScriptType: v4.00+","PlayResX: 1920","PlayResY: 1080","WrapStyle: 2","",
@@ -80,20 +83,23 @@ def build_subs(S, ch):
            "","[Events]","Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     lines.append("Dialogue: 0,%s,%s,Title,,0,0,0,,{\\fad(600,600)}%s" % (ass_time(0.4), ass_time(CARD-0.4), ch["title"]))
     for b in ch["beats"]:
-        wj = f"{ROOT}/voices/w/{b['_i']:03d}.json"
-        words = json.load(open(wj)) if os.path.exists(wj) else []
-        text = b["t"].replace("\n"," ")
-        if words:
-            toks = [{"w":w["w"],"t":b["_start"]+w["t"],"d":w["d"]} for w in words]
-            for t in toks:
-                t["brk"] = t["w"].endswith((".","!","?",":",";"))
-        else:
-            parts = text.split(); total=len(parts)
-            d = b["_dur"]-GAP
-            toks=[{"w":p,"t":b["_start"]+d*i/total,"d":d/total,"brk":p.endswith((".","!","?",":",";"))} for i,p in enumerate(parts)]
-        for c in chunks(toks):
-            st = c[0]["t"]; en = c[-1]["t"] + max(c[-1]["d"],0.28)
-            txt = " ".join(x["w"] for x in c).replace("{","").replace("}","")
+        speech = b["_dur"] - GAP
+        cues = split_cues(b["t"])
+        toks = sum(len(c) for c in cues) or 1
+        timed = []; acc = 0
+        for c in cues:
+            st = b["_start"] + speech*acc/toks
+            en = b["_start"] + speech*(acc+len(c))/toks
+            acc += len(c)
+            timed.append([st, en, list(c)])
+        merged = []
+        for st, en, c in timed:
+            if merged and (en-st) < 1.35 and len(merged[-1][2]) + len(c) <= 12:
+                merged[-1][1] = en; merged[-1][2] += c
+            else:
+                merged.append([st, en, c])
+        for st, en, c in merged:
+            txt = " ".join(c).replace("{","").replace("}","")
             lines.append("Dialogue: 0,%s,%s,Cap,,0,0,0,,{\\fad(120,120)}%s" % (ass_time(st), ass_time(en), txt))
     p = f"{ROOT}/build/{ch['id']}.ass"
     open(p,"w",encoding="utf-8").write("\n".join(lines)+"\n")
