@@ -25,8 +25,9 @@ def load():
     for ci, ch in enumerate(S["chapters"]):
         t = CARD
         for b in ch["beats"]:
-            b["_i"] = idx; b["_mp3"] = f"{ROOT}/voices/line{idx:03d}.mp3"
-            b["_wav"] = f"{ROOT}/build/line{idx:03d}.wav"
+            b["_i"] = idx; idx += 1
+            b["_mp3"] = f"{ROOT}/voices/line{b['_i']:03d}.mp3"
+            b["_wav"] = f"{ROOT}/build/line{b['_i']:03d}.wav"
             b["_img"] = f"{ROOT}/images/{b['img']}.jpg"
             if not os.path.exists(b["_img"]):
                 b["_img"] = f"{ROOT}/images/{b.get('fallback','_fallback')}.jpg"
@@ -110,7 +111,7 @@ def render_chapter(S, ch, out, scale=1):
     inputs=[]; filters=[]; labels=[]
     # title card
     inputs += ["-f","lavfi","-i","color=c=0x08080a:s=%dx%d:d=%.2f:r=%d" % (w,h,CARD,FPS)]
-    filters.append("[0:v]drawtext=text='%s':fontcolor=0xE8E8E8:fontsize=%d:x=(w-text_w)/2:y=(h-text_h)/2:alpha='min(1,t/0.8)'[v0]" % (ch["title"].replace(":","\\:"), int(78/scale)))
+    filters.append("[0:v]format=yuv420p[v0]")
     labels.append("[v0]")
     i=1
     for b in ch["beats"]:
