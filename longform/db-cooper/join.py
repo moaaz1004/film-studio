@@ -16,9 +16,16 @@ SRC = ["SOURCES",
        "NPR - FBI Is Giving Up On Solving The Mystery Of D.B. Cooper - 13 July 2016",
        "Smithsonian Air and Space - D.B. Cooper Still Missing - Aug 2011",
        "Archive images - Federal Bureau of Investigation - public domain"]
-filt = ",".join([f"drawtext=text='{l}':fontcolor=0xD8D8D8:fontsize={62 if i==0 else 30}:x=(w-text_w)/2:y={420 if i==0 else 540+(i-1)*58}:alpha='if(lt(t,0.8),t/0.8,1)'" for i, l in enumerate(SRC)])
+body = "\\N\\N".join(["{\\fs64}" + SRC[0]] + ["{\\fs30}" + l for l in SRC[1:]])
+ass = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 2\n\n"
+       "[V4+ Styles]\n"
+       "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+       "Style: S,DejaVu Sans,34,&H00E0E0E0,&H00E0E0E0,&H00101010,&H96000000,-1,0,0,0,100,100,1,0,1,1,0,5,80,80,80,1\n\n"
+       "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+       "Dialogue: 0,0:00:00.00,0:00:09.00,S,,0,0,0,,{\\an5\\pos(960,540)\\fad(500,500)}" + body + "\n")
+open(f"{ROOT}/build/sources.ass","w",encoding="utf-8").write(ass)
 sh(["ffmpeg","-y","-v","error","-f","lavfi","-i","color=c=0x07070a:s=1920x1080:r=30:d=9",
-    "-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-shortest","-vf",filt,
+    "-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-shortest","-vf",f"ass={ROOT}/build/sources.ass",
     "-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p",
     "-c:a","aac","-b:a","192k",f"{ROOT}/build/sources.mp4"])
 open(f"{ROOT}/build/list.txt","w").write("".join(f"file '{ROOT}/build/{i}.mp4'\n" for i in have) + f"file '{ROOT}/build/sources.mp4'\n")
