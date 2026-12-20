@@ -1,0 +1,89 @@
+name: D.B. Cooper longform
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Upload finals to the file host and print links"
+        type: boolean
+        default: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.p.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          cd longform/db-cooper
+          echo "ids=$(python3 build.py ids)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        ch: ${{ fromJSON(needs.plan.outputs.ids) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core python3-numpy
+      - name: render ${{ matrix.ch }}
+        working-directory: longform/db-cooper
+        run: python3 build.py chapter ${{ matrix.ch }} 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ch-${{ matrix.ch }}
+          path: longform/db-cooper/build/${{ matrix.ch }}.mp4
+          if-no-files-found: error
+
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ch-*
+          merge-multiple: true
+          path: longform/db-cooper/build
+      - name: join + master
+        working-directory: longform/db-cooper
+        run: python3 join.py
+      - name: probe
+        working-directory: longform/db-cooper
+        run: |
+          for f in build/full-1080p.mp4 build/full-720p.mp4; do
+            echo "== $f"; ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of default=nw=1 "$f"
+          done
+      - name: publish
+        if: ${{ inputs.publish }}
+        working-directory: longform/db-cooper
+        env:
+          HOST: gofile.io
+        run: |
+          SRV=$(curl -s https://api.gofile.io/servers | python3 -c "import json,sys;print(json.load(sys.stdin)['data']['servers'][0]['name'])")
+          for f in build/full-1080p.mp4 build/full-720p.mp4; do
+            echo "uploading $f ($(du -h "$f" | cut -f1))"
+            curl -s --retry 3 --max-time 3000 -F "file=@$f" "https://${SRV}.gofile.io/contents/uploadfile" -o res.json
+            F="$f" python3 -c "import json,os;d=json.load(open('res.json'));x=d.get('data',{});print('LINK',os.environ['F'],'->',x.get('downloadPage'))"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cooper-final
+          path: |
+            longform/db-cooper/build/full-1080p.mp4
+            longform/db-cooper/build/full-720p.mp4
+          retention-days: 14

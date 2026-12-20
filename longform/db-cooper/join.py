@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Concat rendered chapters, lay the ambient bed under them, master, and make a 720p copy."""
+import json, os, subprocess, sys
+ROOT=os.path.dirname(os.path.abspath(__file__))
+def sh(c):
+    r=subprocess.run(c,shell=True,capture_output=True,text=True)
+    if r.returncode: sys.exit("FAILED: %s\n%s" % (c, r.stderr[-2000:]))
+    return r.stdout
+S=json.load(open(f"{ROOT}/script.json"))
+ids=[c["id"] for c in S["chapters"]]
+have=[i for i in ids if os.path.exists(f"{ROOT}/build/{i}.mp4")]
+assert len(have)==len(ids), f"missing chapters: {[i for i in ids if i not in have]}"
+open(f"{ROOT}/build/list.txt","w").write("".join(f"file '{ROOT}/build/{i}.mp4'\n" for i in have))
+sh(f"ffmpeg -y -v error -f concat -safe 0 -i {ROOT}/build/list.txt -c copy {ROOT}/build/joined.mp4")
+d=float(sh(f"ffprobe -v error -show_entries format=duration -of csv=p=0 {ROOT}/build/joined.mp4").strip())
+sh(f"python3 {ROOT}/music.py {ROOT}/build/bed.wav {d+1:.1f}")
+sh(f"ffmpeg -y -v error -i {ROOT}/build/joined.mp4 -i {ROOT}/build/bed.wav -filter_complex "
+   f"\"[1:a]volume=0.13,afade=t=in:st=0:d=4[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]\" "
+   f"-map 0:v -map \"[a]\" -c:v copy -c:a aac -b:a 192k -movflags +faststart {ROOT}/build/full-1080p.mp4")
+sh(f"ffmpeg -y -v error -i {ROOT}/build/full-1080p.mp4 -vf scale=1280:720 -c:v libx264 -preset veryfast -crf 25 -c:a copy {ROOT}/build/full-720p.mp4")
+for f in ["full-1080p.mp4","full-720p.mp4"]:
+    p=f"{ROOT}/build/{f}"
+    print(f, round(os.path.getsize(p)/1e6,1), "MB", round(float(sh(f"ffprobe -v error -show_entries format=duration -of csv=p=0 {p}").strip()),1), "s")

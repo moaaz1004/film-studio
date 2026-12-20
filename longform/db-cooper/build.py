@@ -27,7 +27,7 @@ def load():
         for b in ch["beats"]:
             b["_i"] = idx; b["_mp3"] = f"{ROOT}/voices/line{idx:03d}.mp3"
             b["_wav"] = f"{ROOT}/build/line{idx:03d}.wav"
-            b["_img"] = f"{ROOT}/images/{b['img']}.png"
+            b["_img"] = f"{ROOT}/images/{b['img']}.jpg"
             if not os.path.exists(b["_img"]):
                 b["_img"] = f"{ROOT}/images/{b.get('fallback','case_file')}.png"
             b["_dur"] = dur(b["_mp3"]) + GAP
@@ -36,9 +36,10 @@ def load():
         ch["_dur"] = t + 0.4
     return S
 
-def prep_audio(S):
+def prep_audio(S, only=None):
     os.makedirs(f"{ROOT}/build", exist_ok=True)
     for ch in S["chapters"]:
+        if only and ch['id']!=only: continue
         for b in ch["beats"]:
             if not os.path.exists(b["_wav"]):
                 sh(["ffmpeg","-y","-v","error","-i",b["_mp3"],"-ar",str(SR),"-ac","2",
@@ -133,7 +134,9 @@ def ass_name(out):
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv)>1 else "plan"
     S = load()
-    if cmd == "plan":
+    if cmd == "ids":
+        print(json.dumps([c["id"] for c in S["chapters"]]))
+    elif cmd == "plan":
         for ch in S["chapters"]:
             print(ch["id"], round(ch["_dur"],1), len(ch["beats"]), "beats")
         print("TOTAL", round(sum(c["_dur"] for c in S["chapters"])/60,2), "min")
@@ -146,7 +149,7 @@ if __name__ == "__main__":
         scale = float(sys.argv[3]) if len(sys.argv)>3 else 1
         for ch in S["chapters"]:
             if ch["id"] == want:
-                if not os.path.exists(f"{ROOT}/build/{ch['id']}.wav"): prep_audio(S)
+                prep_audio(S, only=ch["id"])
                 build_subs(S, ch)
                 out = f"{ROOT}/build/{ch['id']}.mp4"
                 render_chapter(S, ch, out, scale)
