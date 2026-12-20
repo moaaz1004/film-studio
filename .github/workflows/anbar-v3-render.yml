@@ -1,0 +1,87 @@
+name: Anbar V3 (بصمة) — segments
+
+# 1043.9 s in 8 chapters / 48 scenes, rendered as 131 segments of 8 s in parallel,
+# then concatenated and muxed with the recorded narration (001.mp3…048.mp3, one per scene).
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Optional single segment index (empty = whole film)"
+        required: false
+        default: ""
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        seg: [{"i":0,"s":0.0,"e":8.0},{"i":1,"s":8.0,"e":16.0},{"i":2,"s":16.0,"e":24.0},{"i":3,"s":24.0,"e":32.0},{"i":4,"s":32.0,"e":40.0},{"i":5,"s":40.0,"e":48.0},{"i":6,"s":48.0,"e":56.0},{"i":7,"s":56.0,"e":64.0},{"i":8,"s":64.0,"e":72.0},{"i":9,"s":72.0,"e":80.0},{"i":10,"s":80.0,"e":88.0},{"i":11,"s":88.0,"e":96.0},{"i":12,"s":96.0,"e":104.0},{"i":13,"s":104.0,"e":112.0},{"i":14,"s":112.0,"e":120.0},{"i":15,"s":120.0,"e":128.0},{"i":16,"s":128.0,"e":136.0},{"i":17,"s":136.0,"e":144.0},{"i":18,"s":144.0,"e":152.0},{"i":19,"s":152.0,"e":160.0},{"i":20,"s":160.0,"e":168.0},{"i":21,"s":168.0,"e":176.0},{"i":22,"s":176.0,"e":184.0},{"i":23,"s":184.0,"e":192.0},{"i":24,"s":192.0,"e":200.0},{"i":25,"s":200.0,"e":208.0},{"i":26,"s":208.0,"e":216.0},{"i":27,"s":216.0,"e":224.0},{"i":28,"s":224.0,"e":232.0},{"i":29,"s":232.0,"e":240.0},{"i":30,"s":240.0,"e":248.0},{"i":31,"s":248.0,"e":256.0},{"i":32,"s":256.0,"e":264.0},{"i":33,"s":264.0,"e":272.0},{"i":34,"s":272.0,"e":280.0},{"i":35,"s":280.0,"e":288.0},{"i":36,"s":288.0,"e":296.0},{"i":37,"s":296.0,"e":304.0},{"i":38,"s":304.0,"e":312.0},{"i":39,"s":312.0,"e":320.0},{"i":40,"s":320.0,"e":328.0},{"i":41,"s":328.0,"e":336.0},{"i":42,"s":336.0,"e":344.0},{"i":43,"s":344.0,"e":352.0},{"i":44,"s":352.0,"e":360.0},{"i":45,"s":360.0,"e":368.0},{"i":46,"s":368.0,"e":376.0},{"i":47,"s":376.0,"e":384.0},{"i":48,"s":384.0,"e":392.0},{"i":49,"s":392.0,"e":400.0},{"i":50,"s":400.0,"e":408.0},{"i":51,"s":408.0,"e":416.0},{"i":52,"s":416.0,"e":424.0},{"i":53,"s":424.0,"e":432.0},{"i":54,"s":432.0,"e":440.0},{"i":55,"s":440.0,"e":448.0},{"i":56,"s":448.0,"e":456.0},{"i":57,"s":456.0,"e":464.0},{"i":58,"s":464.0,"e":472.0},{"i":59,"s":472.0,"e":480.0},{"i":60,"s":480.0,"e":488.0},{"i":61,"s":488.0,"e":496.0},{"i":62,"s":496.0,"e":504.0},{"i":63,"s":504.0,"e":512.0},{"i":64,"s":512.0,"e":520.0},{"i":65,"s":520.0,"e":528.0},{"i":66,"s":528.0,"e":536.0},{"i":67,"s":536.0,"e":544.0},{"i":68,"s":544.0,"e":552.0},{"i":69,"s":552.0,"e":560.0},{"i":70,"s":560.0,"e":568.0},{"i":71,"s":568.0,"e":576.0},{"i":72,"s":576.0,"e":584.0},{"i":73,"s":584.0,"e":592.0},{"i":74,"s":592.0,"e":600.0},{"i":75,"s":600.0,"e":608.0},{"i":76,"s":608.0,"e":616.0},{"i":77,"s":616.0,"e":624.0},{"i":78,"s":624.0,"e":632.0},{"i":79,"s":632.0,"e":640.0},{"i":80,"s":640.0,"e":648.0},{"i":81,"s":648.0,"e":656.0},{"i":82,"s":656.0,"e":664.0},{"i":83,"s":664.0,"e":672.0},{"i":84,"s":672.0,"e":680.0},{"i":85,"s":680.0,"e":688.0},{"i":86,"s":688.0,"e":696.0},{"i":87,"s":696.0,"e":704.0},{"i":88,"s":704.0,"e":712.0},{"i":89,"s":712.0,"e":720.0},{"i":90,"s":720.0,"e":728.0},{"i":91,"s":728.0,"e":736.0},{"i":92,"s":736.0,"e":744.0},{"i":93,"s":744.0,"e":752.0},{"i":94,"s":752.0,"e":760.0},{"i":95,"s":760.0,"e":768.0},{"i":96,"s":768.0,"e":776.0},{"i":97,"s":776.0,"e":784.0},{"i":98,"s":784.0,"e":792.0},{"i":99,"s":792.0,"e":800.0},{"i":100,"s":800.0,"e":808.0},{"i":101,"s":808.0,"e":816.0},{"i":102,"s":816.0,"e":824.0},{"i":103,"s":824.0,"e":832.0},{"i":104,"s":832.0,"e":840.0},{"i":105,"s":840.0,"e":848.0},{"i":106,"s":848.0,"e":856.0},{"i":107,"s":856.0,"e":864.0},{"i":108,"s":864.0,"e":872.0},{"i":109,"s":872.0,"e":880.0},{"i":110,"s":880.0,"e":888.0},{"i":111,"s":888.0,"e":896.0},{"i":112,"s":896.0,"e":904.0},{"i":113,"s":904.0,"e":912.0},{"i":114,"s":912.0,"e":920.0},{"i":115,"s":920.0,"e":928.0},{"i":116,"s":928.0,"e":936.0},{"i":117,"s":936.0,"e":944.0},{"i":118,"s":944.0,"e":952.0},{"i":119,"s":952.0,"e":960.0},{"i":120,"s":960.0,"e":968.0},{"i":121,"s":968.0,"e":976.0},{"i":122,"s":976.0,"e":984.0},{"i":123,"s":984.0,"e":992.0},{"i":124,"s":992.0,"e":1000.0},{"i":125,"s":1000.0,"e":1008.0},{"i":126,"s":1008.0,"e":1016.0},{"i":127,"s":1016.0,"e":1024.0},{"i":128,"s":1024.0,"e":1032.0},{"i":129,"s":1032.0,"e":1040.0},{"i":130,"s":1040.0,"e":1043.916}]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        if: inputs.only == '' || inputs.only == format('{0}', matrix.seg.i)
+        with:
+          node-version: "22"
+      - name: Deps
+        if: inputs.only == '' || inputs.only == format('{0}', matrix.seg.i)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          cd anbar-v3/project
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Render segment ${{ matrix.seg.i }}
+        if: inputs.only == '' || inputs.only == format('{0}', matrix.seg.i)
+        run: |
+          cd anbar-v3/project
+          node render-range.mjs --start ${{ matrix.seg.s }} --end ${{ matrix.seg.e }} --out out/seg-$(printf '%03d' ${{ matrix.seg.i }}).mp4
+          ls -la out/
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/seg-$(printf '%03d' ${{ matrix.seg.i }}).mp4
+      - uses: actions/upload-artifact@v4
+        if: inputs.only == '' || inputs.only == format('{0}', matrix.seg.i)
+        with:
+          name: v3seg-${{ matrix.seg.i }}
+          path: anbar-v3/project/out/seg-*.mp4
+          if-no-files-found: error
+          retention-days: 2
+
+  assemble:
+    needs: render
+    if: inputs.only == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Deps
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Narration
+        run: python3 anbar-v3/make_timeline.py anbar-v3/voices anbar-v3/out
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v3seg-*
+          merge-multiple: true
+          path: anbar-v3/segs
+      - name: Concat and mux
+        run: |
+          cd anbar-v3/segs
+          ls seg-*.mp4 | sort -V | sed "s/^/file '/;s/$/'/" > list.txt
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy video.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4
+          ffmpeg -v error -y -i video.mp4 -i ../out/narration.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest master-1080p.mp4
+          ffmpeg -v error -y -i master-1080p.mp4 -vf scale=1280:720 -c:v libx264 -crf 26 -preset veryfast -c:a aac -b:a 128k master-720p.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 master-1080p.mp4
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3-master
+          path: |
+            anbar-v3/segs/master-1080p.mp4
+            anbar-v3/segs/master-720p.mp4
+          if-no-files-found: error
+          retention-days: 3
