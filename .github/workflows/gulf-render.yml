@@ -30,7 +30,7 @@ jobs:
         if: inputs.only == '' || inputs.only == format('{0}', matrix.scene.i)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libegl1 libgl1 libfontconfig1 libfreetype6 libharfbuzz0b
           python -m pip install -q "skia-python>=144.1,<145" "numpy>=1.24,<3" "Pillow>=10.0,<14" "imageio-ffmpeg>=0.5,<1"
           cd gulf && MAVEN_TOON_HOME="$GITHUB_WORKSPACE/gulf/engine" python run_project.py doctor
       - name: Render scene ${{ matrix.scene.i }} (${{ matrix.scene.id }})
@@ -67,7 +67,7 @@ jobs:
       - name: Deps
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1 libfreetype6 libharfbuzz0b
           python -m pip install -q "skia-python>=144.1,<145" "numpy>=1.24,<3" "Pillow>=10.0,<14" "imageio-ffmpeg>=0.5,<1"
       - uses: actions/download-artifact@v4
         with:
