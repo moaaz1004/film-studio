@@ -1,55 +1,24 @@
 name: Anbar documentary (slice matrix)
 
-# Renders the 8-chapter documentary «عنبر الموت» (1330 s) as 170 slices of 8 s in parallel,
-# assembles each chapter (concat + sfx + mix), then joins the eight finals and makes a 720p copy.
+# «عنبر الموت» 1330 s in 8 chapters, rendered as 170 slices of 8 s in parallel,
+# then each chapter assembled (concat + sfx + mix) and the eight finals joined.
 on:
   workflow_dispatch:
     inputs:
-      slice_seconds:
-        description: "Seconds per slice"
-        required: true
-        default: "8"
       only:
-        description: "Optional single slice filter, e.g. ch01:0 (leave empty for the whole film)"
+        description: "Optional single slice, e.g. ch01:0 (empty = whole film)"
         required: false
         default: ""
 
 jobs:
-  plan:
-    runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.m.outputs.matrix }}
-      single: ${{ steps.m.outputs.single }}
-    steps:
-      - uses: actions/checkout@v4
-      - id: m
-        run: |
-          python3 - "${{ inputs.only }}" "${{ inputs.slice_seconds }}" <<'PY' >> "$GITHUB_OUTPUT"
-          import subprocess, math, json, sys
-          only, secs = sys.argv[1].strip(), float(sys.argv[2])
-          chs = ["ch01","ch02","ch03","ch04","ch05","ch06","ch07","ch08"]
-          if only:
-              ch, idx = only.split(":")
-              m = [{"ch": ch, "idx": int(idx), "secs": secs}]
-              print("single=true")
-          else:
-              m = []
-              for c in chs:
-                  d = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"anbar/{c}/voice.mp3"], capture_output=True, text=True).stdout.strip())
-                  for i in range(math.ceil(d / secs)):
-                      m.append({"ch": c, "idx": i, "secs": secs})
-              print("single=false")
-          print("matrix=" + json.dumps(m, separators=(",", ":")))
-          PY
-
   render:
-    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
       fail-fast: false
       max-parallel: 20
-      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+      matrix:
+        slice: [{"ch":"ch01","idx":0},{"ch":"ch01","idx":1},{"ch":"ch01","idx":2},{"ch":"ch01","idx":3},{"ch":"ch01","idx":4},{"ch":"ch01","idx":5},{"ch":"ch01","idx":6},{"ch":"ch01","idx":7},{"ch":"ch01","idx":8},{"ch":"ch01","idx":9},{"ch":"ch01","idx":10},{"ch":"ch01","idx":11},{"ch":"ch01","idx":12},{"ch":"ch01","idx":13},{"ch":"ch01","idx":14},{"ch":"ch01","idx":15},{"ch":"ch01","idx":16},{"ch":"ch01","idx":17},{"ch":"ch01","idx":18},{"ch":"ch01","idx":19},{"ch":"ch01","idx":20},{"ch":"ch01","idx":21},{"ch":"ch01","idx":22},{"ch":"ch02","idx":0},{"ch":"ch02","idx":1},{"ch":"ch02","idx":2},{"ch":"ch02","idx":3},{"ch":"ch02","idx":4},{"ch":"ch02","idx":5},{"ch":"ch02","idx":6},{"ch":"ch02","idx":7},{"ch":"ch02","idx":8},{"ch":"ch02","idx":9},{"ch":"ch02","idx":10},{"ch":"ch02","idx":11},{"ch":"ch02","idx":12},{"ch":"ch02","idx":13},{"ch":"ch02","idx":14},{"ch":"ch02","idx":15},{"ch":"ch02","idx":16},{"ch":"ch02","idx":17},{"ch":"ch02","idx":18},{"ch":"ch02","idx":19},{"ch":"ch02","idx":20},{"ch":"ch02","idx":21},{"ch":"ch03","idx":0},{"ch":"ch03","idx":1},{"ch":"ch03","idx":2},{"ch":"ch03","idx":3},{"ch":"ch03","idx":4},{"ch":"ch03","idx":5},{"ch":"ch03","idx":6},{"ch":"ch03","idx":7},{"ch":"ch03","idx":8},{"ch":"ch03","idx":9},{"ch":"ch03","idx":10},{"ch":"ch03","idx":11},{"ch":"ch03","idx":12},{"ch":"ch03","idx":13},{"ch":"ch03","idx":14},{"ch":"ch03","idx":15},{"ch":"ch03","idx":16},{"ch":"ch03","idx":17},{"ch":"ch03","idx":18},{"ch":"ch03","idx":19},{"ch":"ch03","idx":20},{"ch":"ch03","idx":21},{"ch":"ch03","idx":22},{"ch":"ch03","idx":23},{"ch":"ch03","idx":24},{"ch":"ch03","idx":25},{"ch":"ch04","idx":0},{"ch":"ch04","idx":1},{"ch":"ch04","idx":2},{"ch":"ch04","idx":3},{"ch":"ch04","idx":4},{"ch":"ch04","idx":5},{"ch":"ch04","idx":6},{"ch":"ch04","idx":7},{"ch":"ch04","idx":8},{"ch":"ch04","idx":9},{"ch":"ch04","idx":10},{"ch":"ch04","idx":11},{"ch":"ch04","idx":12},{"ch":"ch04","idx":13},{"ch":"ch04","idx":14},{"ch":"ch04","idx":15},{"ch":"ch04","idx":16},{"ch":"ch04","idx":17},{"ch":"ch04","idx":18},{"ch":"ch04","idx":19},{"ch":"ch04","idx":20},{"ch":"ch04","idx":21},{"ch":"ch05","idx":0},{"ch":"ch05","idx":1},{"ch":"ch05","idx":2},{"ch":"ch05","idx":3},{"ch":"ch05","idx":4},{"ch":"ch05","idx":5},{"ch":"ch05","idx":6},{"ch":"ch05","idx":7},{"ch":"ch05","idx":8},{"ch":"ch05","idx":9},{"ch":"ch05","idx":10},{"ch":"ch05","idx":11},{"ch":"ch05","idx":12},{"ch":"ch05","idx":13},{"ch":"ch05","idx":14},{"ch":"ch05","idx":15},{"ch":"ch05","idx":16},{"ch":"ch05","idx":17},{"ch":"ch05","idx":18},{"ch":"ch05","idx":19},{"ch":"ch06","idx":0},{"ch":"ch06","idx":1},{"ch":"ch06","idx":2},{"ch":"ch06","idx":3},{"ch":"ch06","idx":4},{"ch":"ch06","idx":5},{"ch":"ch06","idx":6},{"ch":"ch06","idx":7},{"ch":"ch06","idx":8},{"ch":"ch06","idx":9},{"ch":"ch06","idx":10},{"ch":"ch06","idx":11},{"ch":"ch06","idx":12},{"ch":"ch06","idx":13},{"ch":"ch06","idx":14},{"ch":"ch06","idx":15},{"ch":"ch06","idx":16},{"ch":"ch06","idx":17},{"ch":"ch06","idx":18},{"ch":"ch06","idx":19},{"ch":"ch07","idx":0},{"ch":"ch07","idx":1},{"ch":"ch07","idx":2},{"ch":"ch07","idx":3},{"ch":"ch07","idx":4},{"ch":"ch07","idx":5},{"ch":"ch07","idx":6},{"ch":"ch07","idx":7},{"ch":"ch07","idx":8},{"ch":"ch07","idx":9},{"ch":"ch07","idx":10},{"ch":"ch07","idx":11},{"ch":"ch07","idx":12},{"ch":"ch07","idx":13},{"ch":"ch07","idx":14},{"ch":"ch07","idx":15},{"ch":"ch07","idx":16},{"ch":"ch07","idx":17},{"ch":"ch07","idx":18},{"ch":"ch08","idx":0},{"ch":"ch08","idx":1},{"ch":"ch08","idx":2},{"ch":"ch08","idx":3},{"ch":"ch08","idx":4},{"ch":"ch08","idx":5},{"ch":"ch08","idx":6},{"ch":"ch08","idx":7},{"ch":"ch08","idx":8},{"ch":"ch08","idx":9},{"ch":"ch08","idx":10},{"ch":"ch08","idx":11},{"ch":"ch08","idx":12},{"ch":"ch08","idx":13},{"ch":"ch08","idx":14},{"ch":"ch08","idx":15},{"ch":"ch08","idx":16},{"ch":"ch08","idx":17}]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,22 +30,24 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
           pip install -q -r anbar/requirements.txt
           python -m playwright install --with-deps chromium
-      - name: Slice ${{ matrix.ch }} ${{ matrix.idx }}
+      - name: Render slice
+        if: inputs.only == '' || inputs.only == format('{0}:{1}', matrix.slice.ch, matrix.slice.idx)
         run: |
           cd anbar
           chmod +x render.sh
-          ./render.sh slice ${{ matrix.ch }} ${{ matrix.idx }} ${{ matrix.secs }}
-          ls -la ${{ matrix.ch }}/out/slices/
+          ./render.sh slice ${{ matrix.slice.ch }} ${{ matrix.slice.idx }} 8
+          ls -la ${{ matrix.slice.ch }}/out/slices/
       - uses: actions/upload-artifact@v4
+        if: inputs.only == '' || inputs.only == format('{0}:{1}', matrix.slice.ch, matrix.slice.idx)
         with:
-          name: slice-${{ matrix.ch }}-${{ matrix.idx }}
-          path: anbar/${{ matrix.ch }}/out/slices/*.mp4
+          name: slice-${{ matrix.slice.ch }}-${{ matrix.slice.idx }}
+          path: anbar/${{ matrix.slice.ch }}/out/slices/*.mp4
           if-no-files-found: error
           retention-days: 2
 
   assemble:
-    needs: [plan, render]
-    if: needs.plan.outputs.single == 'false'
+    needs: render
+    if: inputs.only == ''
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -99,7 +70,7 @@ jobs:
           pattern: slice-${{ matrix.ch }}-*
           merge-multiple: true
           path: anbar/${{ matrix.ch }}/out/slices
-      - name: Assemble ${{ matrix.ch }}
+      - name: Assemble
         run: |
           cd anbar
           chmod +x render.sh
@@ -114,7 +85,7 @@ jobs:
           retention-days: 2
 
   join:
-    needs: [assemble]
+    needs: assemble
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -125,7 +96,7 @@ jobs:
         with:
           pattern: final-ch*
           path: anbar/_finals
-      - name: Place and join
+      - name: Join
         run: |
           cd anbar
           for d in _finals/final-*; do ch=$(basename "$d" | sed 's/final-//'); mkdir -p "$ch/out"; cp "$d/final.mp4" "$ch/out/final.mp4"; done
