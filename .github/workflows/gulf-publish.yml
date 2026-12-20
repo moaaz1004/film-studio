@@ -1,0 +1,26 @@
+name: Gulf freeze publish link
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: gulf-final
+          path: dl
+          run-id: 50604398262
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload and print link
+        run: |
+          ls -la dl
+          SRV=$(curl -s https://api.gofile.io/servers | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['data']['servers'][0]['name'])")
+          echo "server=$SRV"
+          for f in dl/*.mp4; do
+            echo "uploading $f ($(du -h "$f" | cut -f1))"
+            curl -s --retry 3 --max-time 3000 -F "file=@$f" "https://${SRV}.gofile.io/contents/uploadfile" -o res.json
+            F="$f" python3 -c "import json,os; d=json.load(open('res.json')); x=d.get('data',{}); print('FILE', os.environ['F'], '->', x.get('downloadPage'))"
+          done
