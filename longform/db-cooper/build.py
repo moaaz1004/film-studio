@@ -116,9 +116,9 @@ def render_chapter(S, ch, out, scale=1):
     i=1
     for b in ch["beats"]:
         frames=max(2,int(round(b["_dur"]*FPS)))
-        inputs += ["-loop","1","-t","%.3f" % b["_dur"],"-i",b["_img"]]
-        filters.append("[%d:v]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,zoompan=%s:d=%d:s=%dx%d:fps=%d,setsar=1,eq=contrast=1.06:saturation=0.72:brightness=-0.02,vignette=PI/4,format=yuv420p[v%d]"
-                       % (i, int(w*1.35), int(h*1.35), int(w*1.35), int(h*1.35), kb_expr(b.get("kb","in"),frames), frames, w, h, FPS, i))
+        inputs += ["-loop","1","-framerate","30","-t","%.3f" % b["_dur"],"-i",b["_img"]]
+        filters.append("[%d:v]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,zoompan=%s:d=1:s=%dx%d:fps=%d,setsar=1,eq=contrast=1.06:saturation=0.72:brightness=-0.02,vignette=PI/4,format=yuv420p[v%d]"
+                       % (i, int(w*1.35), int(h*1.35), int(w*1.35), int(h*1.35), kb_expr(b.get("kb","in"),frames), w, h, FPS, i))
         labels.append("[v%d]"%i); i+=1
     fc = ";".join(filters) + ";" + "".join(labels) + "concat=n=%d:v=1:a=0[vc]" % len(labels)
     fc += ";[vc]ass=%s[vout]" % ass_name(out)
