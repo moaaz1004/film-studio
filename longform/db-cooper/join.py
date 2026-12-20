@@ -24,11 +24,17 @@ ass = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapS
        "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
        "Dialogue: 0,0:00:00.00,0:00:09.00,S,,0,0,0,,{\\an5\\pos(960,540)\\fad(500,500)}" + body + "\n")
 open(f"{ROOT}/build/sources.ass","w",encoding="utf-8").write(ass)
-sh(["ffmpeg","-y","-v","error","-f","lavfi","-i","color=c=0x07070a:s=1920x1080:r=30:d=9",
-    "-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-shortest","-vf",f"ass={ROOT}/build/sources.ass",
-    "-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p",
-    "-c:a","aac","-b:a","192k",f"{ROOT}/build/sources.mp4"])
-open(f"{ROOT}/build/list.txt","w").write("".join(f"file '{ROOT}/build/{i}.mp4'\n" for i in have) + f"file '{ROOT}/build/sources.mp4'\n")
+card_ok = False
+try:
+    sh(["ffmpeg","-y","-v","error","-f","lavfi","-i","color=c=0x07070a:s=1920x1080:r=30","-t","9",
+        "-vf",f"ass={ROOT}/build/sources.ass","-c:v","libx264","-preset","veryfast","-crf","19",
+        "-pix_fmt","yuv420p",f"{ROOT}/build/card.mp4"])
+    sh(["ffmpeg","-y","-v","error","-i",f"{ROOT}/build/card.mp4","-f","lavfi","-i","anullsrc=r=48000:cl=stereo",
+        "-map","0:v","-map","1:a","-c:v","copy","-c:a","aac","-b:a","192k","-t","9",f"{ROOT}/build/sources.mp4"])
+    card_ok = True
+except SystemExit:
+    print("sources card failed - continuing without it")
+open(f"{ROOT}/build/list.txt","w").write("".join(f"file '{ROOT}/build/{i}.mp4'\n" for i in have) + (f"file '{ROOT}/build/sources.mp4'\n" if card_ok else ""))
 sh(f"ffmpeg -y -v error -f concat -safe 0 -i {ROOT}/build/list.txt -c copy {ROOT}/build/joined.mp4")
 d=float(sh(f"ffprobe -v error -show_entries format=duration -of csv=p=0 {ROOT}/build/joined.mp4").strip())
 sh(f"python3 {ROOT}/music.py {ROOT}/build/bed.wav {d+1:.1f}")
