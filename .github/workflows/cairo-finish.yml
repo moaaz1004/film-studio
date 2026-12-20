@@ -21,10 +21,11 @@ jobs:
         with:
           python-version: "3.11"
       - name: Deps
+        timeout-minutes: 6
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1 libfreetype6 libharfbuzz0b
-          python -m pip install -q -r cairo/requirements.txt
+          which ffmpeg || (sudo apt-get install -y -qq ffmpeg || sudo apt-get -o Acquire::Retries=2 update -qq && sudo apt-get install -y -qq ffmpeg)
+          for i in 1 2 3; do python -m pip install -q --timeout 30 -r cairo/requirements.txt && break; sleep 5; done
+          python -c "import skia, numpy, imageio_ffmpeg; print('deps ok')" 
       - uses: actions/download-artifact@v4
         with:
           pattern: cairo-part-*
