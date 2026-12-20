@@ -1,0 +1,4 @@
+skia-python>=144.1,<145
+numpy>=1.24,<3
+imageio-ffmpeg>=0.5,<1
+Pillow>=10.0,<14

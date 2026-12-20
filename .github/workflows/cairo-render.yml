@@ -1,0 +1,91 @@
+name: Cairo +5 — Maven Toon scenes
+
+# «ماذا لو: القاهرة +٥ درجات كل يوم» — 789.48 s, 1080x1920, 30 fps, 82 scenes.
+# 24 part jobs render aligned 2-second chunks, then one join job concatenates them
+# and mixes the narration to final.mp4 at -14 LUFS.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Optional single part index (empty = all)"
+        required: false
+        default: ""
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix:
+        part: [{"i":0,"s":0.0,"e":32.9},{"i":1,"s":32.9,"e":65.79},{"i":2,"s":65.79,"e":98.69},{"i":3,"s":98.69,"e":131.58},{"i":4,"s":131.58,"e":164.47},{"i":5,"s":164.47,"e":197.37},{"i":6,"s":197.37,"e":230.27},{"i":7,"s":230.27,"e":263.16},{"i":8,"s":263.16,"e":296.06},{"i":9,"s":296.06,"e":328.95},{"i":10,"s":328.95,"e":361.85},{"i":11,"s":361.85,"e":394.74},{"i":12,"s":394.74,"e":427.63},{"i":13,"s":427.63,"e":460.53},{"i":14,"s":460.53,"e":493.43},{"i":15,"s":493.43,"e":526.32},{"i":16,"s":526.32,"e":559.22},{"i":17,"s":559.22,"e":592.11},{"i":18,"s":592.11,"e":625.0},{"i":19,"s":625.0,"e":657.9},{"i":20,"s":657.9,"e":690.8},{"i":21,"s":690.8,"e":723.69},{"i":22,"s":723.69,"e":756.59},{"i":23,"s":756.59,"e":789.48}]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libegl1 libgl1 libfontconfig1 libfreetype6 libharfbuzz0b
+          python -m pip install -q -r cairo/requirements.txt
+          cd cairo && MAVEN_TOON_HOME="$GITHUB_WORKSPACE/cairo/engine" python run_project.py doctor
+      - name: Render part ${{ matrix.part.i }} (${{ matrix.part.s }}–${{ matrix.part.e }} s)
+        run: |
+          cd cairo
+          export MAVEN_TOON_HOME="$GITHUB_WORKSPACE/cairo/engine"
+          for i in 1 2 3; do
+            python run_project.py render --workers 2 --budget 2400 --start ${{ matrix.part.s }} --end ${{ matrix.part.e }} 2>&1 | tee /tmp/r.log
+            grep -q DONE /tmp/r.log && break
+          done
+          ls chunks | wc -l
+          du -sh chunks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cairo-part-${{ matrix.part.i }}
+          path: |
+            cairo/chunks/*.mp4
+            cairo/chunks/plan.sha
+          if-no-files-found: error
+          retention-days: 3
+
+  join:
+    needs: render
+    if: inputs.only == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1 libfreetype6 libharfbuzz0b
+          python -m pip install -q -r cairo/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cairo-part-*
+          merge-multiple: true
+          path: cairo/chunks
+      - name: Voice
+        run: |
+          cd cairo
+          ffmpeg -v error -y -i voice.mp3 -ac 1 -ar 48000 voice.wav
+          ffprobe -v error -show_entries format=duration -of csv=p=0 voice.wav
+      - name: Join
+        run: |
+          cd cairo
+          ls chunks | wc -l
+          export MAVEN_TOON_HOME="$GITHUB_WORKSPACE/cairo/engine"
+          python run_project.py join
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of csv=p=0 final.mp4
+          ls -la final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cairo-final
+          path: cairo/final.mp4
+          if-no-files-found: error
+          retention-days: 5
