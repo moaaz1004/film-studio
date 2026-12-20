@@ -10,7 +10,18 @@ S=json.load(open(f"{ROOT}/script.json"))
 ids=[c["id"] for c in S["chapters"]]
 have=[i for i in ids if os.path.exists(f"{ROOT}/build/{i}.mp4")]
 assert len(have)==len(ids), f"missing chapters: {[i for i in ids if i not in have]}"
-open(f"{ROOT}/build/list.txt","w").write("".join(f"file '{ROOT}/build/{i}.mp4'\n" for i in have))
+SRC = ["SOURCES",
+       "FBI case file NORJAK - 66 volumes - FBI Records The Vault",
+       "FBI official case summary - D.B. Cooper Hijacking",
+       "NPR - FBI Is Giving Up On Solving The Mystery Of D.B. Cooper - 13 July 2016",
+       "Smithsonian Air and Space - D.B. Cooper Still Missing - Aug 2011",
+       "Archive images - Federal Bureau of Investigation - public domain"]
+filt = ",".join([f"drawtext=text='{l}':fontcolor=0xD8D8D8:fontsize={62 if i==0 else 30}:x=(w-text_w)/2:y={420 if i==0 else 540+(i-1)*58}:alpha='if(lt(t,0.8),t/0.8,1)'" for i, l in enumerate(SRC)])
+sh(["ffmpeg","-y","-v","error","-f","lavfi","-i","color=c=0x07070a:s=1920x1080:r=30:d=9",
+    "-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-shortest","-vf",filt,
+    "-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p",
+    "-c:a","aac","-b:a","192k",f"{ROOT}/build/sources.mp4"])
+open(f"{ROOT}/build/list.txt","w").write("".join(f"file '{ROOT}/build/{i}.mp4'\n" for i in have) + f"file '{ROOT}/build/sources.mp4'\n")
 sh(f"ffmpeg -y -v error -f concat -safe 0 -i {ROOT}/build/list.txt -c copy {ROOT}/build/joined.mp4")
 d=float(sh(f"ffprobe -v error -show_entries format=duration -of csv=p=0 {ROOT}/build/joined.mp4").strip())
 sh(f"python3 {ROOT}/music.py {ROOT}/build/bed.wav {d+1:.1f}")
