@@ -1,0 +1,58 @@
+name: Cairo +5 — finish (join + link)
+
+# Joins the chunk artifacts of a render run (plus the extra-chunks kept in the
+# repo for the two ranges whose jobs stalled), mixes the narration, and uploads
+# the finished film to the link host.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Render run id holding the cairo-part-* chunk artifacts"
+        required: true
+        default: "50650080044"
+
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1 libfreetype6 libharfbuzz0b
+          python -m pip install -q -r cairo/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cairo-part-*
+          merge-multiple: true
+          path: cairo/chunks
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fill the stalled ranges and join
+        run: |
+          cd cairo
+          cp -v extra-chunks/*.mp4 chunks/ | tail -3
+          cp plan.sha chunks/plan.sha
+          ls chunks/*.mp4 | wc -l
+          ffmpeg -v error -y -i voice.mp3 -ac 1 -ar 48000 voice.wav
+          export MAVEN_TOON_HOME="$GITHUB_WORKSPACE/cairo/engine"
+          python run_project.py join
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of csv=p=0 final.mp4
+          ls -la final.mp4
+      - name: Upload and print link
+        run: |
+          cd cairo
+          SRV=$(curl -s https://api.gofile.io/servers | python3 -c "import json,sys; print(json.load(sys.stdin)[\"data\"][\"servers\"][0][\"name\"])")
+          echo "server=$SRV"
+          curl -s --retry 3 --max-time 3000 -F "file=@final.mp4" "https://${SRV}.gofile.io/contents/uploadfile" -o res.json
+          python3 -c "import json; d=json.load(open(\"res.json\")); x=d.get(\"data\",{}) or {}; print(\"STATUS\", d.get(\"status\")); print(\"LINK\", x.get(\"downloadPage\"))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cairo-final
+          path: cairo/final.mp4
+          if-no-files-found: error
+          retention-days: 5
