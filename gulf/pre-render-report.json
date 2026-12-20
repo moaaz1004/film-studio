@@ -1,0 +1,26 @@
+{
+  "state": "READY_FOR_RENDER_NOT_STARTED",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "planned_seconds": 100.182,
+    "frames": 3006
+  },
+  "audio": {
+    "rate": 48000,
+    "channels": 1,
+    "frames": 4808750,
+    "seconds": 100.18229166666667
+  },
+  "original_audio_sha256": "051316784362cef6af299c9e29a16e27f08d8ac2b2b81e13a4556b2a3afcf0db",
+  "scenes": 18,
+  "framing_beats": 94,
+  "caption_chunks": 136,
+  "timings_method": "Maven Toon offline speech-run/silence alignment; estimated word timings; no ASR confirmation",
+  "scenery_programs_checked": 17,
+  "no_render_job_started": true,
+  "rendered_frames": 0,
+  "video_files": 0,
+  "music": "None; owner has not supplied a music track"
+}

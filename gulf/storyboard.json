@@ -1,0 +1,1062 @@
+{
+  "title": "لو صار؟ | الخليج تحت الثلج",
+  "fps": 30,
+  "lowercase": false,
+  "end_pad": 0.212,
+  "scenes": [
+    {
+      "id": "01-window-reveal",
+      "start_word": 0,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "window",
+        "version": "gulf-v1"
+      },
+      "mood": "interior",
+      "keys": [
+        {
+          "w": 0,
+          "frame": [
+            540,
+            700,
+            820
+          ]
+        },
+        {
+          "w": 3,
+          "frame": [
+            540,
+            1000,
+            1700
+          ]
+        },
+        {
+          "w": 5,
+          "frame": "hero:face"
+        },
+        {
+          "w": 11,
+          "frame": [
+            540,
+            780,
+            1450
+          ]
+        },
+        {
+          "w": 18,
+          "frame": "hero"
+        }
+      ],
+      "cast": [
+        {
+          "id": "hero",
+          "type": "hajji",
+          "x": 650,
+          "y": 1680,
+          "scale": 1.16,
+          "z": 1.0,
+          "pose": "stand",
+          "expr": "neutral",
+          "face": -0.35,
+          "dir": -1
+        }
+      ],
+      "acts": [
+        {
+          "w": 3,
+          "who": "hero",
+          "pose": "point",
+          "expr": "shocked"
+        },
+        {
+          "w": 10,
+          "who": "hero",
+          "pose": "shrug"
+        },
+        {
+          "w": 18,
+          "who": "hero",
+          "expr": "scared"
+        }
+      ],
+      "calm": false
+    },
+    {
+      "id": "02-frozen-dubai",
+      "start_word": 24,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "dubai",
+        "version": "gulf-v1"
+      },
+      "mood": "day",
+      "keys": [
+        {
+          "w": 24,
+          "frame": [
+            540,
+            840,
+            1850
+          ]
+        },
+        {
+          "w": 26,
+          "frame": [
+            540,
+            590,
+            1220
+          ]
+        }
+      ],
+      "cast": [],
+      "acts": [],
+      "calm": false
+    },
+    {
+      "id": "03-riyadh-ice",
+      "start_word": 28,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "riyadh",
+        "version": "gulf-v1"
+      },
+      "mood": "day",
+      "keys": [
+        {
+          "w": 28,
+          "frame": [
+            540,
+            1020,
+            1900
+          ]
+        },
+        {
+          "w": 31,
+          "frame": [
+            540,
+            1230,
+            1250
+          ]
+        }
+      ],
+      "cast": [
+        {
+          "id": "citizen",
+          "type": "student",
+          "x": 790,
+          "y": 1780,
+          "scale": 0.68,
+          "z": 1.0,
+          "pose": "walk",
+          "expr": "shocked",
+          "torso": "#6a8094",
+          "dir": -1
+        }
+      ],
+      "acts": [
+        {
+          "w": 29,
+          "who": "citizen",
+          "x": 630,
+          "dur": 2.5
+        }
+      ],
+      "calm": false
+    },
+    {
+      "id": "04-camel-snow",
+      "start_word": 34,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "desert",
+        "version": "gulf-v1"
+      },
+      "mood": "day",
+      "keys": [
+        {
+          "w": 34,
+          "frame": [
+            540,
+            1150,
+            1760
+          ]
+        },
+        {
+          "w": 40,
+          "frame": "camel:full"
+        }
+      ],
+      "cast": [
+        {
+          "id": "camel",
+          "type": "camel",
+          "x": 490,
+          "y": 1620,
+          "scale": 0.85,
+          "z": 1.0,
+          "pose": "walk",
+          "expr": "shocked",
+          "dir": 1
+        },
+        {
+          "id": "herder",
+          "type": "fallah",
+          "x": 825,
+          "y": 1740,
+          "scale": 0.83,
+          "z": 1.0,
+          "pose": "walk",
+          "expr": "scared",
+          "dir": -1,
+          "torso": "#9c755d"
+        }
+      ],
+      "acts": [
+        {
+          "w": 34,
+          "who": "camel",
+          "x": 680,
+          "dur": 4.0
+        },
+        {
+          "w": 35,
+          "who": "herder",
+          "x": 750,
+          "dur": 2.7
+        }
+      ],
+      "calm": false
+    },
+    {
+      "id": "05-viral-snow-day",
+      "start_word": 44,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "crowd",
+        "version": "gulf-v1"
+      },
+      "mood": "day",
+      "keys": [
+        {
+          "w": 44,
+          "frame": "two"
+        },
+        {
+          "w": 47,
+          "frame": [
+            540,
+            1370,
+            1580
+          ]
+        },
+        {
+          "w": 54,
+          "frame": "mom:face"
+        },
+        {
+          "w": 57,
+          "frame": [
+            560,
+            1340,
+            1500
+          ]
+        }
+      ],
+      "cast": [
+        {
+          "id": "mom",
+          "type": "mom",
+          "x": 300,
+          "y": 1730,
+          "scale": 0.95,
+          "z": 1.0,
+          "pose": "hold",
+          "expr": "happy",
+          "face": 0.3
+        },
+        {
+          "id": "student",
+          "type": "student",
+          "x": 700,
+          "y": 1750,
+          "scale": 0.97,
+          "z": 1.0,
+          "pose": "cheer",
+          "expr": "laughing",
+          "face": -0.3
+        },
+        {
+          "id": "hajji",
+          "type": "hajji",
+          "x": 570,
+          "y": 1490,
+          "scale": 0.67,
+          "z": 1.0,
+          "pose": "wave",
+          "expr": "happy",
+          "face": 0.2
+        }
+      ],
+      "acts": [
+        {
+          "w": 47,
+          "who": "mom",
+          "hold": "phone"
+        },
+        {
+          "w": 54,
+          "who": "student",
+          "pose": "wave"
+        },
+        {
+          "w": 57,
+          "who": "mom",
+          "pose": "point"
+        }
+      ],
+      "calm": false
+    },
+    {
+      "id": "06-storm-gridlock",
+      "start_word": 61,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "traffic",
+        "version": "gulf-v1"
+      },
+      "mood": "night",
+      "keys": [
+        {
+          "w": 61,
+          "frame": [
+            540,
+            1000,
+            1920
+          ]
+        },
+        {
+          "w": 65,
+          "frame": "driver:face"
+        },
+        {
+          "w": 70,
+          "frame": [
+            540,
+            1390,
+            1450
+          ]
+        },
+        {
+          "w": 74,
+          "frame": [
+            300,
+            1450,
+            900
+          ]
+        }
+      ],
+      "cast": [
+        {
+          "id": "driver",
+          "type": "hajji",
+          "x": 600,
+          "y": 1760,
+          "scale": 0.9,
+          "z": 1.0,
+          "pose": "shrug",
+          "expr": "shocked",
+          "face": 0.15
+        },
+        {
+          "id": "officer",
+          "type": "cop",
+          "x": 910,
+          "y": 1630,
+          "scale": 0.75,
+          "z": 1.0,
+          "pose": "point",
+          "expr": "scared",
+          "dir": -1
+        }
+      ],
+      "acts": [
+        {
+          "w": 65,
+          "who": "driver",
+          "expr": "scared"
+        },
+        {
+          "w": 71,
+          "who": "officer",
+          "pose": "point"
+        }
+      ],
+      "calm": false
+    },
+    {
+      "id": "07-airport-stopped",
+      "start_word": 76,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "airport",
+        "version": "gulf-v1"
+      },
+      "mood": "night",
+      "keys": [
+        {
+          "w": 76,
+          "frame": [
+            540,
+            1240,
+            1750
+          ]
+        },
+        {
+          "w": 78,
+          "frame": [
+            480,
+            1400,
+            1250
+          ]
+        }
+      ],
+      "cast": [],
+      "acts": [],
+      "calm": false
+    },
+    {
+      "id": "08-houses-not-ready",
+      "start_word": 80,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "adapt",
+        "version": "gulf-v1"
+      },
+      "mood": "night",
+      "keys": [
+        {
+          "w": 80,
+          "frame": [
+            520,
+            1200,
+            1820
+          ]
+        },
+        {
+          "w": 84,
+          "frame": "resident"
+        },
+        {
+          "w": 89,
+          "frame": [
+            230,
+            1280,
+            1100
+          ]
+        }
+      ],
+      "cast": [
+        {
+          "id": "resident",
+          "type": "hajji",
+          "x": 450,
+          "y": 1740,
+          "scale": 0.98,
+          "z": 1.0,
+          "pose": "arms_crossed",
+          "expr": "scared",
+          "face": 0.1,
+          "torso": "#c2c5d0"
+        }
+      ],
+      "acts": [
+        {
+          "w": 85,
+          "who": "resident",
+          "pose": "shrug"
+        },
+        {
+          "w": 89,
+          "who": "resident",
+          "expr": "sad"
+        }
+      ],
+      "calm": false
+    },
+    {
+      "id": "09-burst-pipes",
+      "start_word": 92,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "utility",
+        "version": "gulf-v1"
+      },
+      "mood": "night",
+      "keys": [
+        {
+          "w": 92,
+          "frame": [
+            540,
+            800,
+            1680
+          ]
+        },
+        {
+          "w": 95,
+          "frame": [
+            710,
+            860,
+            850
+          ]
+        }
+      ],
+      "cast": [],
+      "acts": [],
+      "calm": false
+    },
+    {
+      "id": "10-energy-network",
+      "start_word": 97,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "power",
+        "version": "gulf-v1"
+      },
+      "mood": "night",
+      "keys": [
+        {
+          "w": 97,
+          "frame": [
+            540,
+            990,
+            1850
+          ]
+        },
+        {
+          "w": 100,
+          "frame": [
+            540,
+            1270,
+            1060
+          ]
+        }
+      ],
+      "cast": [],
+      "acts": [],
+      "calm": false
+    },
+    {
+      "id": "11-heating-demand",
+      "start_word": 103,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "window",
+        "version": "gulf-v1"
+      },
+      "mood": "interior",
+      "keys": [
+        {
+          "w": 103,
+          "frame": [
+            875,
+            1360,
+            1050
+          ]
+        },
+        {
+          "w": 106,
+          "frame": "hero:face"
+        },
+        {
+          "w": 110,
+          "frame": [
+            540,
+            1260,
+            1500
+          ]
+        }
+      ],
+      "cast": [
+        {
+          "id": "hero",
+          "type": "hajji",
+          "x": 560,
+          "y": 1660,
+          "scale": 1.05,
+          "z": 1.0,
+          "pose": "arms_crossed",
+          "expr": "scared",
+          "face": 0.1,
+          "dir": 1,
+          "torso": "#91a6bd"
+        }
+      ],
+      "acts": [
+        {
+          "w": 105,
+          "who": "hero",
+          "pose": "hold",
+          "hold": "tea",
+          "expr": "sad"
+        }
+      ],
+      "calm": false
+    },
+    {
+      "id": "12-oil-facility",
+      "start_word": 113,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "oil",
+        "version": "gulf-v1"
+      },
+      "mood": "night",
+      "keys": [
+        {
+          "w": 113,
+          "frame": [
+            540,
+            1130,
+            1840
+          ]
+        },
+        {
+          "w": 117,
+          "frame": [
+            300,
+            1250,
+            1050
+          ]
+        },
+        {
+          "w": 119,
+          "frame": [
+            540,
+            1260,
+            1680
+          ]
+        },
+        {
+          "w": 123,
+          "frame": "worker"
+        }
+      ],
+      "cast": [
+        {
+          "id": "worker",
+          "type": "worker",
+          "x": 570,
+          "y": 1730,
+          "scale": 0.8,
+          "z": 1.0,
+          "pose": "point",
+          "expr": "shocked",
+          "face": 0.1,
+          "torso": "#bf996a"
+        }
+      ],
+      "acts": [
+        {
+          "w": 120,
+          "who": "worker",
+          "pose": "shrug"
+        },
+        {
+          "w": 124,
+          "who": "worker",
+          "expr": "scared"
+        }
+      ],
+      "calm": false
+    },
+    {
+      "id": "13-global-energy",
+      "start_word": 126,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "trade",
+        "version": "gulf-v1"
+      },
+      "mood": "night",
+      "keys": [
+        {
+          "w": 126,
+          "frame": [
+            540,
+            850,
+            1680
+          ]
+        },
+        {
+          "w": 130,
+          "frame": [
+            540,
+            1350,
+            980
+          ]
+        },
+        {
+          "w": 134,
+          "frame": [
+            540,
+            800,
+            1550
+          ]
+        }
+      ],
+      "cast": [],
+      "acts": [],
+      "calm": true
+    },
+    {
+      "id": "14-frost-farm",
+      "start_word": 139,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "farm",
+        "version": "gulf-v1"
+      },
+      "mood": "dawn",
+      "keys": [
+        {
+          "w": 139,
+          "frame": [
+            540,
+            1280,
+            1830
+          ]
+        },
+        {
+          "w": 142,
+          "frame": "camel:full"
+        },
+        {
+          "w": 145,
+          "frame": "farmer"
+        },
+        {
+          "w": 149,
+          "frame": [
+            540,
+            1350,
+            1400
+          ]
+        }
+      ],
+      "cast": [
+        {
+          "id": "camel",
+          "type": "camel",
+          "x": 260,
+          "y": 1680,
+          "scale": 0.68,
+          "z": 1.0,
+          "pose": "walk",
+          "expr": "shocked",
+          "dir": 1
+        },
+        {
+          "id": "farmer",
+          "type": "fallah",
+          "x": 730,
+          "y": 1770,
+          "scale": 1,
+          "z": 1.0,
+          "pose": "think",
+          "expr": "sad",
+          "face": -0.35,
+          "dir": -1
+        }
+      ],
+      "acts": [
+        {
+          "w": 140,
+          "who": "camel",
+          "x": 380,
+          "dur": 3.0
+        },
+        {
+          "w": 145,
+          "who": "farmer",
+          "pose": "point"
+        },
+        {
+          "w": 149,
+          "who": "farmer",
+          "expr": "scared"
+        }
+      ],
+      "calm": true
+    },
+    {
+      "id": "15-white-empty-quarter",
+      "start_word": 152,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "white_desert",
+        "version": "gulf-v1"
+      },
+      "mood": "dawn",
+      "keys": [
+        {
+          "w": 152,
+          "frame": [
+            540,
+            1020,
+            1920
+          ]
+        },
+        {
+          "w": 155,
+          "frame": [
+            540,
+            1320,
+            1560
+          ]
+        },
+        {
+          "w": 160,
+          "frame": [
+            540,
+            1200,
+            1850
+          ]
+        }
+      ],
+      "cast": [],
+      "acts": [],
+      "calm": true
+    },
+    {
+      "id": "16-adapted-neighborhood",
+      "start_word": 165,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "adapt",
+        "version": "gulf-v1"
+      },
+      "mood": "dawn",
+      "keys": [
+        {
+          "w": 165,
+          "frame": [
+            540,
+            1120,
+            1920
+          ]
+        },
+        {
+          "w": 169,
+          "frame": "hero"
+        },
+        {
+          "w": 175,
+          "frame": [
+            230,
+            1290,
+            1150
+          ]
+        },
+        {
+          "w": 178,
+          "frame": [
+            690,
+            1580,
+            1200
+          ]
+        },
+        {
+          "w": 182,
+          "frame": "hero:face"
+        }
+      ],
+      "cast": [
+        {
+          "id": "hero",
+          "type": "hajji",
+          "x": 520,
+          "y": 1760,
+          "scale": 1.1,
+          "z": 1.0,
+          "pose": "walk",
+          "expr": "neutral",
+          "torso": "#8b9eb5",
+          "accent": "#a47165",
+          "face": 0.2,
+          "dir": 1
+        }
+      ],
+      "acts": [
+        {
+          "w": 165,
+          "who": "hero",
+          "x": 650,
+          "dur": 4.0
+        },
+        {
+          "w": 182,
+          "who": "hero",
+          "pose": "wave",
+          "expr": "happy"
+        }
+      ],
+      "calm": false
+    },
+    {
+      "id": "17-snowy-commute",
+      "start_word": 187,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "traffic",
+        "version": "gulf-v1"
+      },
+      "mood": "dawn",
+      "keys": [
+        {
+          "w": 187,
+          "frame": [
+            540,
+            1260,
+            1850
+          ]
+        },
+        {
+          "w": 190,
+          "frame": [
+            780,
+            1460,
+            1100
+          ]
+        }
+      ],
+      "cast": [
+        {
+          "id": "hero",
+          "type": "hajji",
+          "x": 880,
+          "y": 1690,
+          "scale": 0.8,
+          "z": 1.0,
+          "pose": "walk",
+          "expr": "neutral",
+          "dir": -1,
+          "torso": "#7993ae"
+        }
+      ],
+      "acts": [
+        {
+          "w": 187,
+          "who": "hero",
+          "x": 650,
+          "dur": 3.5
+        }
+      ],
+      "calm": false
+    },
+    {
+      "id": "18-arabic-coffee",
+      "start_word": 193,
+      "set": "gulf_freeze",
+      "set_args": {
+        "kind": "coffee",
+        "version": "gulf-v1"
+      },
+      "mood": "golden",
+      "keys": [
+        {
+          "w": 193,
+          "frame": [
+            237,
+            1380,
+            820
+          ]
+        },
+        {
+          "w": 196,
+          "frame": [
+            540,
+            900,
+            1650
+          ]
+        },
+        {
+          "w": 201,
+          "frame": "hero:face"
+        },
+        {
+          "w": 204,
+          "frame": [
+            540,
+            1030,
+            1600
+          ]
+        },
+        {
+          "w": 207,
+          "frame": [
+            540,
+            800,
+            1180
+          ]
+        },
+        {
+          "w": 211,
+          "frame": "hero:face"
+        },
+        {
+          "w": 213,
+          "frame": [
+            540,
+            1040,
+            1750
+          ]
+        }
+      ],
+      "cast": [
+        {
+          "id": "hero",
+          "type": "hajji",
+          "x": 720,
+          "y": 1720,
+          "scale": 1.15,
+          "z": 1.0,
+          "pose": "hold",
+          "expr": "happy",
+          "face": -0.25,
+          "dir": -1
+        }
+      ],
+      "acts": [
+        {
+          "w": 193,
+          "who": "hero",
+          "hold": "tea",
+          "pose": "hold"
+        },
+        {
+          "w": 201,
+          "who": "hero",
+          "pose": "shrug",
+          "expr": "neutral"
+        },
+        {
+          "w": 204,
+          "who": "hero",
+          "pose": "point"
+        },
+        {
+          "w": 207,
+          "who": "hero",
+          "expr": "shocked"
+        },
+        {
+          "w": 211,
+          "who": "hero",
+          "expr": "happy",
+          "pose": "wave"
+        }
+      ],
+      "calm": true
+    }
+  ]
+}
