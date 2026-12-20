@@ -1,0 +1,144 @@
+name: Anbar documentary (slice matrix)
+
+# Renders the 8-chapter documentary «عنبر الموت» (1330 s) as 170 slices of 8 s in parallel,
+# assembles each chapter (concat + sfx + mix), then joins the eight finals and makes a 720p copy.
+on:
+  workflow_dispatch:
+    inputs:
+      slice_seconds:
+        description: "Seconds per slice"
+        required: true
+        default: "8"
+      only:
+        description: "Optional single slice filter, e.g. ch01:0 (leave empty for the whole film)"
+        required: false
+        default: ""
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      single: ${{ steps.m.outputs.single }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - "${{ inputs.only }}" "${{ inputs.slice_seconds }}" <<'PY' >> "$GITHUB_OUTPUT"
+          import subprocess, math, json, sys
+          only, secs = sys.argv[1].strip(), float(sys.argv[2])
+          chs = ["ch01","ch02","ch03","ch04","ch05","ch06","ch07","ch08"]
+          if only:
+              ch, idx = only.split(":")
+              m = [{"ch": ch, "idx": int(idx), "secs": secs}]
+              print("single=true")
+          else:
+              m = []
+              for c in chs:
+                  d = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"anbar/{c}/voice.mp3"], capture_output=True, text=True).stdout.strip())
+                  for i in range(math.ceil(d / secs)):
+                      m.append({"ch": c, "idx": i, "secs": secs})
+              print("single=false")
+          print("matrix=" + json.dumps(m, separators=(",", ":")))
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q -r anbar/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Slice ${{ matrix.ch }} ${{ matrix.idx }}
+        run: |
+          cd anbar
+          chmod +x render.sh
+          ./render.sh slice ${{ matrix.ch }} ${{ matrix.idx }} ${{ matrix.secs }}
+          ls -la ${{ matrix.ch }}/out/slices/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slice-${{ matrix.ch }}-${{ matrix.idx }}
+          path: anbar/${{ matrix.ch }}/out/slices/*.mp4
+          if-no-files-found: error
+          retention-days: 2
+
+  assemble:
+    needs: [plan, render]
+    if: needs.plan.outputs.single == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        ch: [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q -r anbar/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: slice-${{ matrix.ch }}-*
+          merge-multiple: true
+          path: anbar/${{ matrix.ch }}/out/slices
+      - name: Assemble ${{ matrix.ch }}
+        run: |
+          cd anbar
+          chmod +x render.sh
+          ls ${{ matrix.ch }}/out/slices | wc -l
+          ./render.sh assemble ${{ matrix.ch }}
+          ffprobe -v error -show_entries format=duration -of csv=p=0 ${{ matrix.ch }}/out/final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-${{ matrix.ch }}
+          path: anbar/${{ matrix.ch }}/out/final.mp4
+          if-no-files-found: error
+          retention-days: 2
+
+  join:
+    needs: [assemble]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deps
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: final-ch*
+          path: anbar/_finals
+      - name: Place and join
+        run: |
+          cd anbar
+          for d in _finals/final-*; do ch=$(basename "$d" | sed 's/final-//'); mkdir -p "$ch/out"; cp "$d/final.mp4" "$ch/out/final.mp4"; done
+          chmod +x render.sh
+          ./render.sh join
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/full-1080p.mp4
+          ffmpeg -y -loglevel error -i out/full-1080p.mp4 -vf scale=1280:720 -c:v libx264 -crf 26 -preset ultrafast -c:a aac -b:a 96k out/full-720p.mp4
+          ls -la out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anbar-full
+          path: |
+            anbar/out/full-1080p.mp4
+            anbar/out/full-720p.mp4
+          if-no-files-found: error
+          retention-days: 3
