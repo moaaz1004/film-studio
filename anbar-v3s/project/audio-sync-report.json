@@ -1,0 +1,2079 @@
+{
+  "sourceDuration": 1330.682,
+  "fps": 30,
+  "chapterAnchors": [
+    {
+      "t": 0,
+      "method": "audio start",
+      "pause": null
+    },
+    {
+      "t": 176.566667,
+      "pause": [
+        176.56,
+        176.96
+      ],
+      "method": "reference cue + audio pause"
+    },
+    {
+      "t": 348.966667,
+      "pause": [
+        348.88,
+        349.46
+      ],
+      "method": "reference cue + audio pause"
+    },
+    {
+      "t": 555.533333,
+      "pause": [
+        555.16,
+        555.66
+      ],
+      "method": "reference cue + audio pause"
+    },
+    {
+      "t": 727.566667,
+      "pause": [
+        727.1,
+        727.62
+      ],
+      "method": "reference cue + audio pause"
+    },
+    {
+      "t": 883.433333,
+      "pause": [
+        883.38,
+        884.04
+      ],
+      "method": "reference cue + audio pause"
+    },
+    {
+      "t": 1036.266667,
+      "pause": [
+        1035.96,
+        1036.3
+      ],
+      "method": "reference cue + audio pause"
+    },
+    {
+      "t": 1188.3,
+      "pause": [
+        1187.76,
+        1188.36
+      ],
+      "method": "reference cue + audio pause"
+    },
+    {
+      "t": 1330.682,
+      "method": "decoded audio end",
+      "pause": null
+    }
+  ],
+  "quietWindows": 832,
+  "scenes": [
+    {
+      "chapter": 1,
+      "scene": "ch1-1",
+      "start": 0,
+      "end": 23.133333,
+      "referenceCue": 0,
+      "target": 0,
+      "method": "audio start",
+      "pause": null,
+      "beats": [
+        {
+          "start": 0,
+          "reference": 0,
+          "method": "audio start",
+          "pause": null
+        },
+        {
+          "start": 8.166667,
+          "reference": 8,
+          "method": "reference cue + audio pause",
+          "pause": [
+            8.18,
+            8.68
+          ]
+        },
+        {
+          "start": 14.266667,
+          "reference": 14,
+          "method": "reference cue + audio pause",
+          "pause": [
+            14.28,
+            14.4
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "scene": "ch1-2",
+      "start": 23.133333,
+      "end": 44.6,
+      "referenceCue": 23,
+      "target": 23.074053,
+      "method": "reference cue + audio pause",
+      "pause": [
+        23.12,
+        23.24
+      ],
+      "beats": [
+        {
+          "start": 23.133333,
+          "reference": 23,
+          "method": "reference cue + audio pause",
+          "pause": [
+            23.12,
+            23.24
+          ]
+        },
+        {
+          "start": 29.6,
+          "reference": 30,
+          "method": "reference cue + audio pause",
+          "pause": [
+            29.04,
+            29.64
+          ]
+        },
+        {
+          "start": 36.866667,
+          "reference": 37,
+          "method": "reference cue + audio pause",
+          "pause": [
+            36.36,
+            36.9
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "scene": "ch1-3",
+      "start": 44.6,
+      "end": 65.2,
+      "referenceCue": 44,
+      "target": 44.141667,
+      "method": "reference cue + audio pause",
+      "pause": [
+        44.6,
+        45.22
+      ],
+      "beats": [
+        {
+          "start": 44.6,
+          "reference": 44,
+          "method": "reference cue + audio pause",
+          "pause": [
+            44.6,
+            45.22
+          ]
+        },
+        {
+          "start": 51.166667,
+          "reference": 51,
+          "method": "reference cue + audio pause",
+          "pause": [
+            50.7,
+            51.38
+          ]
+        },
+        {
+          "start": 57.233333,
+          "reference": 57,
+          "method": "reference cue + audio pause",
+          "pause": [
+            57.24,
+            57.88
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "scene": "ch1-4",
+      "start": 65.2,
+      "end": 102.333333,
+      "referenceCue": 65,
+      "target": 65.20928,
+      "method": "reference cue + audio pause",
+      "pause": [
+        64.94,
+        65.5
+      ],
+      "beats": [
+        {
+          "start": 65.2,
+          "reference": 65,
+          "method": "reference cue + audio pause",
+          "pause": [
+            64.94,
+            65.5
+          ]
+        },
+        {
+          "start": 77.233333,
+          "reference": 77,
+          "method": "reference cue + audio pause",
+          "pause": [
+            77.06,
+            77.78
+          ]
+        },
+        {
+          "start": 92.1,
+          "reference": 92,
+          "method": "reference cue + audio pause",
+          "pause": [
+            91.88,
+            92.16
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "scene": "ch1-5",
+      "start": 102.333333,
+      "end": 145.466667,
+      "referenceCue": 102,
+      "target": 102.328409,
+      "method": "reference cue + audio pause",
+      "pause": [
+        101.96,
+        102.9
+      ],
+      "beats": [
+        {
+          "start": 102.333333,
+          "reference": 102,
+          "method": "reference cue + audio pause",
+          "pause": [
+            101.96,
+            102.9
+          ]
+        },
+        {
+          "start": 119.366667,
+          "reference": 119,
+          "method": "reference cue + audio pause",
+          "pause": [
+            118.72,
+            119.74
+          ]
+        },
+        {
+          "start": 131.433333,
+          "reference": 131,
+          "method": "reference cue + audio pause",
+          "pause": [
+            130.86,
+            131.86
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "scene": "ch1-6",
+      "start": 145.466667,
+      "end": 176.566667,
+      "referenceCue": 145,
+      "target": 145.466856,
+      "method": "reference cue + audio pause",
+      "pause": [
+        144.66,
+        145.58
+      ],
+      "beats": [
+        {
+          "start": 145.466667,
+          "reference": 145,
+          "method": "reference cue + audio pause",
+          "pause": [
+            144.66,
+            145.58
+          ]
+        },
+        {
+          "start": 159.666667,
+          "reference": 159,
+          "method": "reference cue + audio pause",
+          "pause": [
+            159.68,
+            160.46
+          ]
+        },
+        {
+          "start": 166.2,
+          "reference": 165.666667,
+          "method": "reference cue + audio pause",
+          "pause": [
+            165.22,
+            166.4
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "scene": "ch2-1",
+      "start": 176.566667,
+      "end": 195.6,
+      "referenceCue": 0,
+      "target": 176.566667,
+      "method": "reference cue + audio pause",
+      "pause": [
+        176.56,
+        176.96
+      ],
+      "beats": [
+        {
+          "start": 176.566667,
+          "reference": 0,
+          "method": "reference cue + audio pause",
+          "pause": [
+            176.56,
+            176.96
+          ]
+        },
+        {
+          "start": 183.566667,
+          "reference": 7,
+          "method": "reference cue + audio pause",
+          "pause": [
+            183.48,
+            184.04
+          ]
+        },
+        {
+          "start": 190.166667,
+          "reference": 14,
+          "method": "reference cue + audio pause",
+          "pause": [
+            189.74,
+            190.2
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "scene": "ch2-2",
+      "start": 195.6,
+      "end": 228.266667,
+      "referenceCue": 19,
+      "target": 195.610853,
+      "method": "reference cue + audio pause",
+      "pause": [
+        195.18,
+        196.36
+      ],
+      "beats": [
+        {
+          "start": 195.6,
+          "reference": 19,
+          "method": "reference cue + audio pause",
+          "pause": [
+            195.18,
+            196.36
+          ]
+        },
+        {
+          "start": 206.6,
+          "reference": 30,
+          "method": "reference cue + audio pause",
+          "pause": [
+            206.22,
+            206.66
+          ]
+        },
+        {
+          "start": 219.666667,
+          "reference": 43,
+          "method": "reference cue + audio pause",
+          "pause": [
+            219.38,
+            220.02
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "scene": "ch2-3",
+      "start": 228.266667,
+      "end": 252.733333,
+      "referenceCue": 51,
+      "target": 227.685272,
+      "method": "reference cue + audio pause",
+      "pause": [
+        228.26,
+        229.06
+      ],
+      "beats": [
+        {
+          "start": 228.266667,
+          "reference": 51,
+          "method": "reference cue + audio pause",
+          "pause": [
+            228.26,
+            229.06
+          ]
+        },
+        {
+          "start": 239.633333,
+          "reference": 63,
+          "method": "reference cue + audio pause",
+          "pause": [
+            239.12,
+            239.68
+          ]
+        },
+        {
+          "start": 244.4,
+          "reference": 67.666667,
+          "method": "reference cue + audio pause",
+          "pause": [
+            243.86,
+            244.62
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "scene": "ch2-4",
+      "start": 252.733333,
+      "end": 283.6,
+      "referenceCue": 76,
+      "target": 252.743411,
+      "method": "reference cue + audio pause",
+      "pause": [
+        252.56,
+        253.46
+      ],
+      "beats": [
+        {
+          "start": 252.733333,
+          "reference": 76,
+          "method": "reference cue + audio pause",
+          "pause": [
+            252.56,
+            253.46
+          ]
+        },
+        {
+          "start": 265.766667,
+          "reference": 89,
+          "method": "reference cue + audio pause",
+          "pause": [
+            265.52,
+            266.06
+          ]
+        },
+        {
+          "start": 275.3,
+          "reference": 98,
+          "method": "reference cue + audio pause",
+          "pause": [
+            275.3,
+            276
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "scene": "ch2-5",
+      "start": 283.6,
+      "end": 317.233333,
+      "referenceCue": 107,
+      "target": 283.815504,
+      "method": "reference cue + audio pause",
+      "pause": [
+        283.26,
+        283.64
+      ],
+      "beats": [
+        {
+          "start": 283.6,
+          "reference": 107,
+          "method": "reference cue + audio pause",
+          "pause": [
+            283.26,
+            283.64
+          ]
+        },
+        {
+          "start": 291.833333,
+          "reference": 115,
+          "method": "reference cue + audio pause",
+          "pause": [
+            291.82,
+            292.58
+          ]
+        },
+        {
+          "start": 309.366667,
+          "reference": 132,
+          "method": "reference cue + audio pause",
+          "pause": [
+            309.36,
+            310
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "scene": "ch2-6",
+      "start": 317.233333,
+      "end": 348.966667,
+      "referenceCue": 140,
+      "target": 316.892248,
+      "method": "reference cue + audio pause",
+      "pause": [
+        317.22,
+        317.98
+      ],
+      "beats": [
+        {
+          "start": 317.233333,
+          "reference": 140,
+          "method": "reference cue + audio pause",
+          "pause": [
+            317.22,
+            317.98
+          ]
+        },
+        {
+          "start": 328.933333,
+          "reference": 152,
+          "method": "reference cue + audio pause",
+          "pause": [
+            328.84,
+            329.68
+          ]
+        },
+        {
+          "start": 334.933333,
+          "reference": 158,
+          "method": "reference cue + audio pause",
+          "pause": [
+            334.64,
+            335.46
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "scene": "ch3-1",
+      "start": 348.966667,
+      "end": 375.233333,
+      "referenceCue": 0,
+      "target": 348.966667,
+      "method": "reference cue + audio pause",
+      "pause": [
+        348.88,
+        349.46
+      ],
+      "beats": [
+        {
+          "start": 348.966667,
+          "reference": 0,
+          "method": "reference cue + audio pause",
+          "pause": [
+            348.88,
+            349.46
+          ]
+        },
+        {
+          "start": 358,
+          "reference": 9,
+          "method": "reference cue + audio pause",
+          "pause": [
+            357.62,
+            358.32
+          ]
+        },
+        {
+          "start": 367,
+          "reference": 18,
+          "method": "reference cue + audio pause",
+          "pause": [
+            367,
+            367.9
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "scene": "ch3-2",
+      "start": 375.233333,
+      "end": 406.533333,
+      "referenceCue": 26,
+      "target": 375.038188,
+      "method": "reference cue + audio pause",
+      "pause": [
+        375.22,
+        375.84
+      ],
+      "beats": [
+        {
+          "start": 375.233333,
+          "reference": 26,
+          "method": "reference cue + audio pause",
+          "pause": [
+            375.22,
+            375.84
+          ]
+        },
+        {
+          "start": 385.166667,
+          "reference": 36,
+          "method": "reference cue + audio pause",
+          "pause": [
+            385.16,
+            385.98
+          ]
+        },
+        {
+          "start": 397.266667,
+          "reference": 48,
+          "method": "reference cue + audio pause",
+          "pause": [
+            397.28,
+            398.04
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "scene": "ch3-3",
+      "start": 406.533333,
+      "end": 435.2,
+      "referenceCue": 57,
+      "target": 406.123463,
+      "method": "reference cue + audio pause",
+      "pause": [
+        406.52,
+        407.22
+      ],
+      "beats": [
+        {
+          "start": 406.533333,
+          "reference": 57,
+          "method": "reference cue + audio pause",
+          "pause": [
+            406.52,
+            407.22
+          ]
+        },
+        {
+          "start": 415.633333,
+          "reference": 66.666667,
+          "method": "reference cue + audio pause",
+          "pause": [
+            415.1,
+            415.68
+          ]
+        },
+        {
+          "start": 428.433333,
+          "reference": 79,
+          "method": "reference cue + audio pause",
+          "pause": [
+            428.44,
+            429.12
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "scene": "ch3-4",
+      "start": 435.2,
+      "end": 468.766667,
+      "referenceCue": 86,
+      "target": 435.203236,
+      "method": "reference cue + audio pause",
+      "pause": [
+        434.88,
+        435.62
+      ],
+      "beats": [
+        {
+          "start": 435.2,
+          "reference": 86,
+          "method": "reference cue + audio pause",
+          "pause": [
+            434.88,
+            435.62
+          ]
+        },
+        {
+          "start": 444.233333,
+          "reference": 95,
+          "method": "reference cue + audio pause",
+          "pause": [
+            444.14,
+            444.5
+          ]
+        },
+        {
+          "start": 456.366667,
+          "reference": 107,
+          "method": "reference cue + audio pause",
+          "pause": [
+            456.36,
+            456.48
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "scene": "ch3-5",
+      "start": 468.766667,
+      "end": 501,
+      "referenceCue": 119,
+      "target": 468.294013,
+      "method": "reference cue + audio pause",
+      "pause": [
+        468.78,
+        469.44
+      ],
+      "beats": [
+        {
+          "start": 468.766667,
+          "reference": 119,
+          "method": "reference cue + audio pause",
+          "pause": [
+            468.78,
+            469.44
+          ]
+        },
+        {
+          "start": 479.566667,
+          "reference": 130,
+          "method": "reference cue + audio pause",
+          "pause": [
+            479.58,
+            479.92
+          ]
+        },
+        {
+          "start": 490.366667,
+          "reference": 141,
+          "method": "reference cue + audio pause",
+          "pause": [
+            489.84,
+            490.68
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "scene": "ch3-6",
+      "start": 501,
+      "end": 522.433333,
+      "referenceCue": 152,
+      "target": 501.384789,
+      "method": "reference cue + audio pause",
+      "pause": [
+        500.96,
+        501.06
+      ],
+      "beats": [
+        {
+          "start": 501,
+          "reference": 152,
+          "method": "reference cue + audio pause",
+          "pause": [
+            500.96,
+            501.06
+          ]
+        },
+        {
+          "start": 506.6,
+          "reference": 157,
+          "method": "reference cue + audio pause",
+          "pause": [
+            506.6,
+            507.06
+          ]
+        },
+        {
+          "start": 513.433333,
+          "reference": 164,
+          "method": "reference cue + audio pause",
+          "pause": [
+            513.02,
+            513.62
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "scene": "ch3-7",
+      "start": 522.433333,
+      "end": 555.533333,
+      "referenceCue": 173,
+      "target": 522.442556,
+      "method": "reference cue + audio pause",
+      "pause": [
+        521.62,
+        522.64
+      ],
+      "beats": [
+        {
+          "start": 522.433333,
+          "reference": 173,
+          "method": "reference cue + audio pause",
+          "pause": [
+            521.62,
+            522.64
+          ]
+        },
+        {
+          "start": 533.466667,
+          "reference": 184,
+          "method": "reference cue + audio pause",
+          "pause": [
+            533.44,
+            534.48
+          ]
+        },
+        {
+          "start": 544.5,
+          "reference": 195,
+          "method": "reference cue + audio pause",
+          "pause": [
+            544.38,
+            544.78
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "scene": "ch4-1",
+      "start": 555.533333,
+      "end": 578.533333,
+      "referenceCue": 0,
+      "target": 555.533333,
+      "method": "reference cue + audio pause",
+      "pause": [
+        555.16,
+        555.66
+      ],
+      "beats": [
+        {
+          "start": 555.533333,
+          "reference": 0,
+          "method": "reference cue + audio pause",
+          "pause": [
+            555.16,
+            555.66
+          ]
+        },
+        {
+          "start": 563.633333,
+          "reference": 8,
+          "method": "reference cue + audio pause",
+          "pause": [
+            563.64,
+            564.58
+          ]
+        },
+        {
+          "start": 568.966667,
+          "reference": 14,
+          "method": "reference cue + audio pause",
+          "pause": [
+            568.2,
+            569.02
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "scene": "ch4-2",
+      "start": 578.533333,
+      "end": 630.533333,
+      "referenceCue": 23,
+      "target": 578.53779,
+      "method": "reference cue + audio pause",
+      "pause": [
+        578.34,
+        579.36
+      ],
+      "beats": [
+        {
+          "start": 578.533333,
+          "reference": 23,
+          "method": "reference cue + audio pause",
+          "pause": [
+            578.34,
+            579.36
+          ]
+        },
+        {
+          "start": 595.533333,
+          "reference": 40,
+          "method": "reference cue + audio pause",
+          "pause": [
+            595.34,
+            596.14
+          ]
+        },
+        {
+          "start": 615.533333,
+          "reference": 60,
+          "method": "reference cue + audio pause",
+          "pause": [
+            615.4,
+            616.3
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "scene": "ch4-3",
+      "start": 630.533333,
+      "end": 639.766667,
+      "referenceCue": 75,
+      "target": 630.547868,
+      "method": "reference cue + audio pause",
+      "pause": [
+        629.52,
+        630.64
+      ],
+      "beats": [
+        {
+          "start": 630.533333,
+          "reference": 75,
+          "method": "reference cue + audio pause",
+          "pause": [
+            629.52,
+            630.64
+          ]
+        },
+        {
+          "start": 633.633333,
+          "reference": 78,
+          "method": "reference cue + audio pause",
+          "pause": [
+            633.64,
+            633.82
+          ]
+        },
+        {
+          "start": 636.833333,
+          "reference": 81,
+          "method": "reference cue + audio pause",
+          "pause": [
+            636.82,
+            637.82
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "scene": "ch4-4",
+      "start": 639.766667,
+      "end": 680.566667,
+      "referenceCue": 84,
+      "target": 639.549612,
+      "method": "reference cue + audio pause",
+      "pause": [
+        639.78,
+        640.68
+      ],
+      "beats": [
+        {
+          "start": 639.766667,
+          "reference": 84,
+          "method": "reference cue + audio pause",
+          "pause": [
+            639.78,
+            640.68
+          ]
+        },
+        {
+          "start": 653.233333,
+          "reference": 97.666667,
+          "method": "reference cue + audio pause",
+          "pause": [
+            653.22,
+            653.74
+          ]
+        },
+        {
+          "start": 667.166667,
+          "reference": 111.333333,
+          "method": "reference cue + audio pause",
+          "pause": [
+            667.18,
+            667.52
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "scene": "ch4-5",
+      "start": 680.566667,
+      "end": 704.566667,
+      "referenceCue": 125,
+      "target": 680.557558,
+      "method": "reference cue + audio pause",
+      "pause": [
+        679.82,
+        680.62
+      ],
+      "beats": [
+        {
+          "start": 680.566667,
+          "reference": 125,
+          "method": "reference cue + audio pause",
+          "pause": [
+            679.82,
+            680.62
+          ]
+        },
+        {
+          "start": 686.566667,
+          "reference": 131,
+          "method": "reference cue + audio pause",
+          "pause": [
+            686.54,
+            687.44
+          ]
+        },
+        {
+          "start": 697.566667,
+          "reference": 142,
+          "method": "reference cue + audio pause",
+          "pause": [
+            697.08,
+            697.7
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "scene": "ch4-6",
+      "start": 704.566667,
+      "end": 727.566667,
+      "referenceCue": 149,
+      "target": 704.56221,
+      "method": "reference cue + audio pause",
+      "pause": [
+        703.98,
+        704.9
+      ],
+      "beats": [
+        {
+          "start": 704.566667,
+          "reference": 149,
+          "method": "reference cue + audio pause",
+          "pause": [
+            703.98,
+            704.9
+          ]
+        },
+        {
+          "start": 711.866667,
+          "reference": 156.666667,
+          "method": "reference cue + audio pause",
+          "pause": [
+            711.32,
+            711.92
+          ]
+        },
+        {
+          "start": 720.666667,
+          "reference": 165,
+          "method": "reference cue + audio pause",
+          "pause": [
+            720.68,
+            721.48
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "scene": "ch5-1",
+      "start": 727.566667,
+      "end": 749.466667,
+      "referenceCue": 0,
+      "target": 727.566667,
+      "method": "reference cue + audio pause",
+      "pause": [
+        727.1,
+        727.62
+      ],
+      "beats": [
+        {
+          "start": 727.566667,
+          "reference": 0,
+          "method": "reference cue + audio pause",
+          "pause": [
+            727.1,
+            727.62
+          ]
+        },
+        {
+          "start": 734.633333,
+          "reference": 7,
+          "method": "reference cue + audio pause",
+          "pause": [
+            734.62,
+            735.5
+          ]
+        },
+        {
+          "start": 740.633333,
+          "reference": 13,
+          "method": "reference cue + audio pause",
+          "pause": [
+            740.62,
+            741.2
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "scene": "ch5-2",
+      "start": 749.466667,
+      "end": 769.933333,
+      "referenceCue": 22,
+      "target": 749.689678,
+      "method": "reference cue + audio pause",
+      "pause": [
+        748.86,
+        749.5
+      ],
+      "beats": [
+        {
+          "start": 749.466667,
+          "reference": 22,
+          "method": "reference cue + audio pause",
+          "pause": [
+            748.86,
+            749.5
+          ]
+        },
+        {
+          "start": 754.733333,
+          "reference": 27,
+          "method": "reference cue + audio pause",
+          "pause": [
+            754.56,
+            755.14
+          ]
+        },
+        {
+          "start": 762.866667,
+          "reference": 35,
+          "method": "reference cue + audio pause",
+          "pause": [
+            762.86,
+            763.62
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "scene": "ch5-3",
+      "start": 769.933333,
+      "end": 800.966667,
+      "referenceCue": 42,
+      "target": 769.801506,
+      "method": "reference cue + audio pause",
+      "pause": [
+        769.94,
+        770.42
+      ],
+      "beats": [
+        {
+          "start": 769.933333,
+          "reference": 42,
+          "method": "reference cue + audio pause",
+          "pause": [
+            769.94,
+            770.42
+          ]
+        },
+        {
+          "start": 777.833333,
+          "reference": 50,
+          "method": "reference cue + audio pause",
+          "pause": [
+            777.3,
+            777.92
+          ]
+        },
+        {
+          "start": 789.9,
+          "reference": 62,
+          "method": "reference cue + audio pause",
+          "pause": [
+            789.7,
+            790.32
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "scene": "ch5-4",
+      "start": 800.966667,
+      "end": 842.2,
+      "referenceCue": 73,
+      "target": 800.974839,
+      "method": "reference cue + audio pause",
+      "pause": [
+        800.64,
+        801.32
+      ],
+      "beats": [
+        {
+          "start": 800.966667,
+          "reference": 73,
+          "method": "reference cue + audio pause",
+          "pause": [
+            800.64,
+            801.32
+          ]
+        },
+        {
+          "start": 816.8,
+          "reference": 89,
+          "method": "reference cue + audio pause",
+          "pause": [
+            816.4,
+            816.86
+          ]
+        },
+        {
+          "start": 830,
+          "reference": 102,
+          "method": "reference cue + audio pause",
+          "pause": [
+            828.96,
+            830.06
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "scene": "ch5-5",
+      "start": 842.2,
+      "end": 854.266667,
+      "referenceCue": 114,
+      "target": 842.204086,
+      "method": "reference cue + audio pause",
+      "pause": [
+        841.92,
+        842.86
+      ],
+      "beats": [
+        {
+          "start": 842.2,
+          "reference": 114,
+          "method": "reference cue + audio pause",
+          "pause": [
+            841.92,
+            842.86
+          ]
+        },
+        {
+          "start": 848.4,
+          "reference": 120,
+          "method": "reference cue + audio pause",
+          "pause": [
+            848.4,
+            848.94
+          ]
+        },
+        {
+          "start": 850.233333,
+          "reference": 122,
+          "method": "reference cue + audio pause",
+          "pause": [
+            850.02,
+            850.82
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "scene": "ch5-6",
+      "start": 854.266667,
+      "end": 883.433333,
+      "referenceCue": 126,
+      "target": 854.271183,
+      "method": "reference cue + audio pause",
+      "pause": [
+        853.68,
+        854.8
+      ],
+      "beats": [
+        {
+          "start": 854.266667,
+          "reference": 126,
+          "method": "reference cue + audio pause",
+          "pause": [
+            853.68,
+            854.8
+          ]
+        },
+        {
+          "start": 863.966667,
+          "reference": 135.666667,
+          "method": "reference cue + audio pause",
+          "pause": [
+            863.58,
+            864.02
+          ]
+        },
+        {
+          "start": 872.366667,
+          "reference": 144,
+          "method": "reference cue + audio pause",
+          "pause": [
+            871.4,
+            872.46
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "scene": "ch6-1",
+      "start": 883.433333,
+      "end": 927.4,
+      "referenceCue": 0,
+      "target": 883.433333,
+      "method": "reference cue + audio pause",
+      "pause": [
+        883.38,
+        884.04
+      ],
+      "beats": [
+        {
+          "start": 883.433333,
+          "reference": 0,
+          "method": "reference cue + audio pause",
+          "pause": [
+            883.38,
+            884.04
+          ]
+        },
+        {
+          "start": 898.133333,
+          "reference": 15,
+          "method": "reference cue + audio pause",
+          "pause": [
+            897.2,
+            898.18
+          ]
+        },
+        {
+          "start": 916.4,
+          "reference": 33,
+          "method": "reference cue + audio pause",
+          "pause": [
+            915.56,
+            917.1
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "scene": "ch6-2",
+      "start": 927.4,
+      "end": 942.733333,
+      "referenceCue": 44,
+      "target": 927.385403,
+      "method": "reference cue + audio pause",
+      "pause": [
+        926.76,
+        927.6
+      ],
+      "beats": [
+        {
+          "start": 927.4,
+          "reference": 44,
+          "method": "reference cue + audio pause",
+          "pause": [
+            926.76,
+            927.6
+          ]
+        },
+        {
+          "start": 936.033333,
+          "reference": 53,
+          "method": "reference cue + audio pause",
+          "pause": [
+            935.4,
+            936.08
+          ]
+        },
+        {
+          "start": 937.633333,
+          "reference": 53,
+          "method": "reference cue (no nearby qualifying pause)",
+          "pause": null
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "scene": "ch6-3",
+      "start": 942.733333,
+      "end": 1010.3,
+      "referenceCue": 60,
+      "target": 943.367974,
+      "method": "reference cue + audio pause",
+      "pause": [
+        942.08,
+        942.78
+      ],
+      "beats": [
+        {
+          "start": 942.733333,
+          "reference": 60,
+          "method": "reference cue + audio pause",
+          "pause": [
+            942.08,
+            942.78
+          ]
+        },
+        {
+          "start": 962.3,
+          "reference": 79,
+          "method": "reference cue + audio pause",
+          "pause": [
+            960.92,
+            962.36
+          ]
+        },
+        {
+          "start": 991.2,
+          "reference": 108,
+          "method": "reference cue + audio pause",
+          "pause": [
+            990.1,
+            991.26
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "scene": "ch6-4",
+      "start": 1010.3,
+      "end": 1025.066667,
+      "referenceCue": 127,
+      "target": 1010.294989,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1009.8,
+        1010.66
+      ],
+      "beats": [
+        {
+          "start": 1010.3,
+          "reference": 127,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1009.8,
+            1010.66
+          ]
+        },
+        {
+          "start": 1014.8,
+          "reference": 132,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1013.98,
+            1014.86
+          ]
+        },
+        {
+          "start": 1020.333333,
+          "reference": 137,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1020.34,
+            1021.2
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "scene": "ch6-5",
+      "start": 1025.066667,
+      "end": 1036.266667,
+      "referenceCue": 142,
+      "target": 1025.27865,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1024.16,
+        1025.1
+      ],
+      "beats": [
+        {
+          "start": 1025.066667,
+          "reference": 142,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1024.16,
+            1025.1
+          ]
+        },
+        {
+          "start": 1028.966667,
+          "reference": 146,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1028.12,
+            1029.02
+          ]
+        },
+        {
+          "start": 1032.866667,
+          "reference": 150,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1031.9,
+            1032.9
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "scene": "ch7-1",
+      "start": 1036.266667,
+      "end": 1062.433333,
+      "referenceCue": 0,
+      "target": 1036.266667,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1035.96,
+        1036.3
+      ],
+      "beats": [
+        {
+          "start": 1036.266667,
+          "reference": 0,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1035.96,
+            1036.3
+          ]
+        },
+        {
+          "start": 1045.4,
+          "reference": 9,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1045.4,
+            1046.14
+          ]
+        },
+        {
+          "start": 1053.366667,
+          "reference": 17,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1053.26,
+            1054.06
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "scene": "ch7-2",
+      "start": 1062.433333,
+      "end": 1083.6,
+      "referenceCue": 26,
+      "target": 1062.444592,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1061.64,
+        1062.48
+      ],
+      "beats": [
+        {
+          "start": 1062.433333,
+          "reference": 26,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1061.64,
+            1062.48
+          ]
+        },
+        {
+          "start": 1073.533333,
+          "reference": 37,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1073.06,
+            1073.88
+          ]
+        },
+        {
+          "start": 1076.533333,
+          "reference": 40,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1076.24,
+            1077.12
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "scene": "ch7-3",
+      "start": 1083.6,
+      "end": 1093.666667,
+      "referenceCue": 47,
+      "target": 1083.5883,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1083.42,
+        1084.46
+      ],
+      "beats": [
+        {
+          "start": 1083.6,
+          "reference": 47,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1083.42,
+            1084.46
+          ]
+        },
+        {
+          "start": 1087.033333,
+          "reference": 50,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1087.04,
+            1087.76
+          ]
+        },
+        {
+          "start": 1090.633333,
+          "reference": 54,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1090.52,
+            1091.18
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "scene": "ch7-4",
+      "start": 1093.666667,
+      "end": 1158.1,
+      "referenceCue": 57,
+      "target": 1093.656733,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1093.2,
+        1094.06
+      ],
+      "beats": [
+        {
+          "start": 1093.666667,
+          "reference": 57,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1093.2,
+            1094.06
+          ]
+        },
+        {
+          "start": 1112.8,
+          "reference": 76,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1112.14,
+            1112.9
+          ]
+        },
+        {
+          "start": 1137.5,
+          "reference": 101,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1136.88,
+            1137.56
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "scene": "ch7-5",
+      "start": 1158.1,
+      "end": 1180.233333,
+      "referenceCue": 121,
+      "target": 1158.094702,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1157.76,
+        1158.24
+      ],
+      "beats": [
+        {
+          "start": 1158.1,
+          "reference": 121,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1157.76,
+            1158.24
+          ]
+        },
+        {
+          "start": 1165.133333,
+          "reference": 128,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1164.9,
+            1165.66
+          ]
+        },
+        {
+          "start": 1175.2,
+          "reference": 138,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1174.46,
+            1175.52
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "scene": "ch7-6",
+      "start": 1180.233333,
+      "end": 1188.3,
+      "referenceCue": 143,
+      "target": 1180.245254,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1179.74,
+        1180.68
+      ],
+      "beats": [
+        {
+          "start": 1180.233333,
+          "reference": 143,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1179.74,
+            1180.68
+          ]
+        },
+        {
+          "start": 1183.5,
+          "reference": 146,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1183.5,
+            1184.3
+          ]
+        },
+        {
+          "start": 1185.1,
+          "reference": 147,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1185.1,
+            1185.84
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "scene": "ch8-1",
+      "start": 1188.3,
+      "end": 1212.366667,
+      "referenceCue": 0,
+      "target": 1188.3,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1187.76,
+        1188.36
+      ],
+      "beats": [
+        {
+          "start": 1188.3,
+          "reference": 0,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1187.76,
+            1188.36
+          ]
+        },
+        {
+          "start": 1195.733333,
+          "reference": 8,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1194.9,
+            1195.78
+          ]
+        },
+        {
+          "start": 1208.233333,
+          "reference": 20,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1207.2,
+            1208.28
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "scene": "ch8-2",
+      "start": 1212.366667,
+      "end": 1238.566667,
+      "referenceCue": 24,
+      "target": 1212.364563,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1211.54,
+        1212.6
+      ],
+      "beats": [
+        {
+          "start": 1212.366667,
+          "reference": 24,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1211.54,
+            1212.6
+          ]
+        },
+        {
+          "start": 1219.3,
+          "reference": 31,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1218.5,
+            1219.36
+          ]
+        },
+        {
+          "start": 1230.4,
+          "reference": 42,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1230.38,
+            1230.92
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "scene": "ch8-3",
+      "start": 1238.566667,
+      "end": 1260.5,
+      "referenceCue": 50,
+      "target": 1238.434507,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1238.58,
+        1239.54
+      ],
+      "beats": [
+        {
+          "start": 1238.566667,
+          "reference": 50,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1238.58,
+            1239.54
+          ]
+        },
+        {
+          "start": 1244.033333,
+          "reference": 55,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1244.04,
+            1244.86
+          ]
+        },
+        {
+          "start": 1252.3,
+          "reference": 64,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1251.46,
+            1252.34
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "scene": "ch8-4",
+      "start": 1260.5,
+      "end": 1300.6,
+      "referenceCue": 72,
+      "target": 1260.49369,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1259.84,
+        1260.54
+      ],
+      "beats": [
+        {
+          "start": 1260.5,
+          "reference": 72,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1259.84,
+            1260.54
+          ]
+        },
+        {
+          "start": 1271.733333,
+          "reference": 83,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1271.72,
+            1272.5
+          ]
+        },
+        {
+          "start": 1287.233333,
+          "reference": 98.666667,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1286.76,
+            1287.36
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "scene": "ch8-5",
+      "start": 1300.6,
+      "end": 1321.666667,
+      "referenceCue": 112,
+      "target": 1300.601296,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1299.92,
+        1300.8
+      ],
+      "beats": [
+        {
+          "start": 1300.6,
+          "reference": 112,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1299.92,
+            1300.8
+          ]
+        },
+        {
+          "start": 1307.633333,
+          "reference": 119,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1307.34,
+            1308.08
+          ]
+        },
+        {
+          "start": 1316.566667,
+          "reference": 128,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1315.54,
+            1316.6
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "scene": "ch8-6",
+      "start": 1321.666667,
+      "end": 1330.682,
+      "referenceCue": 133,
+      "target": 1321.657789,
+      "method": "reference cue + audio pause",
+      "pause": [
+        1321.38,
+        1322.4
+      ],
+      "beats": [
+        {
+          "start": 1321.666667,
+          "reference": 133,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1321.38,
+            1322.4
+          ]
+        },
+        {
+          "start": 1326.666667,
+          "reference": 138,
+          "method": "reference cue + audio pause",
+          "pause": [
+            1326.38,
+            1327.26
+          ]
+        },
+        {
+          "start": 1328.266667,
+          "reference": 138,
+          "method": "reference cue (no nearby qualifying pause)",
+          "pause": null
+        }
+      ]
+    }
+  ]
+}

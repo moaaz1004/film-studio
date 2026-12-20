@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Basma test scene</title>
+<!-- made by tools/new_scene.py: the three links below point at the skill folder -->
+<link rel="stylesheet" href="{{SKILL}}/fonts/fonts.css">
+<script src="{{SKILL}}/maps/basma_map50m.js"></script>
+<script src="{{SKILL}}/tools/basma-kit.js"></script>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(async function () {
+  const K = window.BasmaKit, cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  // ===== edit from here =====
+  const W = {{W}}, H = {{H}};             // 1920×1080 long video · 1080×1920 shorts (new_scene.py --tall)
+  cv.width = W; cv.height = H;
+  // palette + fonts: from the style card, later from بصمة-القناة.md
+  const PAL = { bg: '#efe4cc', ink: '#2a2118', accent: '#a3472f', land: '#e6d6b4', sea: '#cfd6cf', river: '#6f8c8a' };
+  await K.fontsReady(['Amiri', 'Tajawal']);
+  // engine image as background (high-quality method): put the file next to this page, then
+  // const BG = await K.loadImage('plate.jpg');
+  const BG = null;
+  window.DUR = 6;                         // seconds (for video tests)
+  window.render = function (t) {
+    if (BG) ctx.drawImage(BG, 0, 0, W, H); else K.paper(ctx, W, H, PAL.bg, 7);
+    // Example: real map, Iberia + North Africa, a route drawn by t.
+    const bb = { lon0: -10.5, lat0: 34.5, lon1: 4, lat1: 44 };
+    const proj = K.mapProj(bb, W > H ? { x: 70, y: 70, w: 1150, h: 940 } : { x: 40, y: 400, w: 1000, h: 1440 });
+    K.drawMap(ctx, proj, { sea: PAL.sea, land: PAL.land, coast: PAL.ink, coastW: 2, rivers: PAL.river, riverW: 2.4, riverNames: ['Tagus', 'Duero', 'Ebro'], historical: true });
+    K.drawRoute(ctx, proj, [[-5.32, 35.89], [-5.35, 36.14], [-5.8, 36.6], [-4.78, 37.88], [-4.02, 39.86]], K.ease(K.seg(t, 0.5, 4)), { color: PAL.accent, width: 6, dash: [2, 14] });
+    K.place(ctx, proj, -4.78, 37.88, 'قرطبة', { color: PAL.ink, side: 'left' });
+    K.place(ctx, proj, -4.02, 39.86, 'طليطلة', { color: PAL.ink, side: 'left' });
+    K.scaleBar(ctx, proj, bb, { x: W > H ? 1180 : 1000, y: W > H ? 990 : 1800, km: 200, color: PAL.ink });
+    const tx = W > H ? 1840 : 1020, ty = W > H ? 200 : 190;
+    K.arText(ctx, 'عنوان المشهد', tx, ty, { font: 'Amiri', weight: 700, size: 96, color: PAL.ink, fit: W > H ? 560 : 960 });
+    K.arText(ctx, '٩٢ هـ / ٧١١ م', tx, ty + 90, { font: 'Amiri', size: 52, color: PAL.accent });
+    K.vignette(ctx, W, H, 0.3);
+  };
+  // ===== to here =====
+  const t = parseFloat((location.hash.match(/t=([\d.]+)/) || [])[1] ?? String(window.DUR));
+  window.render(t);
+  window.READY = true;
+  document.title = 'READY';
+})();
+</script>
+</body>
+</html>
